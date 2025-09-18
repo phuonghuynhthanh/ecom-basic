@@ -11,7 +11,9 @@ import fpt.group3.swp.common.Status;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.Set;
 
 
@@ -22,7 +24,7 @@ import java.util.Set;
 @Setter
 @Entity
 @Table(name = "products")
-public class Product {
+public class Product implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "product_id")
@@ -62,7 +64,7 @@ public class Product {
             inverseJoinColumns = @JoinColumn(name = "category_id")
     )
     @ToString.Exclude
-    private Set<Category> categories;
+    private Set<Category> categories = new HashSet<>();
 
     @ManyToMany
     @JoinTable(
@@ -71,5 +73,5 @@ public class Product {
             inverseJoinColumns = @JoinColumn(name = "shop_id")
     )
     @ToString.Exclude
-    private Set<Shop> shops;
+    private Set<Shop> shops = new HashSet<>();
 }

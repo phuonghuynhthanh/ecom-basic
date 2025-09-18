@@ -11,8 +11,10 @@ import fpt.group3.swp.common.VerifyStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.HashSet;
 import java.util.Set;
 
 @AllArgsConstructor
@@ -21,7 +23,7 @@ import java.util.Set;
 @Setter
 @Entity
 @Table(name = "shops")
-public class Shop {
+public class Shop implements Serializable {
 
     @Id
     @Column( name = "shop_id" )
@@ -48,5 +50,5 @@ public class Shop {
 
     @ManyToMany(mappedBy = "shops")
     @ToString.Exclude
-    private Set<Product> products;
+    private Set<Product> products = new HashSet<>();
 }

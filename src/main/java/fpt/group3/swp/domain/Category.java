@@ -8,23 +8,22 @@ package fpt.group3.swp.domain;/* AnVo
 */
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
-import java.util.List;
+import java.io.Serializable;
 import java.util.Set;
 
-@Entity
-@Table(name = "categories")
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Setter
-public class Category {
+@Entity
+@Table(name = "categories")
+public class Category implements Serializable {
 
     @Id
+    @EqualsAndHashCode.Include
     @Column(name = "category_id")
     private long id;
 
