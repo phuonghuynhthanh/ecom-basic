@@ -33,6 +33,11 @@ public class UserService {
         return this.userRepository.save(user);
     }
 
+    public boolean checkEmailExist(String email) {
+        List<User> users = this.userRepository.findByEmail(email);
+        return !users.isEmpty();
+    }
+
     public void deleteAUser(long id) {
         this.userRepository.deleteById(id);
     }
