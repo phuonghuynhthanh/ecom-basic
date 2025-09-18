@@ -72,7 +72,6 @@ public class SuccessHandler implements AuthenticationSuccessHandler {
         if (response.isCommitted()) {
             return;
         }
-
         redirectStrategy.sendRedirect(request, response, targetUrl);
         clearAuthenticationAttributes(request, authentication);
     }
