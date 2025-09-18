@@ -18,6 +18,8 @@
                     rel="stylesheet">
                 <!-- Global CSS với biến chung -->
                 <link rel="stylesheet" href="<c:url value='/resources/client/css/global.css' />">
+                <!-- Header CSS -->
+                <link rel="stylesheet" href="<c:url value='/resources/client/css/header.css' />">
                 <!-- CSS riêng cho trang đăng ký -->
                 <link rel="stylesheet" href="<c:url value='/resources/client/css/register.css'/>">
             </head>

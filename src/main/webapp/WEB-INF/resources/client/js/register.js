@@ -108,18 +108,114 @@ document.addEventListener("DOMContentLoaded", function () {
     // Form submission
     if (form) {
       form.addEventListener("submit", function (e) {
+        e.preventDefault(); // Ngăn form submit mặc định
+
         if (!validateForm()) {
-          e.preventDefault();
           return false;
         }
 
-        // Show loading state
-        if (submitBtn) {
-          submitBtn.classList.add("loading");
-          submitBtn.disabled = true;
-        }
+        // Gửi dữ liệu qua AJAX
+        handleFormSubmit();
       });
     }
+  }
+
+  /**
+   * Xử lý gửi form đăng ký qua AJAX
+   */
+  function handleFormSubmit() {
+    // Show loading state
+    if (submitBtn) {
+      submitBtn.classList.add("loading");
+      submitBtn.disabled = true;
+    }
+
+    // Tạo FormData từ form
+    const formData = new FormData(form);
+
+    // Gửi request đến server
+    fetch(form.action || "/register", {
+      method: "POST",
+      body: formData,
+      headers: {
+        "X-Requested-With": "XMLHttpRequest",
+      },
+    })
+      .then((response) => {
+        if (response.ok) {
+          return response.text(); // Nhận response là text (có thể là redirect hoặc JSON)
+        }
+        throw new Error("Network response was not ok");
+      })
+      .then((data) => {
+        // Kiểm tra nếu response chứa error
+        if (data.includes("error") || data.includes("Error")) {
+          // Parse lỗi từ response (nếu server trả về HTML với error)
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(data, "text/html");
+          const errorMsg =
+            doc.querySelector(".alert-danger")?.textContent?.trim() ||
+            "Đăng ký thất bại";
+          showError(errorMsg);
+        } else {
+          // Đăng ký thành công
+          showSuccess("Đăng ký thành công! Đang chuyển hướng...");
+
+          // Chuyển hướng sau 2 giây
+          setTimeout(() => {
+            window.location.href = "/login";
+          }, 2000);
+        }
+      })
+      .catch((error) => {
+        console.error("Register error:", error);
+        showError("Có lỗi xảy ra. Vui lòng thử lại sau.");
+      })
+      .finally(() => {
+        // Ẩn loading state
+        if (submitBtn) {
+          submitBtn.classList.remove("loading");
+          submitBtn.disabled = false;
+        }
+      });
+  }
+
+  /**
+   * Hiển thị thông báo thành công
+   */
+  function showSuccess(message) {
+    hideAllAlerts();
+    const alertHtml = `
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle me-2"></i>
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    `;
+    form.insertAdjacentHTML("afterbegin", alertHtml);
+  }
+
+  /**
+   * Hiển thị thông báo lỗi
+   */
+  function showError(message) {
+    hideAllAlerts();
+    const alertHtml = `
+      <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-circle me-2"></i>
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    `;
+    form.insertAdjacentHTML("afterbegin", alertHtml);
+  }
+
+  /**
+   * Ẩn tất cả alert messages
+   */
+  function hideAllAlerts() {
+    const alerts = form.querySelectorAll(".alert");
+    alerts.forEach((alert) => alert.remove());
   }
 
   /**
@@ -209,13 +305,13 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!password || !passwordError) return;
 
     if (password.value.length === 0) {
-      showError(passwordError, "");
+      showFieldError(passwordError, "");
       password.classList.remove("is-valid", "is-invalid");
       return;
     }
 
     if (password.value.length < 8) {
-      showError(passwordError, "Mật khẩu phải có ít nhất 8 ký tự");
+      showFieldError(passwordError, "Mật khẩu phải có ít nhất 8 ký tự");
       password.classList.add("is-invalid");
       password.classList.remove("is-valid");
     } else {
@@ -242,7 +338,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (confirmPassword.value !== password.value) {
-      showError(confirmPasswordError, "Mật khẩu xác nhận không khớp");
+      showFieldError(confirmPasswordError, "Mật khẩu xác nhận không khớp");
       confirmPassword.classList.add("is-invalid");
       confirmPassword.classList.remove("is-valid");
     } else {
@@ -269,7 +365,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (!emailRegex.test(email.value)) {
-      showError(emailError, "Vui lòng nhập email hợp lệ");
+      showFieldError(emailError, "Vui lòng nhập email hợp lệ");
       email.classList.add("is-invalid");
       email.classList.remove("is-valid");
     } else {
@@ -294,7 +390,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (nameField.value.trim().length < 2) {
-      showError(errorElement, fieldName + " phải có ít nhất 2 ký tự");
+      showFieldError(errorElement, fieldName + " phải có ít nhất 2 ký tự");
       nameField.classList.add("is-invalid");
       nameField.classList.remove("is-valid");
     } else {
@@ -325,7 +421,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     requiredFields.forEach(({ field, errorId, name }) => {
       if (field && field.value.trim() === "") {
-        showError(
+        showFieldError(
           document.getElementById(errorId),
           name + " không được để trống"
         );
@@ -340,7 +436,7 @@ document.addEventListener("DOMContentLoaded", function () {
       email.value &&
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)
     ) {
-      showError(
+      showFieldError(
         document.getElementById("emailError"),
         "Vui lòng nhập email hợp lệ"
       );
@@ -350,7 +446,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Validate password strength
     if (password && password.value && password.value.length < 8) {
-      showError(
+      showFieldError(
         document.getElementById("passwordError"),
         "Mật khẩu phải có ít nhất 8 ký tự"
       );
@@ -364,7 +460,7 @@ document.addEventListener("DOMContentLoaded", function () {
       password &&
       confirmPassword.value !== password.value
     ) {
-      showError(
+      showFieldError(
         document.getElementById("confirmPasswordError"),
         "Mật khẩu xác nhận không khớp"
       );
@@ -374,7 +470,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Validate terms checkbox
     if (termsCheck && !termsCheck.checked) {
-      showError(
+      showFieldError(
         document.getElementById("termsError"),
         "Bạn phải đồng ý với điều khoản sử dụng"
       );
@@ -385,9 +481,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /**
-   * Show error message
+   * Show field validation error message
    */
-  function showError(errorElement, message) {
+  function showFieldError(errorElement, message) {
     if (errorElement) {
       errorElement.textContent = message;
       errorElement.style.display = "block";

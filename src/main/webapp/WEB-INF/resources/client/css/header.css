@@ -1,8 +1,3 @@
-/* 
- * CSS cho Header - Marketplace
- * Sử dụng các biến từ global.css
- */
-
 /* ===== HEADER CHÍNH - THIẾT KẾ MÀU CAM SHOPEE ===== */
 .main-header {
   background: var(--primary-gradient);

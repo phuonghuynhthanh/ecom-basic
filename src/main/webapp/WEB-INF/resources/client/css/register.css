@@ -1,8 +1,3 @@
-/* 
- * CSS cho trang đăng ký - Marketplace
- * Shopee Orange Theme
- */
-
 /* Container chính cho trang đăng ký */
 .register-container {
   padding: 40px 20px;
@@ -215,7 +210,7 @@
 .btn-register {
   background: linear-gradient(135deg, #ee4d2d 0%, #ff6b35 100%);
   border: none;
-  color: white;
+  color: white !important;
   padding: 14px 24px;
   font-size: 1.1rem;
   font-weight: 600;
