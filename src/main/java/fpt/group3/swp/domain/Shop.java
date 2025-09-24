@@ -52,6 +52,6 @@ public class Shop implements Serializable {
     @ToString.Exclude
     private Set<Product> products = new HashSet<>();
 
-    @OneToMany(mappedBy = "shop")
-    private Set<OrderItem> orderItems;
+    @OneToMany(mappedBy = "shop", cascade = CascadeType.ALL)
+    private Set<Review> reviews = new HashSet<>();
 }
