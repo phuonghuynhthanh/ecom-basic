@@ -15,6 +15,9 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.ArrayList;
 
 @Controller
 @RequiredArgsConstructor
@@ -81,8 +84,18 @@ public class SellerManageController {
     // ===== ADMIN: danh sách đang chờ duyệt =====
     @GetMapping("/admin/seller/requests")
     public String listPending(Model model) {
+        // Get pending requests
         List<Shop> pending = shopRepo.findAllByVerifyStatus(VerifyStatus.PENDING);
         model.addAttribute("pending", pending);
+
+        // Set up layout attributes
+        model.addAttribute("pageTitle", "Duyệt yêu cầu Seller");
+        model.addAttribute("pageDescription", "Quản lý và xét duyệt các yêu cầu đăng ký bán hàng");
+        
+
+        // Set up content page for master layout
+        model.addAttribute("contentPage", "/WEB-INF/view/admin/seller/seller-requests-content.jsp");
+        
         return "admin/seller/seller-requests";
     }
 
