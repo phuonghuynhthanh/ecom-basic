@@ -62,7 +62,7 @@ public class User implements Serializable {
     private String resetToken;
     private LocalDateTime resetTokenExpiry;
 
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "user")
     @ToString.Exclude
     private Shop shop;
 
