@@ -15,9 +15,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
-import java.util.Map;
-import java.util.HashMap;
-import java.util.ArrayList;
 
 @Controller
 @RequiredArgsConstructor
@@ -30,15 +27,20 @@ public class SellerManageController {
     private Long getUserIdFromSession(HttpSession session) {
         Object id = session.getAttribute("id");
         if (id == null) throw new IllegalStateException("User chưa đăng nhập");
-        return Long.valueOf(id.toString()); // an toàn cho Integer/String/Long
+        return Long.valueOf(id.toString());
     }
 
-    // ===== CUSTOMER: hiển thị form đăng ký Seller =====
+    // ===== CUSTOMER: hiển thị form đăng ký Seller (prefill từ DRAFT/REJECTED/PENDING) =====
     @GetMapping("/seller/register")
     public String showRegisterForm(Model model, HttpSession session) {
         Long userId = getUserIdFromSession(session);
 
         Shop existing = shopRepo.findByUser_Id(userId).orElse(null);
+
+        if (existing != null && existing.getVerifyStatus() == VerifyStatus.APPROVED) {
+            return "redirect:/seller/dashboard";
+        }
+
         SellerRegistrationDTO dto = new SellerRegistrationDTO();
 
         if (existing != null) {
@@ -52,30 +54,70 @@ public class SellerManageController {
             dto.setBankAccountName(existing.getBankAccountName());
             model.addAttribute("currentStatus", existing.getVerifyStatus());
         } else {
-            model.addAttribute("currentStatus", VerifyStatus.REJECTED); // coi như chưa đăng ký
+            model.addAttribute("currentStatus", VerifyStatus.DRAFT); // chưa có hồ sơ -> DRAFT
         }
 
         model.addAttribute("sellerForm", dto);
-        return "seller/auth/register"; // JSP ở /WEB-INF/views/seller/auth/register.jsp
+        return "seller/auth/register";
     }
 
-    // Xử lý submit
+    /** Lưu NHÁP (DRAFT) khi user bấm Next/Save trong wizard */
+    @PostMapping("/seller/register/save-draft")
+    public String saveDraft(@Valid @ModelAttribute("sellerForm") SellerRegistrationDTO form,
+                            BindingResult br,
+                            RedirectAttributes ra,
+                            HttpSession session,
+                            Model model) {
+        Long userId = getUserIdFromSession(session);
+
+        // ⛳ Nếu đã là SELLER -> dashboard
+        Shop existing = shopRepo.findByUser_Id(userId).orElse(null);
+        if (existing != null && existing.getVerifyStatus() == VerifyStatus.APPROVED) {
+            return "redirect:/seller/dashboard";
+        }
+
+        if (br.hasErrors()) {
+            model.addAttribute("error", "Vui lòng kiểm tra lại các trường.");
+            return "seller/auth/register";
+        }
+        try {
+            sellerService.saveDraft(userId, form);
+            ra.addFlashAttribute("success", "Đã lưu nháp hồ sơ.");
+            return "redirect:/seller/register";
+        } catch (Exception ex) {
+            model.addAttribute("error", ex.getMessage());
+            return "seller/auth/register";
+        }
+    }
+
+    /** GỬI XÉT DUYỆT (PENDING) */
     @PostMapping("/seller/register")
     public String submitRegister(@Valid @ModelAttribute("sellerForm") SellerRegistrationDTO form,
                                  BindingResult br,
                                  RedirectAttributes ra,
                                  HttpSession session,
                                  Model model) {
+        Long userId = getUserIdFromSession(session);
+
+        // ⛳ Nếu đã là SELLER -> dashboard
+        Shop existing = shopRepo.findByUser_Id(userId).orElse(null);
+        if (existing != null && existing.getVerifyStatus() == VerifyStatus.APPROVED) {
+            return "redirect:/seller/dashboard";
+        }
+
         if (br.hasErrors()) {
             model.addAttribute("error", "Vui lòng kiểm tra lại các trường bắt buộc.");
             return "seller/auth/register";
         }
         try {
-            Long userId = getUserIdFromSession(session);
             Shop shop = sellerService.submit(userId, form);
-            ra.addFlashAttribute("success", "Đã gửi yêu cầu. Trạng thái hiện tại: " + shop.getVerifyStatus());
+            ra.addFlashAttribute("success", "Đã gửi xét duyệt. Trạng thái: " + shop.getVerifyStatus());
             return "redirect:/seller/register";
         } catch (Exception ex) {
+            // Nếu service ném lỗi “đã là người bán” (phòng trường hợp)
+            if ("Tài khoản đã là người bán.".equals(ex.getMessage())) {
+                return "redirect:/seller/dashboard";
+            }
             model.addAttribute("error", ex.getMessage());
             return "seller/auth/register";
         }
@@ -84,18 +126,11 @@ public class SellerManageController {
     // ===== ADMIN: danh sách đang chờ duyệt =====
     @GetMapping("/admin/seller/requests")
     public String listPending(Model model) {
-        // Get pending requests
         List<Shop> pending = shopRepo.findAllByVerifyStatus(VerifyStatus.PENDING);
         model.addAttribute("pending", pending);
-
-        // Set up layout attributes
         model.addAttribute("pageTitle", "Duyệt yêu cầu Seller");
         model.addAttribute("pageDescription", "Quản lý và xét duyệt các yêu cầu đăng ký bán hàng");
-        
-
-        // Set up content page for master layout
         model.addAttribute("contentPage", "/WEB-INF/view/admin/seller/seller-requests-content.jsp");
-        
         return "admin/seller/seller-requests";
     }
 

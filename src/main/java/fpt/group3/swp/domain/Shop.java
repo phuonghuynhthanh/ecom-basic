@@ -39,7 +39,7 @@ public class Shop implements Serializable {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "verify_status", length = 20, nullable = false)
-    private VerifyStatus verifyStatus = VerifyStatus.PENDING;
+    private VerifyStatus verifyStatus = VerifyStatus.DRAFT;
 
     private LocalDateTime verifiedAt;
     private Long verifyBy;
@@ -70,7 +70,7 @@ public class Shop implements Serializable {
     void prePersist() {
         if (createdAt == null) createdAt = LocalDate.now();
         if (ratingAvg == null) ratingAvg = 0d;
-        if (verifyStatus == null) verifyStatus = VerifyStatus.PENDING;
+        if (verifyStatus == null) verifyStatus = VerifyStatus.DRAFT;
     }
 
     @ManyToMany(mappedBy = "shops")
