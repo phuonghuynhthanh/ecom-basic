@@ -7,10 +7,16 @@ package fpt.group3.swp.reposirory;/* AnVo
     ProjectName: swp 
 */
 
+import fpt.group3.swp.common.Status;
 import fpt.group3.swp.domain.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 
 @Repository
-public interface ProductRepository extends JpaRepository<Product, Long> {}
+public interface ProductRepository extends JpaRepository<Product, Long> {
+    List<Product> findAllByShop_IdAndIsDeletedFalseOrderByUpdatedAtDesc(Long shopId);
+    List<Product> findAllByShop_IdOrderByUpdatedAtDesc(Long shopId);
+}
