@@ -75,4 +75,7 @@
 
         <p><button type="submit">Lưu thông tin</button></p>
     </form>
+    <a href="${pageContext.request.contextPath}/account/change-password<c:if test='${not empty u.id}'>?userId=${u.id}</c:if>">
+        Đổi mật khẩu
+    </a>
 </c:if>
