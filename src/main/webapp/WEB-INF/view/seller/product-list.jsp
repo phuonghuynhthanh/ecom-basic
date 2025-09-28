@@ -43,7 +43,7 @@
                 <td>${p.name}</td>
                 <td>
                     <c:if test="${not empty p.imageUrl}">
-                        <img src="${pageContext.request.contextPath}/resources/images/${p.imageUrl}" width="80"/>
+                        <img src="${pageContext.request.contextPath}/images/${p.imageUrl}" width="80"/>
                     </c:if>
                 </td>
                 <td>
