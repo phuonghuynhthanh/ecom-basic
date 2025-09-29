@@ -193,7 +193,8 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label class="form-label" for="bankCode">Ngân hàng <span class="required">*</span></label>
+                                        <label class="form-label" for="bankCode">Ngân hàng <span
+                                                class="required">*</span></label>
                                         <form:select path="bankCode" class="form-control">
                                             <form:option value="" label="-- Chọn ngân hàng --" />
                                             <form:option value="VCB" label="Vietcombank (VCB)" />
@@ -234,12 +235,12 @@
                                             <form:option value="OTHER" label="Ngân hàng khác" />
                                         </form:select>
                                         <form:errors path="bankCode" class="error-message" />
-                                        
+
                                         <!-- Input for other bank name -->
                                         <div id="otherBankInput" style="display: none; margin-top: 10px;">
                                             <label class="form-label" for="otherBankName">Tên ngân hàng khác</label>
-                                            <input type="text" id="otherBankName" name="otherBankName" class="form-control" 
-                                                   placeholder="Nhập tên ngân hàng" />
+                                            <input type="text" id="otherBankName" name="otherBankName"
+                                                class="form-control" placeholder="Nhập tên ngân hàng" />
                                         </div>
                                     </div>
 
@@ -278,13 +279,13 @@
                 <!-- Bank selection logic -->
                 <script>
                     // Handle bank selection change
-                    document.addEventListener('DOMContentLoaded', function() {
+                    document.addEventListener('DOMContentLoaded', function () {
                         const bankSelect = document.getElementById('bankCode');
                         const otherBankInput = document.getElementById('otherBankInput');
                         const otherBankNameInput = document.getElementById('otherBankName');
-                        
+
                         if (bankSelect) {
-                            bankSelect.addEventListener('change', function() {
+                            bankSelect.addEventListener('change', function () {
                                 if (this.value === 'OTHER') {
                                     otherBankInput.style.display = 'block';
                                     otherBankNameInput.setAttribute('required', 'required');
