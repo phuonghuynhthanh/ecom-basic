@@ -66,16 +66,25 @@ function setActiveMenu() {
         if (href) {
           // More precise matching for product pages
           if (
-            (currentPath.includes("/products/create") && href.includes("/products/create")) ||
-            (currentPath.includes("/products/list") && href.includes("/products/list")) ||
-            (currentPath.includes("/products") && !currentPath.includes("/products/create") && !currentPath.includes("/products/list") && href.includes("/products") && !href.includes("/products/create"))
+            (currentPath.includes("/products/create") &&
+              href.includes("/products/create")) ||
+            (currentPath.includes("/products/list") &&
+              href.includes("/products/list")) ||
+            (currentPath.includes("/products") &&
+              !currentPath.includes("/products/create") &&
+              !currentPath.includes("/products/list") &&
+              href.includes("/products") &&
+              !href.includes("/products/create"))
           ) {
             link.classList.add("active");
           }
         }
       });
     }
-  } else if (currentPath === "/seller" || currentPath.includes("/seller/dashboard")) {
+  } else if (
+    currentPath === "/seller" ||
+    currentPath.includes("/seller/dashboard")
+  ) {
     // Dashboard page - this should only be active on dashboard
     const dashboardLink = document.querySelector(".nav-link[href*='/seller']");
     if (dashboardLink && !dashboardLink.closest(".submenu")) {
