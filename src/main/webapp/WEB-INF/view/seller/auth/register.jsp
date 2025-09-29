@@ -16,6 +16,8 @@
                 <link rel="stylesheet" href="/resources/seller/css/register-form.css">
                 <!-- Status Card CSS -->
                 <link rel="stylesheet" href="/resources/seller/css/status-card.css">
+                <!-- Home Button CSS -->
+                <link rel="stylesheet" href="/resources/seller/css/home-button.css">
                 <!-- Font Awesome -->
                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
             </head>
@@ -25,6 +27,14 @@
                     <div class="register-wrapper">
                         <!-- Left Banner Section -->
                         <div class="register-banner">
+                            <!-- Back to Home Button -->
+                            <div class="back-to-home">
+                                <a href="${pageContext.request.contextPath}/" class="home-button">
+                                    <i class="fas fa-home"></i>
+                                    <span>Về trang chủ</span>
+                                </a>
+                            </div>
+
                             <div class="banner-content">
                                 <h1 class="banner-title">Bắt đầu hành trình bán hàng của bạn</h1>
                                 <p class="banner-description">Tham gia cộng đồng người bán của Fashion Shop và mở rộng
