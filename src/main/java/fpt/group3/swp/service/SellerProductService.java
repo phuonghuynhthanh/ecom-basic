@@ -34,7 +34,7 @@ public class SellerProductService {
         form.setShopId(shopId); // ép theo shop hiện tại
         model.addAttribute("form", form);
         model.addAttribute("categories", categoryRepo.findAll());
-        return "seller/product-create";
+        return "seller/product/create/product-create";
     }
 
     @Transactional
@@ -57,7 +57,7 @@ public class SellerProductService {
         model.addAttribute("form", form);
         model.addAttribute("imageUrls", imageUrls);
         model.addAttribute("variantRows", rows);
-        return "seller/product-create-variants";
+        return "seller/product/create/product-create-variants";
     }
 
     @Transactional
@@ -138,7 +138,7 @@ public class SellerProductService {
         model.addAttribute("shop", shopRepo.findById(shopId).orElse(null));
         model.addAttribute("products", products);
         model.addAttribute("showDeleted", showDeleted);
-        return "seller/product-list";
+        return "seller/product/list/product-list";
     }
 
     @Transactional
@@ -184,7 +184,7 @@ public class SellerProductService {
         model.addAttribute("categories", categoryRepo.findAll());
         model.addAttribute("variants", variants);
         model.addAttribute("variantDisplay", variantDisplay);
-        return "seller/product-edit";
+        return "seller/product/edit/product-edit";
     }
 
     @Transactional
