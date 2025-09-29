@@ -266,16 +266,6 @@
     margin-left: 0;
     width: 100%;
   }
-
-  /* Mobile submenu adjustments */
-  .submenu-link {
-    padding-left: calc(var(--seller-spacing-lg) + 25px);
-    font-size: 0.85rem;
-  }
-
-  .nav-link-text {
-    font-size: 0.9rem;
-  }
 }
 
 /* Mobile Menu Overlay */

@@ -40,10 +40,15 @@
         </head>
 
         <body class="seller-body">
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle d-lg-none" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+
             <!-- Seller Layout Container -->
             <div class="seller-layout">
                 <!-- Include Sidebar -->
-                <jsp:include page="sidebar.jsp" />
+                <jsp:include page="/WEB-INF/view/seller/layout/sidebar.jsp" />
 
                 <!-- Main Content Area -->
                 <main class="seller-main" id="sellerMain">

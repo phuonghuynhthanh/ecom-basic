@@ -1,244 +1,474 @@
-<%@page contentType="text/html" pageEncoding="UTF-8" %>
+<%@ page contentType="text/html; charset=UTF-8" %>
     <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
-        <!-- Product Create Content -->
-        <div class="seller-product-create">
-            <!-- Page Header -->
-            <div class="seller-page-header">
-                <div class="container-fluid">
-                    <div class="row align-items-center">
-                        <div class="col">
-                            <h1 class="page-title">
-                                <i class="fas fa-plus-circle me-3"></i>
-                                Thêm sản phẩm mới
-                            </h1>
-                            <p class="page-subtitle">
-                                Bước 1: Thông tin cơ bản và biến thể sản phẩm
-                            </p>
+        <!-- Modern Product Creation Page -->
+        <div class="product-create-container">
+            <!-- Page Header with Progress -->
+            <div class="page-header-card">
+                <div class="page-header-content">
+                    <h1 class="page-title">
+                        <i class="fas fa-plus-circle"></i>
+                        Tạo sản phẩm mới
+                    </h1>
+                    <p class="page-description">Thêm sản phẩm vào cửa hàng của bạn với các thông tin chi tiết</p>
+                </div>
+
+                <!-- Progress Steps -->
+                <div class="progress-steps">
+                    <div class="step active">
+                        <div class="step-circle">
+                            <i class="fas fa-info-circle"></i>
                         </div>
-                        <div class="col-auto">
-                            <a href="<c:url value='/seller/products'/>" class="btn btn-outline-light">
-                                <i class="fas fa-arrow-left"></i>
-                                Quay lại danh sách
-                            </a>
+                        <span class="step-label">Thông tin cơ bản</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-circle">
+                            <i class="fas fa-palette"></i>
                         </div>
+                        <span class="step-label">Biến thể</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-circle">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span class="step-label">Hoàn thành</span>
                     </div>
                 </div>
             </div>
 
             <!-- Success Message -->
             <c:if test="${param.createdId != null}">
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
-                    <i class="fas fa-check-circle me-2"></i>
-                    Đã tạo sản phẩm thành công với ID: <strong>${param.createdId}</strong>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                <div class="alert alert-success alert-modern">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="alert-content">
+                        <strong>Thành công!</strong>
+                        <p>Đã tạo sản phẩm ID: <span class="highlight">${param.createdId}</span></p>
+                    </div>
                 </div>
             </c:if>
 
-            <!-- Shop Selection -->
-            <div class="seller-card mb-4">
-                <h5 class="card-title">Chọn cửa hàng</h5>
-                <form method="get" action="" class="shop-selection-form">
-                    <div class="row align-items-center">
-                        <div class="col-md-6">
-                            <select name="shopId" onchange="this.form.submit()" class="form-select">
-                                <option value="">-- Chọn cửa hàng --</option>
-                                <c:forEach items="${shops}" var="s">
-                                    <option value="${s.id}" <c:if test="${form.shopId==s.id}">selected</c:if>>
-                                        [${s.id}] ${s.displayName}
-                                    </option>
-                                </c:forEach>
-                            </select>
+            <!-- Shop Selection Card -->
+            <div class="form-card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-store"></i>
+                        Chọn cửa hàng
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <form method="get" action="" class="shop-selector-form">
+                        <div class="shop-selector">
+                            <label class="form-label">Cửa hàng <span class="required">*</span></label>
+                            <div class="select-wrapper">
+                                <select name="shopId" onchange="this.form.submit()" class="form-select">
+                                    <option value="">-- Chọn cửa hàng --</option>
+                                    <c:forEach items="${shops}" var="s">
+                                        <option value="${s.id}" <c:if test="${form.shopId==s.id}">selected</c:if>>
+                                            <i class="fas fa-store"></i> [${s.id}] ${s.displayName}
+                                        </option>
+                                    </c:forEach>
+                                </select>
+                                <i class="fas fa-chevron-down select-icon"></i>
+                            </div>
                         </div>
-                        <div class="col-md-6">
-                            <small class="text-muted">Vui lòng chọn cửa hàng để tiếp tục tạo sản phẩm</small>
+                    </form>
+
+                    <c:if test="${form.shopId == null}">
+                        <div class="alert alert-warning alert-modern">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div class="alert-content">
+                                <strong>Chú ý!</strong>
+                                <p>Vui lòng chọn cửa hàng trước khi tạo sản phẩm</p>
+                            </div>
                         </div>
-                    </div>
-                </form>
+                    </c:if>
+                </div>
             </div>
 
-            <!-- Warning if no shop selected -->
-            <c:if test="${form.shopId == null}">
-                <div class="alert alert-warning" role="alert">
-                    <i class="fas fa-exclamation-triangle me-2"></i>
-                    <strong>Cần chọn cửa hàng!</strong> Hãy chọn cửa hàng trước khi tạo sản phẩm.
-                </div>
-            </c:if>
-
-            <!-- Product Creation Form -->
+            <!-- Main Product Form -->
             <c:if test="${form.shopId != null}">
-                <form method="post" enctype="multipart/form-data" class="product-create-form">
+                <form method="post" enctype="multipart/form-data" class="product-form" id="productForm">
                     <c:if test="${_csrf != null}">
                         <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
                     </c:if>
                     <input type="hidden" name="shopId" value="${form.shopId}" />
 
-                    <!-- Basic Information -->
-                    <div class="seller-card mb-4">
-                        <h5 class="card-title">Thông tin cơ bản</h5>
-                        <div class="row">
-                            <div class="col-md-8">
-                                <div class="mb-3">
-                                    <label for="productName" class="form-label">Tên sản phẩm <span
-                                            class="text-danger">*</span></label>
-                                    <input type="text" class="form-control" id="productName" name="name"
-                                        value="${form.name}" required placeholder="Nhập tên sản phẩm..." />
+                    <!-- Basic Information Card -->
+                    <div class="form-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-info-circle"></i>
+                                Thông tin cơ bản
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-grid">
+                                <!-- Product Name -->
+                                <div class="form-group">
+                                    <label class="form-label">Tên sản phẩm <span class="required">*</span></label>
+                                    <div class="input-wrapper">
+                                        <input type="text" name="name" value="${form.name}" class="form-input"
+                                            placeholder="Nhập tên sản phẩm..." required />
+                                        <div class="char-counter">
+                                            <span class="current">0</span>/<span class="max">120</span>
+                                        </div>
+                                    </div>
+                                    <small class="form-hint">Tên sản phẩm nên rõ ràng, dễ hiểu và tối đa 120 ký
+                                        tự</small>
                                 </div>
 
-                                <div class="mb-3">
-                                    <label for="productDescription" class="form-label">Mô tả sản phẩm</label>
-                                    <textarea class="form-control" id="productDescription" name="description" rows="4"
-                                        placeholder="Mô tả chi tiết về sản phẩm...">${form.description}</textarea>
+                                <!-- Description -->
+                                <div class="form-group">
+                                    <label class="form-label">Mô tả sản phẩm</label>
+                                    <div class="textarea-wrapper">
+                                        <textarea name="description" rows="5" class="form-textarea"
+                                            placeholder="Mô tả chi tiết về sản phẩm của bạn...">${form.description}</textarea>
+                                        <div class="char-counter">
+                                            <span class="current">0</span>/<span class="max">3000</span>
+                                        </div>
+                                    </div>
+                                    <small class="form-hint">Mô tả chi tiết sẽ giúp khách hàng hiểu rõ hơn về sản
+                                        phẩm</small>
                                 </div>
                             </div>
-                            <div class="col-md-4">
-                                <div class="mb-3">
-                                    <label class="form-label">Danh mục sản phẩm</label>
-                                    <div class="category-checkboxes">
-                                        <c:forEach items="${categories}" var="cat">
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" name="categoryIds"
-                                                    value="${cat.id}" id="cat_${cat.id}" />
-                                                <label class="form-check-label" for="cat_${cat.id}">
-                                                    ${cat.name}
-                                                </label>
+                        </div>
+                    </div>
+
+                    <!-- Category Selection Card -->
+                    <div class="form-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-tags"></i>
+                                Danh mục sản phẩm
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="category-grid">
+                                <c:forEach items="${categories}" var="cat">
+                                    <label class="category-item">
+                                        <input type="checkbox" name="categoryIds" value="${cat.id}"
+                                            class="category-checkbox" />
+                                        <div class="category-card">
+                                            <i class="fas fa-tag category-icon"></i>
+                                            <span class="category-name">${cat.name}</span>
+                                            <div class="checkmark">
+                                                <i class="fas fa-check"></i>
                                             </div>
-                                        </c:forEach>
+                                        </div>
+                                    </label>
+                                </c:forEach>
+                            </div>
+                            <small class="form-hint">Chọn danh mục phù hợp để khách hàng dễ dàng tìm thấy sản
+                                phẩm</small>
+                        </div>
+                    </div>
+
+                    <!-- Image Upload Card -->
+                    <div class="form-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-images"></i>
+                                Hình ảnh sản phẩm
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="image-upload-area">
+                                <input type="file" name="images" multiple accept="image/*" class="image-input"
+                                    id="imageInput" />
+                                <label for="imageInput" class="image-upload-label">
+                                    <div class="upload-content">
+                                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                                        <h4>Kéo thả hoặc click để chọn ảnh</h4>
+                                        <p>Tối đa 10 ảnh, kích thước tối đa 5MB mỗi ảnh</p>
+                                        <div class="upload-button">
+                                            <i class="fas fa-plus"></i>
+                                            Chọn ảnh
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="image-preview-container" id="imagePreview"></div>
+                            <small class="form-hint">
+                                <i class="fas fa-info-circle"></i>
+                                Ảnh đầu tiên sẽ là ảnh đại diện. Định dạng: JPG, PNG, WEBP
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Pricing & Variants Card -->
+                    <div class="form-card pricing-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-tag"></i>
+                                Định giá & Biến thể sản phẩm
+                            </h3>
+                            <div class="card-subtitle">
+                                Thiết lập giá cả và các tùy chọn cho sản phẩm của bạn
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <!-- Variant Toggle Section -->
+                            <div class="variant-toggle-section">
+                                <div class="toggle-container">
+                                    <label class="toggle-switch-modern">
+                                        <input type="checkbox" name="hasVariants" value="true" id="variantToggle" />
+                                        <span class="toggle-slider-modern">
+                                            <span class="toggle-button"></span>
+                                        </span>
+                                    </label>
+                                    <div class="toggle-content">
+                                        <h4 class="toggle-title">Sản phẩm có nhiều biến thể</h4>
+                                        <p class="toggle-description">
+                                            Bật tùy chọn này nếu sản phẩm có các phiên bản khác nhau như màu sắc, kích
+                                            thước, dung lượng...
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Simple Pricing Section -->
+                            <div id="simplePricing" class="pricing-section active">
+                                <div class="pricing-header">
+                                    <h4 class="section-title">
+                                        <i class="fas fa-dollar-sign"></i>
+                                        Thiết lập giá bán
+                                    </h4>
+                                    <p class="section-description">Nhập giá bán cho sản phẩm đơn giản (không có biến
+                                        thể)</p>
+                                </div>
+
+                                <div class="price-input-group">
+                                    <label class="form-label">Giá bán <span class="required">*</span></label>
+                                    <div class="price-input-container">
+                                        <div class="price-input-wrapper">
+                                            <span class="currency-symbol">₫</span>
+                                            <input type="number" step="1000" name="price" value="${form.price}"
+                                                class="form-input price-input" placeholder="Nhập giá sản phẩm..."
+                                                min="0" max="999999999" />
+                                            <div class="price-helper">
+                                                <span class="price-format">VNĐ</span>
+                                            </div>
+                                        </div>
+                                        <div class="price-suggestions">
+                                            <button type="button" class="price-suggestion"
+                                                data-price="50000">50K</button>
+                                            <button type="button" class="price-suggestion"
+                                                data-price="100000">100K</button>
+                                            <button type="button" class="price-suggestion"
+                                                data-price="200000">200K</button>
+                                            <button type="button" class="price-suggestion"
+                                                data-price="500000">500K</button>
+                                        </div>
+                                    </div>
+                                    <div class="price-validation-message"></div>
+                                    <small class="form-hint">
+                                        <i class="fas fa-info-circle"></i>
+                                        Giá nên hợp lý và cạnh tranh so với thị trường
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- Variant Configuration Section -->
+                            <div id="variantConfig" class="variant-section" style="display: none;">
+                                <div class="variant-header">
+                                    <h4 class="section-title">
+                                        <i class="fas fa-palette"></i>
+                                        Cấu hình biến thể sản phẩm
+                                    </h4>
+                                    <p class="section-description">Tạo các tùy chọn khác nhau cho sản phẩm như màu sắc,
+                                        kích thước, phong cách...</p>
+                                </div>
+
+                                <div class="variant-groups">
+                                    <!-- Variant Group 1 -->
+                                    <div class="variant-group" data-group="1">
+                                        <div class="variant-group-header">
+                                            <h5 class="group-title">
+                                                <span class="group-number">1</span>
+                                                <i class="fas fa-palette"></i>
+                                                Nhóm biến thể đầu tiên
+                                                <span class="required-badge">Bắt buộc</span>
+                                            </h5>
+                                            <p class="group-description">Thiết lập nhóm biến thể chính cho sản phẩm</p>
+                                        </div>
+
+                                        <div class="group-inputs">
+                                            <div class="input-row">
+                                                <div class="form-group">
+                                                    <label class="form-label">
+                                                        <i class="fas fa-tag"></i>
+                                                        Tên nhóm <span class="required">*</span>
+                                                    </label>
+                                                    <input type="text" name="group1Name"
+                                                        class="form-input variant-name-input"
+                                                        placeholder="VD: Màu sắc, Kích thước, Chất liệu..."
+                                                        maxlength="50" />
+                                                    <div class="input-suggestions">
+                                                        <button type="button" class="suggestion-btn"
+                                                            data-value="Màu sắc">Màu sắc</button>
+                                                        <button type="button" class="suggestion-btn"
+                                                            data-value="Kích thước">Kích thước</button>
+                                                        <button type="button" class="suggestion-btn"
+                                                            data-value="Chất liệu">Chất liệu</button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label class="form-label">
+                                                        <i class="fas fa-list"></i>
+                                                        Các tùy chọn <span class="required">*</span>
+                                                    </label>
+                                                    <div class="values-input-container">
+                                                        <input type="text" name="group1Values"
+                                                            class="form-input variant-values-input"
+                                                            placeholder="VD: Đỏ, Xanh, Vàng (phân cách bằng dấu phẩy)"
+                                                            maxlength="500" />
+                                                        <div class="values-count">
+                                                            <span class="count">0</span> tùy chọn
+                                                        </div>
+                                                    </div>
+                                                    <div class="values-preview"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Variant Group 2 -->
+                                    <div class="variant-group optional-group" data-group="2">
+                                        <div class="variant-group-header">
+                                            <h5 class="group-title">
+                                                <span class="group-number">2</span>
+                                                <i class="fas fa-tags"></i>
+                                                Nhóm biến thể thứ hai
+                                                <span class="optional-badge">Tùy chọn</span>
+                                            </h5>
+                                            <p class="group-description">Thêm nhóm biến thể thứ hai để tạo tổ hợp đa
+                                                dạng hơn</p>
+                                        </div>
+
+                                        <div class="group-inputs">
+                                            <div class="input-row">
+                                                <div class="form-group">
+                                                    <label class="form-label">
+                                                        <i class="fas fa-tag"></i>
+                                                        Tên nhóm
+                                                    </label>
+                                                    <input type="text" name="group2Name"
+                                                        class="form-input variant-name-input"
+                                                        placeholder="VD: Size, Dung lượng, Phiên bản..."
+                                                        maxlength="50" />
+                                                    <div class="input-suggestions">
+                                                        <button type="button" class="suggestion-btn"
+                                                            data-value="Size">Size</button>
+                                                        <button type="button" class="suggestion-btn"
+                                                            data-value="Dung lượng">Dung lượng</button>
+                                                        <button type="button" class="suggestion-btn"
+                                                            data-value="Phiên bản">Phiên bản</button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group">
+                                                    <label class="form-label">
+                                                        <i class="fas fa-list"></i>
+                                                        Các tùy chọn
+                                                    </label>
+                                                    <div class="values-input-container">
+                                                        <input type="text" name="group2Values"
+                                                            class="form-input variant-values-input"
+                                                            placeholder="VD: S, M, L, XL (phân cách bằng dấu phẩy)"
+                                                            maxlength="500" />
+                                                        <div class="values-count">
+                                                            <span class="count">0</span> tùy chọn
+                                                        </div>
+                                                    </div>
+                                                    <div class="values-preview"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Variant Preview -->
+                                <div class="variant-preview-section">
+                                    <h5 class="preview-title">
+                                        <i class="fas fa-eye"></i>
+                                        Xem trước biến thể
+                                    </h5>
+                                    <div class="variants-preview-container">
+                                        <div class="preview-placeholder">
+                                            <i class="fas fa-cube"></i>
+                                            <p>Nhập thông tin nhóm biến thể để xem trước các tổ hợp sẽ được tạo</p>
+                                        </div>
+                                        <div class="variants-grid" style="display: none;"></div>
+                                    </div>
+                                    <div class="variant-summary">
+                                        <span class="summary-text">Tổng cộng: <strong class="variant-count">0</strong>
+                                            biến thể sẽ được tạo</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pricing Summary -->
+                            <div class="pricing-summary-section">
+                                <div class="summary-card">
+                                    <h5 class="summary-title">
+                                        <i class="fas fa-calculator"></i>
+                                        Tóm tắt định giá
+                                    </h5>
+                                    <div class="summary-content" id="pricingSummary">
+                                        <p class="summary-item">
+                                            <span class="label">Loại sản phẩm:</span>
+                                            <span class="value" id="productType">Sản phẩm đơn giản</span>
+                                        </p>
+                                        <div id="simplePricingSummary">
+                                            <p class="summary-item">
+                                                <span class="label">Giá bán:</span>
+                                                <span class="value price-value" id="simplePrice">Chưa nhập</span>
+                                            </p>
+                                        </div>
+                                        <div id="variantPricingSummary" style="display: none;">
+                                            <p class="summary-item">
+                                                <span class="label">Số biến thể:</span>
+                                                <span class="value" id="variantCount">0</span>
+                                            </p>
+                                            <p class="summary-item">
+                                                <span class="label">Giá sẽ được thiết lập:</span>
+                                                <span class="value">Ở bước tiếp theo</span>
+                                            </p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Product Images -->
-                    <div class="seller-card mb-4">
-                        <h5 class="card-title">Hình ảnh sản phẩm</h5>
-                        <div class="image-upload-area">
-                            <input type="file" name="images" multiple accept="image/*" class="form-control"
-                                id="productImages" />
-                            <div class="upload-info mt-2">
-                                <small class="text-muted">
-                                    <i class="fas fa-info-circle"></i>
-                                    Có thể chọn nhiều ảnh. Ảnh sẽ được lưu vào thư mục:
-                                    /resources/images/products/${form.shopId}/
-                                </small>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Variant Configuration -->
-                    <div class="seller-card mb-4">
-                        <h5 class="card-title">Cấu hình biến thể</h5>
-
-                        <div class="form-check form-switch mb-4">
-                            <input class="form-check-input" type="checkbox" name="hasVariants" value="true"
-                                id="hasVariantsSwitch" onchange="toggleVariantSections()" />
-                            <label class="form-check-label" for="hasVariantsSwitch">
-                                <strong>Sản phẩm có biến thể</strong>
-                                <small class="d-block text-muted">Bật nếu sản phẩm có nhiều lựa chọn như màu sắc, kích
-                                    thước...</small>
-                            </label>
-                        </div>
-
-                        <!-- No Variant Block -->
-                        <div id="noVariantBlock" class="variant-section">
-                            <div class="alert alert-info">
-                                <i class="fas fa-info-circle me-2"></i>
-                                Sản phẩm đơn giản không có biến thể
-                            </div>
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <label for="productPrice" class="form-label">Giá sản phẩm (VNĐ)</label>
-                                    <div class="input-group">
-                                        <input type="number" class="form-control" id="productPrice" name="price"
-                                            value="${form.price}" step="1000" min="0" />
-                                        <span class="input-group-text">₫</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Variant Block -->
-                        <div id="variantBlock" class="variant-section d-none">
-                            <div class="alert alert-warning">
-                                <i class="fas fa-layer-group me-2"></i>
-                                Cấu hình biến thể cho sản phẩm (tối đa 2 nhóm)
-                            </div>
-
-                            <!-- Variant Group 1 -->
-                            <div class="variant-group mb-4">
-                                <h6 class="fw-bold text-primary">
-                                    <i class="fas fa-tag me-2"></i>Nhóm biến thể 1
-                                </h6>
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <label class="form-label">Tên nhóm</label>
-                                        <input type="text" class="form-control" name="group1Name"
-                                            placeholder="VD: Màu sắc" />
-                                    </div>
-                                    <div class="col-md-8">
-                                        <label class="form-label">Giá trị (phân cách bằng dấu phẩy)</label>
-                                        <input type="text" class="form-control" name="group1Values"
-                                            placeholder="VD: Đỏ, Xanh, Vàng" />
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Variant Group 2 -->
-                            <div class="variant-group mb-4">
-                                <h6 class="fw-bold text-primary">
-                                    <i class="fas fa-tag me-2"></i>Nhóm biến thể 2
-                                </h6>
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <label class="form-label">Tên nhóm</label>
-                                        <input type="text" class="form-control" name="group2Name"
-                                            placeholder="VD: Kích thước" />
-                                    </div>
-                                    <div class="col-md-8">
-                                        <label class="form-label">Giá trị (phân cách bằng dấu phẩy)</label>
-                                        <input type="text" class="form-control" name="group2Values"
-                                            placeholder="VD: S, M, L, XL" />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Form Actions -->
+                    <!-- Action Buttons -->
                     <div class="form-actions">
-                        <div class="d-flex justify-content-between">
-                            <a href="<c:url value='/seller/products'/>" class="btn btn-outline-secondary">
-                                <i class="fas fa-times"></i>
-                                Hủy bỏ
-                            </a>
-                            <button type="submit" class="btn btn-primary btn-lg">
-                                <i class="fas fa-save"></i>
-                                Tạo sản phẩm
+                        <div class="action-buttons">
+                            <button type="button" class="btn btn-outline" onclick="history.back()">
+                                <i class="fas fa-arrow-left"></i>
+                                Quay lại
                             </button>
+
+                            <div class="primary-actions">
+                                <button type="submit"
+                                    formaction="${pageContext.request.contextPath}/seller/products/create"
+                                    class="btn btn-primary" id="saveDirectBtn">
+                                    <i class="fas fa-save"></i>
+                                    Lưu sản phẩm
+                                </button>
+
+                                <button type="submit"
+                                    formaction="${pageContext.request.contextPath}/seller/products/create-preview"
+                                    class="btn btn-primary" id="continueBtn" style="display: none;">
+                                    <i class="fas fa-arrow-right"></i>
+                                    Tiếp tục tạo biến thể
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </form>
             </c:if>
         </div>
-
-        <script>
-            function toggleVariantSections() {
-                const hasVariants = document.getElementById('hasVariantsSwitch').checked;
-                const noVariantBlock = document.getElementById('noVariantBlock');
-                const variantBlock = document.getElementById('variantBlock');
-
-                if (hasVariants) {
-                    noVariantBlock.classList.add('d-none');
-                    variantBlock.classList.remove('d-none');
-                } else {
-                    noVariantBlock.classList.remove('d-none');
-                    variantBlock.classList.add('d-none');
-                }
-            }
-
-            // Initialize on page load
-            document.addEventListener('DOMContentLoaded', function () {
-                toggleVariantSections();
-            });
-        </script>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo - Pricing & Variants Section</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --seller-primary: #ee4d2d;
+            --seller-secondary: #ff6b35;
+            --seller-text: #333333;
+            --seller-text-light: #666666;
+            --seller-border: #e8ecef;
+            --seller-bg: #f8f9fa;
+        }
+
+        body {
+            background: var(--seller-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+        }
+
+        .demo-header {
+            background: linear-gradient(135deg, var(--seller-primary) 0%, var(--seller-secondary) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--seller-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .required {
+            color: #dc2626;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e8ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-hint {
+            font-size: 0.875rem;
+            color: var(--seller-text-light);
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="demo-header">
+            <h1><i class="fas fa-rocket"></i> Demo: Enhanced Pricing & Variants</h1>
+            <p>Giao diện mới được cải thiện với UX/UI hiện đại</p>
+        </div>
+
+        <!-- Pricing & Variants Card - Copy từ JSP -->
+        <div class="form-card pricing-card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-tag"></i>
+                    Định giá & Biến thể sản phẩm
+                </h3>
+                <div class="card-subtitle">
+                    Thiết lập giá cả và các tùy chọn cho sản phẩm của bạn
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- Variant Toggle Section -->
+                <div class="variant-toggle-section">
+                    <div class="toggle-container">
+                        <label class="toggle-switch-modern">
+                            <input type="checkbox" name="hasVariants" value="true" id="variantToggle" />
+                            <span class="toggle-slider-modern">
+                                <span class="toggle-button"></span>
+                            </span>
+                        </label>
+                        <div class="toggle-content">
+                            <h4 class="toggle-title">Sản phẩm có nhiều biến thể</h4>
+                            <p class="toggle-description">
+                                Bật tùy chọn này nếu sản phẩm có các phiên bản khác nhau như màu sắc, kích thước, dung
+                                lượng...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simple Pricing Section -->
+                <div id="simplePricing" class="pricing-section active">
+                    <div class="pricing-header">
+                        <h4 class="section-title">
+                            <i class="fas fa-dollar-sign"></i>
+                            Thiết lập giá bán
+                        </h4>
+                        <p class="section-description">Nhập giá bán cho sản phẩm đơn giản (không có biến thể)</p>
+                    </div>
+
+                    <div class="price-input-group">
+                        <label class="form-label">Giá bán <span class="required">*</span></label>
+                        <div class="price-input-container">
+                            <div class="price-input-wrapper">
+                                <span class="currency-symbol">₫</span>
+                                <input type="number" step="1000" name="price" class="form-input price-input"
+                                    placeholder="Nhập giá sản phẩm..." min="0" max="999999999" />
+                                <div class="price-helper">
+                                    <span class="price-format">VNĐ</span>
+                                </div>
+                            </div>
+                            <div class="price-suggestions">
+                                <button type="button" class="price-suggestion" data-price="50000">50K</button>
+                                <button type="button" class="price-suggestion" data-price="100000">100K</button>
+                                <button type="button" class="price-suggestion" data-price="200000">200K</button>
+                                <button type="button" class="price-suggestion" data-price="500000">500K</button>
+                            </div>
+                        </div>
+                        <div class="price-validation-message"></div>
+                        <small class="form-hint">
+                            <i class="fas fa-info-circle"></i>
+                            Giá nên hợp lý và cạnh tranh so với thị trường
+                        </small>
+                    </div>
+                </div>
+
+                <!-- Variant Configuration Section -->
+                <div id="variantConfig" class="variant-section" style="display: none;">
+                    <div class="variant-header">
+                        <h4 class="section-title">
+                            <i class="fas fa-palette"></i>
+                            Cấu hình biến thể sản phẩm
+                        </h4>
+                        <p class="section-description">Tạo các tùy chọn khác nhau cho sản phẩm như màu sắc, kích thước,
+                            phong cách...</p>
+                    </div>
+
+                    <div class="variant-groups">
+                        <!-- Variant Group 1 -->
+                        <div class="variant-group" data-group="1">
+                            <div class="variant-group-header">
+                                <h5 class="group-title">
+                                    <span class="group-number">1</span>
+                                    <i class="fas fa-palette"></i>
+                                    Nhóm biến thể đầu tiên
+                                    <span class="required-badge">Bắt buộc</span>
+                                </h5>
+                                <p class="group-description">Thiết lập nhóm biến thể chính cho sản phẩm</p>
+                            </div>
+
+                            <div class="group-inputs">
+                                <div class="input-row">
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            <i class="fas fa-tag"></i>
+                                            Tên nhóm <span class="required">*</span>
+                                        </label>
+                                        <input type="text" name="group1Name" class="form-input variant-name-input"
+                                            placeholder="VD: Màu sắc, Kích thước, Chất liệu..." maxlength="50" />
+                                        <div class="input-suggestions">
+                                            <button type="button" class="suggestion-btn" data-value="Màu sắc">Màu
+                                                sắc</button>
+                                            <button type="button" class="suggestion-btn" data-value="Kích thước">Kích
+                                                thước</button>
+                                            <button type="button" class="suggestion-btn" data-value="Chất liệu">Chất
+                                                liệu</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">
+                                            <i class="fas fa-list"></i>
+                                            Các tùy chọn <span class="required">*</span>
+                                        </label>
+                                        <div class="values-input-container">
+                                            <input type="text" name="group1Values"
+                                                class="form-input variant-values-input"
+                                                placeholder="VD: Đỏ, Xanh, Vàng (phân cách bằng dấu phẩy)"
+                                                maxlength="500" />
+                                            <div class="values-count">
+                                                <span class="count">0</span> tùy chọn
+                                            </div>
+                                        </div>
+                                        <div class="values-preview"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Variant Preview -->
+                    <div class="variant-preview-section">
+                        <h5 class="preview-title">
+                            <i class="fas fa-eye"></i>
+                            Xem trước biến thể
+                        </h5>
+                        <div class="variants-preview-container">
+                            <div class="preview-placeholder">
+                                <i class="fas fa-cube"></i>
+                                <p>Nhập thông tin nhóm biến thể để xem trước các tổ hợp sẽ được tạo</p>
+                            </div>
+                            <div class="variants-grid" style="display: none;"></div>
+                        </div>
+                        <div class="variant-summary">
+                            <span class="summary-text">Tổng cộng: <strong class="variant-count">0</strong> biến thể sẽ
+                                được tạo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pricing Summary -->
+                <div class="pricing-summary-section">
+                    <div class="summary-card">
+                        <h5 class="summary-title">
+                            <i class="fas fa-calculator"></i>
+                            Tóm tắt định giá
+                        </h5>
+                        <div class="summary-content" id="pricingSummary">
+                            <p class="summary-item">
+                                <span class="label">Loại sản phẩm:</span>
+                                <span class="value" id="productType">Sản phẩm đơn giản</span>
+                            </p>
+                            <div id="simplePricingSummary">
+                                <p class="summary-item">
+                                    <span class="label">Giá bán:</span>
+                                    <span class="value price-value" id="simplePrice">Chưa nhập</span>
+                                </p>
+                            </div>
+                            <div id="variantPricingSummary" style="display: none;">
+                                <p class="summary-item">
+                                    <span class="label">Số biến thể:</span>
+                                    <span class="value" id="variantCount">0</span>
+                                </p>
+                                <p class="summary-item">
+                                    <span class="label">Giá sẽ được thiết lập:</span>
+                                    <span class="value">Ở bước tiếp theo</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 text-center">
+            <button class="btn btn-primary btn-lg">
+                <i class="fas fa-save"></i> Lưu thay đổi
+            </button>
+        </div>
+    </div>
+
+    <!-- Include CSS và JS từ project -->
+    <link rel="stylesheet" href="../webapp/WEB-INF/resources/seller/css/product-create.css">
+    <script src="../webapp/WEB-INF/resources/seller/js/product-pricing.js"></script>
+
+    <script>
+        // Test script for demo
+        console.log('Demo loaded successfully!');
+    </script>
+</body>
+
+</html>

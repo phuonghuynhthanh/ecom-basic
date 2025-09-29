@@ -1,12 +1,83 @@
 /**
  * Seller Sidebar Navigation
- * Handles submenu toggle functionality
+ * Handles submenu toggle functionality and mobile menu
  */
 
 document.addEventListener("DOMContentLoaded", function () {
   initializeSubmenuToggle();
   setActiveMenu();
+  initializeMobileMenu();
 });
+
+/**
+ * Initialize mobile menu functionality
+ */
+function initializeMobileMenu() {
+  const mobileToggle = document.getElementById("mobileMenuToggle");
+  const sidebar = document.querySelector(".seller-sidebar");
+  const mobileOverlay = document.getElementById("mobileOverlay");
+
+  if (mobileToggle && sidebar) {
+    mobileToggle.addEventListener("click", function () {
+      sidebar.classList.toggle("show");
+      document.body.classList.toggle("sidebar-open");
+
+      // Create overlay if it doesn't exist
+      if (!mobileOverlay) {
+        const overlay = document.createElement("div");
+        overlay.className = "mobile-overlay";
+        overlay.id = "mobileOverlay";
+        document.body.appendChild(overlay);
+
+        overlay.addEventListener("click", function () {
+          closeMobileMenu();
+        });
+      }
+    });
+  }
+
+  // Close menu when clicking outside
+  document.addEventListener("click", function (e) {
+    if (window.innerWidth <= 768) {
+      const isClickInsideSidebar = sidebar && sidebar.contains(e.target);
+      const isClickOnToggle = mobileToggle && mobileToggle.contains(e.target);
+
+      if (
+        !isClickInsideSidebar &&
+        !isClickOnToggle &&
+        sidebar &&
+        sidebar.classList.contains("show")
+      ) {
+        closeMobileMenu();
+      }
+    }
+  });
+
+  // Handle window resize
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 768) {
+      closeMobileMenu();
+    }
+  });
+}
+
+/**
+ * Close mobile menu
+ */
+function closeMobileMenu() {
+  const sidebar = document.querySelector(".seller-sidebar");
+  const overlay = document.getElementById("mobileOverlay");
+
+  if (sidebar) {
+    sidebar.classList.remove("show");
+  }
+
+  document.body.classList.remove("sidebar-open");
+
+  if (overlay) {
+    overlay.remove();
+  }
+}
 
 /**
  * Initialize submenu toggle functionality
