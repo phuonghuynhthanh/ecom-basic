@@ -13,7 +13,7 @@
 <!-- ====== FORM 1: THÔNG TIN CƠ BẢN ====== -->
 <h3>Thông tin cơ bản & Gallery</h3>
 <form method="post" enctype="multipart/form-data"
-      action="${pageContext.request.contextPath}/seller/products/${p.id}/update-basic">
+      action="${pageContext.request.contextPath}/seller/products/${p.id}">
     <c:if test="${_csrf != null}">
         <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
     </c:if>
@@ -41,25 +41,28 @@
 
     <p>
         <label>
-            <input type="checkbox" name="hasVariants" value="true" <c:if test="${p.hasVariants}">checked</c:if> />
+            <input id="hasVariants" type="checkbox" name="hasVariants" value="true" <c:if test="${p.hasVariants}">checked</c:if> />
             Sản phẩm có biến thể
         </label>
     </p>
 
-    <c:choose>
-        <c:when test="${!p.hasVariants}">
+    <div id="noVariantBlock">
+        <c:if test="${!p.hasVariants}">
             <p>
                 <label>Giá (khi KHÔNG có biến thể):</label><br/>
                 <input type="number" step="0.01" name="price" value="${p.price}"/>
             </p>
-        </c:when>
-        <c:otherwise>
+        </c:if>
+    </div>
+
+    <div id="basePriceBlock" style="display:none;">
+        <c:if test="${p.hasVariants}">
             <p>
                 <label>Giá cơ bản (fallback cho biến thể không có giá):</label><br/>
-                <input type="number" step="0.01" name="basePrice" value="${p.price}"/>
+                <input type="number" step="0.01" name="price" value="${p.price}"/>
             </p>
-        </c:otherwise>
-    </c:choose>
+        </c:if>
+    </div>
 
     <p><b>Ảnh đại diện hiện tại:</b> ${p.imageUrl}</p>
 
@@ -77,8 +80,7 @@
                         <img src="${pageContext.request.contextPath}/resources/images/${img}" width="120"/>
                     </td>
                     <td style="text-align:center;">
-                        <input type="radio" name="coverImage" value="${img}"
-                               <c:if test="${img == p.imageUrl}">checked</c:if> />
+                        <input type="radio" name="coverImage" value="${img}" <c:if test="${img == p.imageUrl}">checked</c:if> />
                     </td>
                     <td style="text-align:center;">
                         <input type="checkbox" name="removeImageUrl" value="${img}"/>
@@ -94,50 +96,52 @@
     </p>
 
     <p>
-        Hoặc tải **ảnh đại diện mới**:
+        Hoặc tải <b>ảnh đại diện mới</b>:
         <input type="file" name="coverUpload" accept="image/*"/>
-        <br/><small>Nếu chọn ảnh mới ở đây, hệ thống sẽ đặt ảnh này làm đại diện và thêm vào gallery.</small>
+        <br/><small>Nếu chọn ảnh ở đây, hệ thống đặt làm đại diện và thêm vào gallery.</small>
     </p>
 
     <p><button type="submit">Lưu thông tin cơ bản</button></p>
 </form>
 
-
-<!-- ========== FORM 2: CẬP NHẬT GIÁ & ẢNH BIẾN THỂ (1 form duy nhất) ========== -->
+<!-- ========== FORM 2: BIẾN THỂ (đơn giản) ========== -->
 <c:if test="${p.hasVariants}">
     <h3>Biến thể</h3>
     <form method="post" enctype="multipart/form-data"
-          action="${pageContext.request.contextPath}/seller/products/${p.id}/update-variants">
+          action="${pageContext.request.contextPath}/seller/products/${p.id}/variants">
         <c:if test="${_csrf != null}">
             <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
         </c:if>
 
         <p>Khoảng giá hiện tại: ${p.priceMin} - ${p.priceMax}</p>
 
-        <table border="1" cellpadding="6" cellspacing="0">
+        <table border="1" cellpadding="6" cellspacing="0" width="100%">
+            <thead>
             <tr>
-                <th>Tổ hợp</th>
-                <th>Giá</th>
-                <th>Ảnh hiện tại</th>
-                <th>Chọn ảnh từ gallery</th>
-                <th>Upload ảnh mới</th>
-                <th>Xóa ảnh?</th>
-                <th>Xóa biến thể?</th>
+                <th style="width:25%;">ID</th>
+                <th style="width:35%;">Tên biến thể</th>
+                <th style="width:15%;">Giá</th>
+                <th style="width:25%;">Ảnh hiện tại</th>
+                <th style="width:15%">Chọn ảnh từ gallery</th>
+                <th style="width:15%">Upload ảnh mới</th>
+                <th style="width:10%;">Xoá biến thể</th>
             </tr>
-
+            </thead>
+            <tbody id="variantTbody">
             <c:forEach items="${variants}" var="v" varStatus="st">
                 <tr>
-                    <td>${variantDisplay[v.id]}</td>
-
-                    <!-- GIÁ -->
                     <td>
+                            ${v.id}
                         <input type="hidden" name="variantId" value="${v.id}"/>
+                    </td>
+                    <td>
+                        <input type="text" name="variantName" value="${v.name}" style="width:95%;" required/>
+                    </td>
+                    <td>
                         <input type="number" step="0.01" name="variantPrice"
                                value="<c:out value='${v.price}'/>"
-                               placeholder="để trống = dùng giá cơ bản"/>
+                               placeholder="trống = dùng giá cơ bản" style="width:95%;"/>
                     </td>
-
-                    <!-- ẢNH HIỆN TẠI -->
                     <td>
                         <c:choose>
                             <c:when test="${not empty v.imageUrl}">
@@ -147,35 +151,82 @@
                             <c:otherwise>(không có)</c:otherwise>
                         </c:choose>
                     </td>
-
-                    <!-- CHỌN TỪ GALLERY -->
                     <td>
                         <select name="variantImageFromGallery">
-                            <option value="">-- không đổi --</option>
+                            <option value="">-- giữ nguyên --</option>
                             <c:forEach items="${p.imageUrls}" var="img">
                                 <option value="${img}">${img}</option>
                             </c:forEach>
                         </select>
                     </td>
-
-                    <!-- UPLOAD MỚI -->
                     <td><input type="file" name="variantImage" accept="image/*"/></td>
-
-                    <!-- XÓA ẢNH -->
-                    <td style="text-align:center;">
-                        <input type="checkbox" name="clearVariantImage" value="${v.id}"/>
-                    </td>
-
-                    <!-- XÓA BIẾN THỂ -->
                     <td style="text-align:center;">
                         <input type="checkbox" name="deleteVariant" value="${v.id}"/>
                     </td>
                 </tr>
             </c:forEach>
+            </tbody>
         </table>
 
         <p style="margin-top:10px;">
-            <button type="submit">Lưu giá/ảnh & xóa biến thể đã chọn</button>
+            <button type="button" onclick="addVariantRow()">+ Thêm biến thể mới</button>
+        </p>
+
+        <p style="margin-top:10px;">
+            <button type="submit">Lưu biến thể</button>
         </p>
     </form>
 </c:if>
+
+<script>
+    // Toggle hiển thị khối giá base khi có biến thể
+    const hasVariantsEl = document.getElementById('hasVariants');
+    const noVariant = document.getElementById('noVariantBlock');
+    const basePriceBlock = document.getElementById('basePriceBlock');
+
+    function toggleVariantBlocks() {
+        if (!hasVariantsEl) return;
+        if (hasVariantsEl.checked) {
+            noVariant.style.display = 'none';
+            basePriceBlock.style.display = '';
+        } else {
+            noVariant.style.display = '';
+            basePriceBlock.style.display = 'none';
+        }
+    }
+    if (hasVariantsEl) {
+        hasVariantsEl.addEventListener('change', toggleVariantBlocks);
+        toggleVariantBlocks();
+    }
+
+    // Thêm dòng biến thể mới (không có variantId -> service hiểu là tạo mới)
+    function addVariantRow() {
+        const tbody = document.getElementById('variantTbody');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+        <td>Mới</td>
+        <td><input type="text" name="variantName" placeholder="VD: Màu Đỏ / 128GB" style="width:95%;" required/></td>
+        <td><input type="number" step="0.01" name="variantPrice" placeholder="trống = dùng giá cơ bản" style="width:95%;"/></td>
+        <td>(chưa có)</td>
+        <td>
+            <select name="variantImageFromGallery">
+                <option value="">-- không chọn --</option>
+            </select>
+        </td>
+        <td><input type="file" name="variantImage" accept="image/*"/></td>
+        <td style="text-align:center;"><button type="button" onclick="this.closest('tr').remove()">X</button></td>
+    `;
+
+        // lấy danh sách ảnh từ các checkbox removeImageUrl
+        const select = tr.querySelector('select[name="variantImageFromGallery"]');
+        document.querySelectorAll('input[name="removeImageUrl"]').forEach(cb => {
+            const opt = document.createElement('option');
+            opt.value = cb.value;
+            opt.textContent = cb.value;
+            select.appendChild(opt);
+        });
+
+        tbody.appendChild(tr);
+    }
+
+</script>

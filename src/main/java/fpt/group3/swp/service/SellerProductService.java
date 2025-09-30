@@ -3,13 +3,11 @@ package fpt.group3.swp.service;
 
 import fpt.group3.swp.common.Status;
 import fpt.group3.swp.domain.*;
-import fpt.group3.swp.domain.dto.ProductCreateRequest;
 import fpt.group3.swp.reposirory.*;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.ui.Model;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -21,178 +19,157 @@ import java.util.stream.Collectors;
 public class SellerProductService {
 
     private final UploadService uploadService;
-    private final ProductSellingService productSellingService;
     private final CategoryRepository categoryRepo;
     private final ShopRepository shopRepo;
     private final ProductRepository productRepo;
     private final ProductVariantRepository variantRepo;
 
-    // ===== CREATE =====
+    // ===== Helper: dữ liệu cho trang CREATE =====
     @Transactional(readOnly = true)
-    public String showCreateForm(Long shopId, Model model) {
+    public CreateProductForm prepareCreateForm(Long shopId) {
         CreateProductForm form = new CreateProductForm();
-        form.setShopId(shopId); // ép theo shop hiện tại
-        model.addAttribute("form", form);
-        model.addAttribute("categories", categoryRepo.findAll());
-        return "seller/product-create";
+        form.setShopId(shopId);
+        return form;
     }
 
+    @Transactional(readOnly = true)
+    public List<Category> findAllCategories() {
+        return categoryRepo.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public Shop findShopById(Long shopId) {
+        return shopRepo.findById(shopId).orElse(null);
+    }
+
+    // ===== CREATE =====
     @Transactional
-    public String createPreview(CreateProductForm form, MultipartFile[] images, Model model) {
+    public Long createProduct(CreateProductForm form,
+                              MultipartFile[] images,
+                              List<String> variantNames,
+                              List<String> variantPrices,
+                              MultipartFile[] variantImages) {
+
         Shop shop = shopRepo.findById(form.getShopId())
                 .orElseThrow(() -> new IllegalArgumentException("Shop not found"));
 
-        List<String> imageUrls = Collections.emptyList();
+        Product p = new Product();
+        p.setShop(shop);
+        p.setName(form.getName());
+        p.setDescription(form.getDescription() == null ? "" : form.getDescription());
+        p.setHasVariants(Boolean.TRUE.equals(form.getHasVariants()));
+        p.setStatus(Status.ACTIVE);
+
+        // Categories (tuỳ chọn)
+        Set<Category> cats = form.getCategoryIds() == null ? new HashSet<>() :
+                new HashSet<>(categoryRepo.findAllById(form.getCategoryIds()));
+        p.setCategories(cats);
+
+        // Ảnh sản phẩm
         if (images != null && images.length > 0) {
-            imageUrls = uploadService.handleSaveUploadFiles(images, "products/" + shop.getId())
-                    .stream().map(fn -> "products/" + shop.getId() + "/" + fn).toList();
+            String folder = "products/" + shop.getId();
+            List<String> saved = uploadService.handleSaveUploadFiles(images, folder)
+                    .stream().map(fn -> folder + "/" + fn).toList();
+            p.getImageUrls().addAll(saved);
+            if (p.getImageUrl() == null && !saved.isEmpty()) p.setImageUrl(saved.get(0));
         }
 
-        List<String> g1Values = splitCsv(form.getGroup1Values());
-        List<String> g2Values = splitCsv(form.getGroup2Values());
-
-        List<VariantRow> rows = generateVariantRows(form.getGroup1Name(), g1Values,
-                form.getGroup2Name(), g2Values);
-
-        model.addAttribute("form", form);
-        model.addAttribute("imageUrls", imageUrls);
-        model.addAttribute("variantRows", rows);
-        return "seller/product-create-variants";
-    }
-
-    @Transactional
-    public String createFinal(CreateProductForm form,
-                              List<String> imageUrls,
-                              MultipartFile[] images,
-                              List<String> vG1Name, List<String> vG1Value,
-                              List<String> vG2Name, List<String> vG2Value,
-                              List<String> vPrice, MultipartFile[] vImages) {
-
-        boolean noVariantDirect = (form.getHasVariants() == null || !form.getHasVariants());
-        if (noVariantDirect) {
-            if ((imageUrls == null || imageUrls.isEmpty()) && images != null && images.length > 0) {
-                imageUrls = uploadService.handleSaveUploadFiles(images, "products/" + form.getShopId())
-                        .stream().map(fn -> "products/" + form.getShopId() + "/" + fn).toList();
-            }
-        }
-
-        ProductCreateRequest req = new ProductCreateRequest();
-        req.setName(form.getName());
-        req.setDescription(form.getDescription());
-        req.setCategoryIds(form.getCategoryIds() == null ? new HashSet<>() : new HashSet<>(form.getCategoryIds()));
-        req.setImageUrls(imageUrls == null ? new ArrayList<>() : imageUrls);
-        req.setAttributes(new HashMap<>());
-        req.setHasVariants(Boolean.TRUE.equals(form.getHasVariants()));
-
-        if (!Boolean.TRUE.equals(form.getHasVariants())) {
-            req.setPrice(form.getPrice() == null ? 0d : form.getPrice());
+        // Giá
+        if (!p.getHasVariants()) {
+            double base = form.getPrice() == null ? 0d : form.getPrice();
+            p.setPrice(base); p.setPriceMin(base); p.setPriceMax(base);
         } else {
-            List<ProductCreateRequest.OptionGroupDTO> groups = new ArrayList<>();
-            if (StringUtils.hasText(form.getGroup1Name())) {
-                ProductCreateRequest.OptionGroupDTO g1 = new ProductCreateRequest.OptionGroupDTO();
-                g1.setName(form.getGroup1Name().trim());
-                g1.setValues(splitCsv(form.getGroup1Values()));
-                groups.add(g1);
-            }
-            if (StringUtils.hasText(form.getGroup2Name())) {
-                ProductCreateRequest.OptionGroupDTO g2 = new ProductCreateRequest.OptionGroupDTO();
-                g2.setName(form.getGroup2Name().trim());
-                g2.setValues(splitCsv(form.getGroup2Values()));
-                groups.add(g2);
-            }
-            req.setOptionGroups(groups);
-
-            List<ProductCreateRequest.VariantDTO> variants = new ArrayList<>();
-            int n = (vPrice == null ? 0 : vPrice.size());
-            for (int i = 0; i < n; i++) {
-                ProductCreateRequest.VariantDTO v = new ProductCreateRequest.VariantDTO();
-                v.setOptions(new LinkedHashMap<>());
-                if (vG1Name != null && i < vG1Name.size() && StringUtils.hasText(vG1Name.get(i))) {
-                    v.getOptions().put(vG1Name.get(i), vG1Value.get(i));
-                }
-                if (vG2Name != null && i < vG2Name.size() && StringUtils.hasText(vG2Name.get(i))) {
-                    v.getOptions().put(vG2Name.get(i), vG2Value.get(i));
-                }
-                try { v.setPrice(Double.parseDouble(vPrice.get(i))); } catch (Exception e) { v.setPrice(0d); }
-
-                if (vImages != null && i < vImages.length && vImages[i] != null && !vImages[i].isEmpty()) {
-                    List<String> saved = uploadService.handleSaveUploadFiles(new MultipartFile[]{vImages[i]}, "products/" + form.getShopId());
-                    if (!saved.isEmpty()) v.setImageUrl("products/" + form.getShopId() + "/" + saved.get(0));
-                }
-                variants.add(v);
-            }
-            req.setVariants(variants);
+            p.setPrice(form.getPrice()); // giá base (fallback)
         }
 
-        Long productId = productSellingService.createProduct(form.getShopId(), req);
-        return "redirect:/seller/products/create?createdId=" + productId;
+        // Lưu trước để có id
+        p = productRepo.save(p);
+
+        // Biến thể đơn giản
+        if (Boolean.TRUE.equals(p.getHasVariants()) && variantNames != null && !variantNames.isEmpty()) {
+            String folder = "products/" + shop.getId();
+            for (int i = 0; i < variantNames.size(); i++) {
+                String name = variantNames.get(i);
+                if (!StringUtils.hasText(name)) continue;
+
+                ProductVariant v = new ProductVariant();
+                v.setProduct(p);
+                v.setName(name.trim());
+
+                // Giá
+                Double price = null;
+                if (variantPrices != null && i < variantPrices.size()) {
+                    try { price = Double.parseDouble(variantPrices.get(i)); } catch (Exception ignored) {}
+                }
+                v.setPrice(price);
+
+                // Ảnh biến thể
+                if (variantImages != null && i < variantImages.length && variantImages[i] != null && !variantImages[i].isEmpty()) {
+                    List<String> saved = uploadService.handleSaveUploadFiles(new MultipartFile[]{variantImages[i]}, folder);
+                    if (!saved.isEmpty()) v.setImageUrl(folder + "/" + saved.get(0));
+                }
+
+                variantRepo.save(v);
+                p.getVariants().add(v);
+            }
+            recalcPriceRange(p);
+            if ((p.getImageUrl() == null || p.getImageUrl().isBlank()) && !p.getImageUrls().isEmpty()) {
+                p.setImageUrl(p.getImageUrls().get(0));
+            }
+            productRepo.save(p);
+        }
+
+        return p.getId();
     }
 
     // ===== LIST =====
     @Transactional(readOnly = true)
-    public String list(Long shopId, boolean showDeleted, Model model) {
-        List<Product> products = showDeleted
+    public List<Product> fetchProducts(Long shopId, boolean showDeleted) {
+        return showDeleted
                 ? productRepo.findAllByShop_IdOrderByUpdatedAtDesc(shopId)
-                : productRepo.findAllByShop_IdAndIsDeletedFalseOrderByUpdatedAtDesc(shopId);
-
-        model.addAttribute("shop", shopRepo.findById(shopId).orElse(null));
-        model.addAttribute("products", products);
-        model.addAttribute("showDeleted", showDeleted);
-        return "seller/product-list";
+                : productRepo.findAllByShop_IdAndDeletedFalseOrderByUpdatedAtDesc(shopId);
     }
 
+    // ===== TOGGLE =====
     @Transactional
-    public String toggleDelete(Long id, Long shopId, boolean showDeleted) {
+    public void toggleDelete(Long id, Long shopId) {
         Product p = productRepo.findById(id).orElseThrow(() -> new IllegalArgumentException("Product not found"));
         assertOwner(p, shopId);
         p.setDeleted(!p.isDeleted());
         productRepo.save(p);
-        return "redirect:/seller/products?showDeleted=" + showDeleted;
     }
 
     @Transactional
-    public String toggleStatus(Long id, Long shopId, boolean showDeleted) {
+    public void toggleStatus(Long id, Long shopId) {
         Product p = productRepo.findById(id).orElseThrow(() -> new IllegalArgumentException("Product not found"));
         assertOwner(p, shopId);
-        if (p.isDeleted()) {
-            p.setStatus(Status.INACTIVE);
-        } else {
-            p.setStatus(p.getStatus() == Status.ACTIVE ? Status.INACTIVE : Status.ACTIVE);
-        }
+        if (p.isDeleted()) p.setStatus(Status.INACTIVE);
+        else p.setStatus(p.getStatus() == Status.ACTIVE ? Status.INACTIVE : Status.ACTIVE);
         productRepo.save(p);
-        return "redirect:/seller/products?showDeleted=" + showDeleted;
     }
 
-    // ===== EDIT =====
+    // ===== EDIT PAGE DATA =====
     @Transactional(readOnly = true)
-    public String editPageOwned(Long id, Long shopId, Model model) {
-        Product p = productRepo.findById(id).orElseThrow(() -> new IllegalArgumentException("Product not found"));
+    public EditPageData getEditPageData(Long productId, Long shopId) {
+        Product p = productRepo.findById(productId).orElseThrow(() -> new IllegalArgumentException("Product not found"));
         assertOwner(p, shopId);
+        List<ProductVariant> variants = variantRepo.findAllByProduct_Id(productId);
+        List<Category> categories = categoryRepo.findAll();
 
-        List<ProductVariant> variants = variantRepo.findAllByProductIdWithSelections(id);
-        Map<Long, String> variantDisplay = new HashMap<>();
-        for (ProductVariant v : variants) {
-            String disp = v.getSelections().stream()
-                    .sorted(Comparator.comparing(s -> s.getGroup().getPosition() == null ? 0 : s.getGroup().getPosition()))
-                    .map(s -> s.getGroup().getName() + ":" + s.getValue().getValue())
-                    .collect(Collectors.joining(" | "));
-            if (!StringUtils.hasText(disp)) disp = "(Biến thể)";
-            variantDisplay.put(v.getId(), disp);
-        }
-
-        model.addAttribute("p", p);
-        model.addAttribute("categories", categoryRepo.findAll());
-        model.addAttribute("variants", variants);
-        model.addAttribute("variantDisplay", variantDisplay);
-        return "seller/product-edit";
+        EditPageData data = new EditPageData();
+        data.setProduct(p);
+        data.setVariants(variants);
+        data.setCategories(categories);
+        return data;
     }
 
+    // ===== UPDATE BASIC =====
     @Transactional
-    public String updateBasicOwned(Long id, Long shopId, String name, String description,
-                                   List<Long> categoryIds, boolean hasVariants,
-                                   Double price, Double basePrice,
-                                   MultipartFile[] addImages, List<String> removeImageUrl,
-                                   String coverImage, MultipartFile coverUpload) {
+    public void updateBasicOwned(Long id, Long shopId, String name, String description,
+                                 List<Long> categoryIds, boolean hasVariants,
+                                 Double price,
+                                 MultipartFile[] addImages, List<String> removeImageUrl,
+                                 String coverImage, MultipartFile coverUpload) {
         Product p = productRepo.findById(id).orElseThrow(() -> new IllegalArgumentException("Product not found"));
         assertOwner(p, shopId);
 
@@ -200,10 +177,12 @@ public class SellerProductService {
         p.setDescription(description == null ? "" : description);
         p.setHasVariants(hasVariants);
 
+        // Categories
         Set<Category> newCats = categoryIds == null ? new HashSet<>() :
                 new HashSet<>(categoryRepo.findAllById(categoryIds));
         p.setCategories(newCats);
 
+        // Xóa ảnh
         if (removeImageUrl != null && !removeImageUrl.isEmpty()) {
             p.getImageUrls().removeIf(removeImageUrl::contains);
             if (p.getImageUrl() != null && removeImageUrl.contains(p.getImageUrl())) {
@@ -211,18 +190,20 @@ public class SellerProductService {
             }
         }
 
+        // Thêm ảnh
         if (addImages != null && addImages.length > 0) {
-            String targetFolder = "products/" + p.getShop().getId();
-            List<String> saved = uploadService.handleSaveUploadFiles(addImages, targetFolder)
-                    .stream().map(fn -> targetFolder + "/" + fn).toList();
+            String folder = "products/" + p.getShop().getId();
+            List<String> saved = uploadService.handleSaveUploadFiles(addImages, folder)
+                    .stream().map(fn -> folder + "/" + fn).toList();
             p.getImageUrls().addAll(saved);
         }
 
+        // Cover
         if (coverUpload != null && !coverUpload.isEmpty()) {
-            String targetFolder = "products/" + p.getShop().getId();
-            List<String> saved = uploadService.handleSaveUploadFiles(new MultipartFile[]{coverUpload}, targetFolder);
+            String folder = "products/" + p.getShop().getId();
+            List<String> saved = uploadService.handleSaveUploadFiles(new MultipartFile[]{coverUpload}, folder);
             if (!saved.isEmpty()) {
-                String url = targetFolder + "/" + saved.get(0);
+                String url = folder + "/" + saved.get(0);
                 p.setImageUrl(url);
                 if (!p.getImageUrls().contains(url)) p.getImageUrls().add(0, url);
             }
@@ -233,154 +214,96 @@ public class SellerProductService {
             p.setImageUrl(p.getImageUrls().get(0));
         }
 
+        // Giá
         if (!hasVariants) {
             double base = price == null ? 0d : price;
             p.setPrice(base); p.setPriceMin(base); p.setPriceMax(base);
         } else {
-            p.setPrice(basePrice);
-            recalcPriceRange(p, id);
+            p.setPrice(price);
+            recalcPriceRange(p);
         }
 
         productRepo.save(p);
-        return "redirect:/seller/products/" + id + "/edit?updated=basic";
     }
 
+    // ===== UPSERT VARIANTS =====
     @Transactional
-    public String updateVariantsOwned(Long id, Long shopId,
-                                      List<Long> variantIds, List<String> variantPrices,
-                                      MultipartFile[] variantImages, List<String> variantImageFromGallery,
-                                      List<Long> clearImageIds, List<Long> deleteVariantIds) {
-        Product p = productRepo.findById(id).orElseThrow(() -> new IllegalArgumentException("Product not found"));
+    public void upsertVariantsOwned(Long productId, Long shopId,
+                                    List<Long> variantIds, List<String> variantNames, List<String> variantPrices,
+                                    MultipartFile[] variantImages, List<String> variantImageFromGallery,
+                                    List<Long> deleteVariantIds) {
+        Product p = productRepo.findById(productId).orElseThrow(() -> new IllegalArgumentException("Product not found"));
         assertOwner(p, shopId);
 
-        Map<Long, ProductVariant> variantMap = variantRepo.findAllById(variantIds).stream()
-                .collect(Collectors.toMap(ProductVariant::getId, v -> v));
+        String folder = "products/" + p.getShop().getId();
 
-        String targetFolder = "products/" + p.getShop().getId();
+        Map<Long, ProductVariant> map = new HashMap<>();
+        if (variantIds != null && !variantIds.isEmpty()) {
+            map = variantRepo.findAllById(variantIds).stream()
+                    .collect(Collectors.toMap(ProductVariant::getId, v -> v));
+        }
 
-        for (int i = 0; i < variantIds.size(); i++) {
-            Long vid = variantIds.get(i);
-            if (deleteVariantIds != null && deleteVariantIds.contains(vid)) continue;
-            ProductVariant v = variantMap.get(vid);
-            if (v == null) continue;
+        int n = (variantNames == null ? 0 : variantNames.size());
+        for (int i = 0; i < n; i++) {
+            String name = variantNames.get(i);
+            if (!StringUtils.hasText(name)) continue;
+
+            Long vid = (variantIds != null && i < variantIds.size()) ? variantIds.get(i) : null;
+            ProductVariant v = (vid != null ? map.get(vid) : null);
+            if (v == null) v = new ProductVariant();
+
+            v.setProduct(p);
+            v.setName(name.trim());
 
             Double price = null;
             if (variantPrices != null && i < variantPrices.size()) {
-                String s = variantPrices.get(i);
-                if (s != null && !s.isBlank()) {
-                    try { price = Double.parseDouble(s); } catch (Exception ignored) {}
-                }
+                try { price = Double.parseDouble(variantPrices.get(i)); } catch (Exception ignored) {}
             }
             v.setPrice(price);
 
             if (variantImages != null && i < variantImages.length && variantImages[i] != null && !variantImages[i].isEmpty()) {
-                List<String> saved = uploadService.handleSaveUploadFiles(new MultipartFile[]{variantImages[i]}, targetFolder);
-                if (!saved.isEmpty()) v.setImageUrl(targetFolder + "/" + saved.get(0));
+                List<String> saved = uploadService.handleSaveUploadFiles(new MultipartFile[]{variantImages[i]}, folder);
+                if (!saved.isEmpty()) v.setImageUrl(folder + "/" + saved.get(0));
             } else if (variantImageFromGallery != null && i < variantImageFromGallery.size()) {
                 String pick = variantImageFromGallery.get(i);
-                if (pick != null && !pick.isBlank()) v.setImageUrl(pick);
+                if (StringUtils.hasText(pick)) v.setImageUrl(pick);
             }
 
-            if (clearImageIds != null && clearImageIds.contains(vid)) v.setImageUrl(null);
+            variantRepo.save(v);
         }
 
         if (deleteVariantIds != null && !deleteVariantIds.isEmpty()) {
-            for (Long vid : deleteVariantIds) variantRepo.deleteById(vid);
+            for (Long delId : deleteVariantIds) {
+                variantRepo.deleteById(delId);
+            }
         }
 
-        recalcPriceRange(p, id);
+        recalcPriceRange(p);
         if ((p.getImageUrl() == null || p.getImageUrl().isBlank()) && !p.getImageUrls().isEmpty()) {
             p.setImageUrl(p.getImageUrls().get(0));
         }
-
         productRepo.save(p);
-        return "redirect:/seller/products/" + id + "/edit?updated=variants";
     }
 
+    // ===== DELETE VARIANT =====
     @Transactional
-    public String deleteVariantOwned(Long productId, Long shopId, Long variantId) {
-        ProductVariant v = variantRepo.findById(variantId)
-                .orElseThrow(() -> new IllegalArgumentException("Variant not found"));
-        if (!Objects.equals(v.getProduct().getId(), productId)) {
-            throw new IllegalArgumentException("Variant not belong to product");
-        }
-        // check chủ sở hữu theo productId
+    public void deleteVariantOwned(Long productId, Long shopId, Long variantId) {
         Product p = productRepo.findById(productId).orElseThrow();
         assertOwner(p, shopId);
-
-        variantRepo.delete(v);
-        recalcPriceRange(p, productId);
+        variantRepo.deleteById(variantId);
+        recalcPriceRange(p);
         productRepo.save(p);
-        return "redirect:/seller/products/" + productId + "/edit?deleted=variant";
     }
 
+    // ===== Utils =====
     private void assertOwner(Product p, Long shopId) {
         if (p.getShop() == null || !Objects.equals(p.getShop().getId(), shopId)) {
             throw new IllegalArgumentException("Bạn không có quyền thao tác sản phẩm này");
         }
     }
 
-    // ===== DTO dùng cho form =====
-    @Data
-    public static class CreateProductForm {
-        private Long shopId;
-        private String name;
-        private String description;
-        private List<Long> categoryIds;
-        private Boolean hasVariants;
-        private Double price;
-        private String group1Name;
-        private String group1Values;
-        private String group2Name;
-        private String group2Values;
-    }
-
-    @Data
-    public static class VariantRow {
-        private String g1Name, g1Value;
-        private String g2Name, g2Value;
-        private String display;
-    }
-
-    private static List<String> splitCsv(String csv) {
-        if (!StringUtils.hasText(csv)) return Collections.emptyList();
-        return Arrays.stream(csv.split(","))
-                .map(String::trim).filter(s -> !s.isEmpty()).distinct().collect(Collectors.toList());
-    }
-
-    private static List<VariantRow> generateVariantRows(String g1Name, List<String> g1Values,
-                                                        String g2Name, List<String> g2Values) {
-        List<VariantRow> rows = new ArrayList<>();
-        if (g1Values.isEmpty() && g2Values.isEmpty()) return rows;
-
-        if (!g1Values.isEmpty() && !g2Values.isEmpty()) {
-            for (String v1 : g1Values) for (String v2 : g2Values) {
-                VariantRow r = new VariantRow();
-                r.setG1Name(g1Name); r.setG1Value(v1);
-                r.setG2Name(g2Name); r.setG2Value(v2);
-                r.setDisplay(g1Name + ":" + v1 + " | " + g2Name + ":" + v2);
-                rows.add(r);
-            }
-        } else if (!g1Values.isEmpty()) {
-            for (String v1 : g1Values) {
-                VariantRow r = new VariantRow();
-                r.setG1Name(g1Name); r.setG1Value(v1);
-                r.setDisplay(g1Name + ":" + v1);
-                rows.add(r);
-            }
-        } else {
-            for (String v2 : g2Values) {
-                VariantRow r = new VariantRow();
-                r.setG2Name(g2Name); r.setG2Value(v2);
-                r.setDisplay(g2Name + ":" + v2);
-                rows.add(r);
-            }
-        }
-        return rows;
-    }
-
-    private void recalcPriceRange(Product p, Long productId) {
-        List<ProductVariant> remain = variantRepo.findAllByProductIdWithSelections(productId);
+    private void recalcPriceRange(Product p) {
+        List<ProductVariant> remain = variantRepo.findAllByProduct_Id(p.getId());
         double base = p.getPrice() == null ? 0d : p.getPrice();
         double min = Double.MAX_VALUE, max = 0d;
         for (ProductVariant v : remain) {
@@ -389,5 +312,23 @@ public class SellerProductService {
         }
         if (min == Double.MAX_VALUE) { min = base; max = base; }
         p.setPriceMin(min); p.setPriceMax(max);
+    }
+
+    // ===== DTOs =====
+    @Data
+    public static class CreateProductForm {
+        private Long shopId;
+        private String name;
+        private String description;
+        private List<Long> categoryIds;
+        private Boolean hasVariants;
+        private Double price;
+    }
+
+    @Data
+    public static class EditPageData {
+        private Product product;
+        private List<ProductVariant> variants;
+        private List<Category> categories;
     }
 }
