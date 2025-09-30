@@ -47,7 +47,7 @@ public class SellerProductController {
 
         model.addAttribute("form", form);
         model.addAttribute("categories", categories);
-        return "seller/product-create";
+        return "seller/product/create/product-create";
     }
 
     // ===== CREATE (POST) =====
@@ -80,7 +80,7 @@ public class SellerProductController {
         model.addAttribute("shop", shop);
         model.addAttribute("products", products);
         model.addAttribute("showDeleted", showDeleted);
-        return "seller/product-list";
+        return "seller/product/list/product-list";
     }
 
     @PostMapping("/{id}/toggle-delete")
