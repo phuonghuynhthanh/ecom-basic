@@ -355,21 +355,25 @@
 }
 
 .status-active {
-  background: linear-gradient(135deg, #e8f5e8, #d4edda);
-  color: var(--shopee-success);
-  border: 1px solid rgba(0, 191, 165, 0.2);
+  background: linear-gradient(
+    135deg,
+    var(--shopee-primary),
+    var(--shopee-secondary)
+  );
+  color: white;
+  border: none;
 }
 
 .status-inactive {
-  background: linear-gradient(135deg, #fff3cd, #ffeaa7);
-  color: var(--shopee-warning);
-  border: 1px solid rgba(255, 171, 0, 0.2);
+  background: linear-gradient(135deg, #fff8e1, #ffecb3);
+  color: #f57c00;
+  border: 1px solid #ffd54f;
 }
 
 .status-deleted {
-  background: linear-gradient(135deg, #f8d7da, #f5c6cb);
-  color: var(--shopee-danger);
-  border: 1px solid rgba(244, 67, 54, 0.2);
+  background: linear-gradient(135deg, #ffebee, #ffcdd2);
+  color: #d32f2f;
+  border: 1px solid #ef9a9a;
 }
 
 /* Enhanced Action Buttons */
@@ -416,44 +420,71 @@
 }
 
 .btn-edit {
-  background: linear-gradient(135deg, var(--shopee-info), #1976d2);
+  background: linear-gradient(
+    135deg,
+    var(--shopee-primary),
+    var(--shopee-secondary)
+  );
   color: var(--shopee-text-white);
+  border: none;
 }
 
 .btn-edit:hover {
+  background: linear-gradient(
+    135deg,
+    var(--shopee-primary-dark),
+    var(--shopee-primary)
+  );
   color: var(--shopee-text-white);
   transform: translateY(-1px);
-  box-shadow: var(--shopee-shadow-md);
+  box-shadow: 0 4px 12px rgba(238, 77, 45, 0.3);
 }
 
 .btn-toggle {
-  background: linear-gradient(135deg, var(--shopee-warning), #f57c00);
-  color: var(--shopee-text-white);
+  background: linear-gradient(135deg, #fff8e1, #ffecb3);
+  color: #f57c00;
+  border: 1px solid #ffd54f;
 }
 
 .btn-toggle:hover {
+  background: linear-gradient(135deg, #f57c00, #ff8f00);
+  color: white;
   transform: translateY(-1px);
-  box-shadow: var(--shopee-shadow-md);
+  box-shadow: 0 4px 12px rgba(245, 124, 0, 0.3);
 }
 
 .btn-delete {
-  background: linear-gradient(135deg, var(--shopee-danger), #d32f2f);
-  color: var(--shopee-text-white);
+  background: linear-gradient(135deg, #ffebee, #ffcdd2);
+  color: #d32f2f;
+  border: 1px solid #ef9a9a;
 }
 
 .btn-delete:hover {
+  background: linear-gradient(135deg, #d32f2f, #f44336);
+  color: white;
   transform: translateY(-1px);
-  box-shadow: var(--shopee-shadow-md);
+  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
 }
 
 .btn-restore {
-  background: linear-gradient(135deg, var(--shopee-success), #00796b);
+  background: linear-gradient(
+    135deg,
+    var(--shopee-primary),
+    var(--shopee-secondary)
+  );
   color: var(--shopee-text-white);
+  border: none;
 }
 
 .btn-restore:hover {
+  background: linear-gradient(
+    135deg,
+    var(--shopee-primary-dark),
+    var(--shopee-primary)
+  );
+  color: var(--shopee-text-white);
   transform: translateY(-1px);
-  box-shadow: var(--shopee-shadow-md);
+  box-shadow: 0 4px 12px rgba(238, 77, 45, 0.3);
 }
 
 /* Ripple Effect */
@@ -615,12 +646,16 @@
 }
 
 .product-table th {
-  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  background: linear-gradient(
+    135deg,
+    var(--shopee-primary),
+    var(--shopee-secondary)
+  );
   padding: 1rem;
   text-align: left;
   font-weight: 600;
-  color: var(--shopee-text-primary);
-  border-bottom: 2px solid var(--shopee-border);
+  color: white;
+  border-bottom: 2px solid var(--shopee-primary-dark);
   font-size: 0.9rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -633,7 +668,13 @@
 }
 
 .product-table tr:hover {
-  background: rgba(238, 77, 45, 0.02);
+  background: linear-gradient(
+    135deg,
+    rgba(238, 77, 45, 0.05),
+    rgba(255, 255, 255, 0.95)
+  );
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(238, 77, 45, 0.1);
 }
 
 .table-product-image {
@@ -642,6 +683,101 @@
   border-radius: var(--shopee-radius-md);
   object-fit: cover;
   border: 2px solid var(--shopee-border-light);
+}
+
+/* Custom Badge Styles with Shopee Orange/White Theme */
+.badge {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--shopee-radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Primary Badge - Orange theme for active status */
+.badge.bg-success {
+  background: linear-gradient(
+    135deg,
+    var(--shopee-primary),
+    var(--shopee-secondary)
+  ) !important;
+  color: white !important;
+  border: none;
+}
+
+/* Secondary Badge - Light orange for variants */
+.badge.bg-info {
+  background: linear-gradient(135deg, #fff5f0, #ffe8d6) !important;
+  color: var(--shopee-primary) !important;
+  border: 1px solid #ffcab0;
+}
+
+/* Neutral Badge - White with orange border */
+.badge.bg-secondary {
+  background: white !important;
+  color: var(--shopee-text-secondary) !important;
+  border: 1px solid var(--shopee-border);
+}
+
+/* Warning Badge - Light orange for paused status */
+.badge.bg-warning {
+  background: linear-gradient(135deg, #fff8e1, #ffecb3) !important;
+  color: #f57c00 !important;
+  border: 1px solid #ffd54f;
+}
+
+/* Danger Badge - Red for deleted items only */
+.badge.bg-dark {
+  background: linear-gradient(135deg, #ffebee, #ffcdd2) !important;
+  color: #d32f2f !important;
+  border: 1px solid #ef9a9a;
+}
+
+/* Table Button Styles */
+.btn.btn-sm {
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--shopee-radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid;
+  transition: all 0.2s ease;
+}
+
+/* Edit Button - Orange theme */
+.btn.btn-outline-primary {
+  color: var(--shopee-primary) !important;
+  border-color: var(--shopee-primary) !important;
+  background: white;
+}
+
+.btn.btn-outline-primary:hover {
+  background: var(--shopee-primary) !important;
+  color: white !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(238, 77, 45, 0.3);
+}
+
+/* Toggle Button - Warning orange */
+.btn.btn-outline-warning {
+  color: #f57c00 !important;
+  border-color: #f57c00 !important;
+  background: white;
+}
+
+.btn.btn-outline-warning:hover {
+  background: #f57c00 !important;
+  color: white !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(245, 124, 0, 0.3);
+}
+
+/* Price Text - Orange theme */
+.text-primary {
+  color: var(--shopee-primary) !important;
 }
 
 /* Responsive Design */

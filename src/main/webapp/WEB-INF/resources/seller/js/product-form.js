@@ -104,12 +104,51 @@ function setupImageUpload() {
   const imageInput = document.getElementById("imageInput");
 
   if (uploadArea && imageInput) {
-    uploadArea.addEventListener("click", function () {
+    console.log("Setting up image upload for:", uploadArea, imageInput);
+
+    // Remove any existing event listeners by cloning the element
+    const newUploadArea = uploadArea.cloneNode(true);
+    uploadArea.parentNode.replaceChild(newUploadArea, uploadArea);
+
+    // Handle click on upload area only
+    newUploadArea.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      console.log("Upload area clicked, triggering file input");
       imageInput.click();
     });
 
-    imageInput.addEventListener("change", function () {
+    // Handle file selection
+    imageInput.addEventListener("change", function (e) {
+      console.log("Files selected:", this.files.length);
       displayImagePreview(this.files);
+    });
+
+    // Handle drag and drop
+    newUploadArea.addEventListener("dragover", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      newUploadArea.classList.add("drag-over");
+    });
+
+    newUploadArea.addEventListener("dragleave", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      newUploadArea.classList.remove("drag-over");
+    });
+
+    newUploadArea.addEventListener("drop", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      newUploadArea.classList.remove("drag-over");
+
+      const files = e.dataTransfer.files;
+      if (files.length > 0) {
+        console.log("Files dropped:", files.length);
+        // Assign files to input and trigger preview
+        imageInput.files = files;
+        displayImagePreview(files);
+      }
     });
   }
 }

@@ -118,19 +118,17 @@
                     </div>
                     <div class="card-body">
                         <div class="image-upload-section">
+                            <input type="file" name="images" multiple accept="image/*" class="file-input"
+                                id="imageInput" style="display: none;" />
                             <div class="upload-area" id="uploadArea">
                                 <div class="upload-content">
                                     <i class="fas fa-cloud-upload-alt"></i>
                                     <h3>Thêm hình ảnh sản phẩm</h3>
                                     <p>Kéo thả hoặc nhấp để chọn nhiều ảnh</p>
-                                    <input type="file" name="images" multiple accept="image/*" class="file-input"
-                                        id="imageInput" />
                                 </div>
                             </div>
                             <div class="upload-preview" id="imagePreview"></div>
                             <div class="form-hint">
-                                <i class="fas fa-info-circle"></i>
-                                Ảnh sẽ được lưu tại: <code>/resources/images/products/${form.shopId}/</code>
                                 <br>Định dạng hỗ trợ: JPG, PNG, GIF. Kích thước tối đa: 5MB mỗi ảnh.
                             </div>
                         </div>

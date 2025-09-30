@@ -128,8 +128,10 @@
                                                     <i class="fas fa-envelope"></i>
                                                     Email <span class="required">*</span>
                                                 </label>
-                                                <input type="email" name="email" value="${u.email}" class="form-input"
+                                                <input type="hidden" name="email" value="${u.email}" class="form-input"
                                                     required placeholder="example@email.com" />
+                                                <input disabled type="email" name="email" value="${u.email}"
+                                                    class="form-input" required placeholder="example@email.com" />
                                             </div>
 
                                             <div class="form-group">
@@ -162,14 +164,14 @@
                                             </div>
                                         </div>
 
-                                        <div class="form-group">
+                                        <!-- <div class="form-group">
                                             <label class="form-label">
                                                 <i class="fas fa-id-badge"></i>
                                                 Họ và tên đầy đủ <span class="required">*</span>
                                             </label>
-                                            <input type="text" name="fullName" value="${u.fullName}" class="form-input"
-                                                required placeholder="Nguyễn Văn A" />
-                                        </div>
+                                        </div> -->
+                                        <input type="hidden" name="fullName" value="${u.fullName}" class="form-input"
+                                            required placeholder="Nguyễn Văn A" />
 
                                         <div class="form-group">
                                             <label class="form-label">

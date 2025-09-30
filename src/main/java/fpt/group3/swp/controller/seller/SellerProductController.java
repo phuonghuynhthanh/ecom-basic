@@ -113,7 +113,7 @@ public class SellerProductController {
         model.addAttribute("p", data.getProduct());
         model.addAttribute("categories", data.getCategories());
         model.addAttribute("variants", data.getVariants());
-        return "seller/product-edit";
+        return "seller/product/edit/product-edit";
     }
 
     // ===== EDIT: BASIC (POST) =====
@@ -135,7 +135,7 @@ public class SellerProductController {
         productService.updateBasicOwned(id, shopId, name, description, categoryIds, hasVariants,
                 price, addImages, removeImageUrl, coverImage, coverUpload);
 
-        return "redirect:/seller/products/" + id + "/edit?updated=basic";
+          return "redirect:/seller/products/" + id + "/edit?updated=variants";
     }
 
     // ===== EDIT: VARIANTS (POST) =====
