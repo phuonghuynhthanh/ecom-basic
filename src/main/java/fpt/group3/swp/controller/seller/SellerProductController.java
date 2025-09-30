@@ -47,7 +47,7 @@ public class SellerProductController {
 
         model.addAttribute("form", form);
         model.addAttribute("categories", categories);
-        return "seller/product-create";
+        return "seller/product/create/product-create";
     }
 
     // ===== CREATE (POST) =====
@@ -80,7 +80,7 @@ public class SellerProductController {
         model.addAttribute("shop", shop);
         model.addAttribute("products", products);
         model.addAttribute("showDeleted", showDeleted);
-        return "seller/product-list";
+        return "seller/product/list/product-list";
     }
 
     @PostMapping("/{id}/toggle-delete")
@@ -113,7 +113,7 @@ public class SellerProductController {
         model.addAttribute("p", data.getProduct());
         model.addAttribute("categories", data.getCategories());
         model.addAttribute("variants", data.getVariants());
-        return "seller/product-edit";
+        return "seller/product/edit/product-edit";
     }
 
     // ===== EDIT: BASIC (POST) =====
@@ -135,7 +135,7 @@ public class SellerProductController {
         productService.updateBasicOwned(id, shopId, name, description, categoryIds, hasVariants,
                 price, addImages, removeImageUrl, coverImage, coverUpload);
 
-        return "redirect:/seller/products/" + id + "/edit?updated=basic";
+          return "redirect:/seller/products/" + id + "/edit?updated=variants";
     }
 
     // ===== EDIT: VARIANTS (POST) =====
