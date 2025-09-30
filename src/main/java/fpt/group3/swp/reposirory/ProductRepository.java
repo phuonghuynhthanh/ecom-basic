@@ -17,6 +17,6 @@ import java.util.List;
 
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
-    List<Product> findAllByShop_IdAndIsDeletedFalseOrderByUpdatedAtDesc(Long shopId);
     List<Product> findAllByShop_IdOrderByUpdatedAtDesc(Long shopId);
+    List<Product> findAllByShop_IdAndDeletedFalseOrderByUpdatedAtDesc(Long shopId);
 }
