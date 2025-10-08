@@ -169,121 +169,34 @@
                         <p class="section-subtitle">Những sản phẩm được yêu thích nhất</p>
                     </div>
                     <div class="row">
-                        <!-- Product 1 -->
-                        <div class="col-lg-3 col-md-6 mb-4">
-                            <div class="product-card">
-                                <div class="product-image">
-                                    <img src="<c:url value='/resources/client/images/product-iphone.svg'/>"
-                                        alt="iPhone 15 Pro" class="img-fluid">
-                                    <div class="product-badge">Mới</div>
-                                </div>
-                                <div class="product-info">
-                                    <h5 class="product-name">iPhone 15 Pro 128GB</h5>
-                                    <div class="product-rating">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <span class="rating-count">(128)</span>
+                        <c:forEach var="p" items="${products}">
+                            <div class="col-lg-3 col-md-6 mb-4">
+                                <div class="product-card ${p.status != 'ACTIVE' ? 'disabled' : ''}">
+                                    <div class="product-image">
+                                        <img src="${p.imageUrl}" alt="${p.name}" class="img-fluid">
+                                        <c:if test="${p.status != 'ACTIVE'}">
+                                            <div class="product-badge disabled">Ngưng bán</div>
+                                        </c:if>
                                     </div>
-                                    <div class="product-price">
-                                        <span class="current-price">28.990.000₫</span>
-                                        <span class="original-price">32.990.000₫</span>
+                                    <div class="product-info">
+                                        <h5 class="product-name">${p.name}</h5>
+                                        <div class="product-price">
+                        <span class="current-price">
+                            <fmt:formatNumber value="${p.price}" type="currency"/>
+                        </span>
+                                        </div>
+
+                                        <!-- Nút xem chi tiết -->
+                                        <a href="<c:url value='/product/${p.id}'/>"
+                                           class="btn ${p.status == 'ACTIVE' ? 'btn-primary' : 'btn-secondary disabled'} w-100">
+                                            <i class="fas fa-eye me-2"></i>Xem chi tiết
+                                        </a>
                                     </div>
-                                    <button class="btn btn-primary add-to-cart">
-                                        <i class="fas fa-cart-plus me-2"></i>
-                                        Thêm vào giỏ
-                                    </button>
                                 </div>
                             </div>
-                        </div>
-                        <!-- Product 2 -->
-                        <div class="col-lg-3 col-md-6 mb-4">
-                            <div class="product-card">
-                                <div class="product-image">
-                                    <img src="<c:url value='/resources/client/images/product-laptop.svg'/>"
-                                        alt="MacBook Air M2" class="img-fluid">
-                                    <div class="product-badge sale">Giảm 15%</div>
-                                </div>
-                                <div class="product-info">
-                                    <h5 class="product-name">MacBook Air M2 13 inch</h5>
-                                    <div class="product-rating">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="far fa-star"></i>
-                                        <span class="rating-count">(89)</span>
-                                    </div>
-                                    <div class="product-price">
-                                        <span class="current-price">26.990.000₫</span>
-                                        <span class="original-price">31.990.000₫</span>
-                                    </div>
-                                    <button class="btn btn-primary add-to-cart">
-                                        <i class="fas fa-cart-plus me-2"></i>
-                                        Thêm vào giỏ
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Product 3 -->
-                        <div class="col-lg-3 col-md-6 mb-4">
-                            <div class="product-card">
-                                <div class="product-image">
-                                    <img src="<c:url value='/resources/client/images/product-shirt.svg'/>"
-                                        alt="Áo thun nam" class="img-fluid">
-                                    <div class="product-badge hot">Hot</div>
-                                </div>
-                                <div class="product-info">
-                                    <h5 class="product-name">Áo thun nam cao cấp</h5>
-                                    <div class="product-rating">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <span class="rating-count">(256)</span>
-                                    </div>
-                                    <div class="product-price">
-                                        <span class="current-price">2.890.000₫</span>
-                                    </div>
-                                    <button class="btn btn-primary add-to-cart">
-                                        <i class="fas fa-cart-plus me-2"></i>
-                                        Thêm vào giỏ
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Product 4 -->
-                        <div class="col-lg-3 col-md-6 mb-4">
-                            <div class="product-card">
-                                <div class="product-image">
-                                    <img src="<c:url value='/resources/client/images/product-cosmetic.svg'/>"
-                                        alt="Kem dưỡng da" class="img-fluid">
-                                </div>
-                                <div class="product-info">
-                                    <h5 class="product-name">Kem dưỡng da cao cấp</h5>
-                                    <div class="product-rating">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="far fa-star"></i>
-                                        <span class="rating-count">(42)</span>
-                                    </div>
-                                    <div class="product-price">
-                                        <span class="current-price">490.000₫</span>
-                                        <span class="original-price">690.000₫</span>
-                                    </div>
-                                    <button class="btn btn-primary add-to-cart">
-                                        <i class="fas fa-cart-plus me-2"></i>
-                                        Thêm vào giỏ
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
+                        </c:forEach>
                     </div>
+
                     <div class="text-center mt-4">
                         <a href="#" class="btn btn-outline-primary btn-lg">
                             Xem tất cả sản phẩm
