@@ -7,6 +7,10 @@ import fpt.group3.swp.domain.*;
 import fpt.group3.swp.reposirory.CartDetailRepo;
 import fpt.group3.swp.reposirory.OrderItemRepository;
 import fpt.group3.swp.reposirory.OrderRepo;
+// --- NEW: thêm 2 repo dưới để hỗ trợ Mua Ngay ---
+import fpt.group3.swp.reposirory.ProductRepository;
+import fpt.group3.swp.reposirory.ProductVariantRepository;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,6 +25,8 @@ public class OrderService {
     private final OrderItemRepository orderItemRepo;
     private final CartDetailRepo cartDetailRepo;
     private final ShippingService shippingService;
+    private final ProductRepository productRepo;
+    private final ProductVariantRepository variantRepo;
 
     @Transactional
     public Order createFromCartSelection(
@@ -74,9 +80,11 @@ public class OrderService {
                 int total = unit * cd.getQuantity();
 
                 OrderItem oi = new OrderItem();
-                oi.setOrder(order); // quan trọng
+                oi.setOrder(order);
                 oi.setShop(shop);
                 oi.setProduct(cd.getProduct());
+                // Nếu OrderItem của bạn có field variant, có thể set thêm ở đây:
+                // oi.setVariant(cd.getVariant());
                 oi.setQuantity(cd.getQuantity());
                 oi.setUnitPrice(unit);
                 oi.setTotalPrice(total);
@@ -92,19 +100,92 @@ public class OrderService {
         order.setTotalAmount(itemsTotal + shippingTotal);
         order.setOrderItems(orderItems);
 
-// Chỉ cần 1 lần save
+        // Chỉ cần 1 lần save
         Order saved = orderRepo.save(order);
 
-// Xoá cart
+        // Xoá cart
         cartDetailRepo.deleteAll(lines);
 
         return saved;
-
     }
+
+    // ============== NEW: MUA NGAY (không qua giỏ) ==============
+    @Transactional
+    public Order createFromDirectItem(
+            User user,
+            Long productId,
+            Long variantId,   // có thể null
+            int qty,
+            PaymentMethod payment,
+            String rName, String rPhone,
+            String rAddr, String rProv, String rDist, String rWard
+    ) {
+        if (qty <= 0) qty = 1;
+
+        Product product = productRepo.findById(productId).orElseThrow();
+        ProductVariant variant = null;
+        if (variantId != null) {
+            variant = variantRepo.findById(variantId).orElseThrow();
+            if (!variant.getProduct().getId().equals(product.getId())) {
+                throw new IllegalArgumentException("Biến thể không thuộc sản phẩm.");
+            }
+        }
+
+        // Xác định đơn giá theo variant (nếu có) hoặc theo product
+        double basePrice = (variant != null && variant.getPrice() != null)
+                ? variant.getPrice()
+                : product.getPrice();
+        int unit = (int) Math.round(basePrice);
+        int lineTotal = unit * qty;
+
+        // Chuẩn bị order
+        Order order = new Order();
+        order.setUser(user);
+        order.setPaymentMethod(payment);
+        order.setOrderStatus(payment == PaymentMethod.COD
+                ? OrderStatus.PENDING_CONFIRM
+                : OrderStatus.PENDING_PAYMENT);
+
+        order.setReceiverName(rName);
+        order.setReceiverPhone(rPhone);
+        order.setReceiverAddress(rAddr);
+        order.setReceiverProvince(rProv);
+        order.setReceiverDistrict(rDist);
+        order.setReceiverWard(rWard);
+
+        // Tính phí ship cho shop của sản phẩm
+        Shop shop = product.getShop();
+        int shopShip = shippingService.calcShopShippingFee(qty);
+
+        // Tạo order item
+        OrderItem oi = new OrderItem();
+        oi.setOrder(order);
+        oi.setShop(shop);
+        oi.setProduct(product);
+        // Nếu entity OrderItem của bạn có thuộc tính variant, bỏ comment dòng dưới:
+        // oi.setVariant(variant);
+        oi.setQuantity(qty);
+        oi.setUnitPrice(unit);
+        oi.setTotalPrice(lineTotal);
+        oi.setStatus(OrderItemStatus.PENDING);
+
+        Set<OrderItem> orderItems = new HashSet<>();
+        orderItems.add(oi);
+
+        order.setItemsTotal(lineTotal);
+        order.setShippingFee(shopShip);
+        order.setTotalAmount(lineTotal + shopShip);
+        order.setOrderItems(orderItems);
+
+        // Save toàn bộ
+        return orderRepo.save(order);
+    }
+    // ===========================================================
 
     public Order getById(Long id) {
         return orderRepo.findById(id).orElseThrow();
     }
+
     @Transactional
     public void markPaid(Long orderId) {
         Order o = orderRepo.findById(orderId).orElseThrow();

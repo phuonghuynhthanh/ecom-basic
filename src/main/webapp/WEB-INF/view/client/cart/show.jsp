@@ -15,46 +15,41 @@
 <body class="bg-[#f5f5f5]">
 <div class="max-w-6xl mx-auto py-6">
 
-    <form method="post" action="${pageContext.request.contextPath}/cart/checkout">
+    <!-- Header -->
+    <div class="grid grid-cols-12 bg-white rounded-t-lg border px-4 py-3 text-sm text-gray-600">
+        <div class="col-span-6">Sản Phẩm</div>
+        <div class="col-span-2 text-center">Đơn Giá</div>
+        <div class="col-span-2 text-center">Số Lượng</div>
+        <div class="col-span-1 text-center">Số Tiền</div>
+        <div class="col-span-1 text-center">Thao Tác</div>
+    </div>
 
-        <!-- Header columns -->
-        <div class="grid grid-cols-12 bg-white rounded-t-lg border px-4 py-3 text-sm text-gray-600">
-            <div class="col-span-6">Sản Phẩm</div>
-            <div class="col-span-2 text-center">Đơn Giá</div>
-            <div class="col-span-2 text-center">Số Lượng</div>
-            <div class="col-span-1 text-center">Số Tiền</div>
-            <div class="col-span-1 text-center">Thao Tác</div>
-        </div>
-
-        <%-- ... phần head/css giữ nguyên ... --%>
-
-        <!-- SHOP GROUPS -->
-        <c:forEach var="group" items="${shopGroups}">
+    <!-- Shop groups -->
+    <c:forEach var="group" items="${shopGroups}">
         <div class="bg-white border-x border-b rounded-b-lg mb-4">
 
             <!-- Shop header -->
             <div class="flex items-center gap-2 px-4 py-3 border-b">
-                <input type="checkbox" class="shpck mr-2" />
+                <input type="checkbox" class="shpck mr-2"/>
                 <span class="text-[#ee4d2d] font-semibold">${group.shop.displayName}</span>
             </div>
 
-            <!-- Promo ribbon (optional) -->
+            <!-- Optional promo banner -->
             <div class="px-4 py-3 bg-[#fff6f5] text-sm text-[#ee4d2d] border-b">
                 <span class="inline-block bg-[#ffede8] text-[#ee4d2d] px-2 py-[2px] rounded mr-2">Combo khuyến mãi</span>
                 Mua thêm để được giảm thêm!
             </div>
 
-            <!-- Items -->
+            <!-- Product items -->
             <c:forEach var="cd" items="${group.items}">
                 <c:set var="disabled" value="${cd.product.status ne 'ACTIVE' or cd.product.deleted}"/>
 
                 <div class="grid grid-cols-12 items-center px-4 py-4 border-b text-sm
-                  ${disabled ? 'opacity-50 select-none' : ''}"
-                     data-line='{"id":${cd.id},"unit":${cd.price},"qty":${cd.quantity}}'>
+                            ${disabled ? 'opacity-50 select-none' : ''}"
+                     data-unit="${cd.price}" data-qty="${cd.quantity}">
 
-                    <!-- Sản phẩm -->
+                    <!-- Thông tin sản phẩm -->
                     <div class="col-span-6 flex items-center gap-3">
-                            <%-- CHECKBOX thuộc form checkout nhờ thuộc tính form="checkoutForm" --%>
                         <input type="checkbox"
                                class="rowck mr-2"
                                name="ids"
@@ -66,31 +61,51 @@
                         <div class="min-w-0">
                             <div class="font-medium truncate max-w-[420px]">${cd.product.name}</div>
 
-                                <%-- Đổi variant: là form RIÊNG, không lồng trong form checkout --%>
+                            <!-- Đổi phân loại (dropdown mở ra khi bấm nút) -->
                             <c:if test="${not empty variantsMap[cd.product.id] && !disabled}">
-                                <form method="post" action="${pageContext.request.contextPath}/cart/change-variant"
-                                      class="mt-1 flex items-center gap-2">
-                                    <input type="hidden" name="cartDetailId" value="${cd.id}"/>
-                                    <select name="variantId" class="border rounded px-2 py-1 text-sm"
-                                            onchange="this.form.submit()">
-                                        <option value="" ${cd.variant == null ? 'selected' : ''}>Chọn phân loại</option>
-                                        <c:forEach var="v" items="${variantsMap[cd.product.id]}">
-                                            <option value="${v.id}" ${cd.variant != null && cd.variant.id == v.id ? 'selected' : ''}>
-                                                    ${v.name}
-                                                <c:if test="${v.price != null}"> - <fmt:formatNumber value="${v.price}" type="currency"/></c:if>
-                                            </option>
-                                        </c:forEach>
-                                    </select>
-                                    <c:if test="${not empty _csrf}">
-                                        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
-                                    </c:if>
-                                </form>
+                                <div class="mt-1">
+                                    <button type="button"
+                                            class="text-sm text-[#ee4d2d] underline hover:opacity-80"
+                                            data-toggle-variant="${cd.id}">
+                                        <c:choose>
+                                            <c:when test="${cd.variant != null}">Đổi phân loại</c:when>
+                                            <c:otherwise>Chọn phân loại</c:otherwise>
+                                        </c:choose>
+                                    </button>
+
+                                    <!-- Panel chọn variant -->
+                                    <div class="mt-2 hidden" id="variant-panel-${cd.id}">
+                                        <form method="post" action="${pageContext.request.contextPath}/cart/change-variant"
+                                              class="flex items-center gap-2">
+                                            <input type="hidden" name="cartDetailId" value="${cd.id}"/>
+
+                                            <select name="variantId" class="border rounded px-2 py-1 text-sm"
+                                                    onchange="this.form.submit()">
+                                                <option value="" ${cd.variant == null ? 'selected' : ''}>Không chọn</option>
+                                                <c:forEach var="v" items="${variantsMap[cd.product.id]}">
+                                                    <option value="${v.id}" ${cd.variant != null && cd.variant.id == v.id ? 'selected' : ''}>
+                                                            ${v.name}
+                                                        <c:if test="${v.price != null}">
+                                                            - <fmt:formatNumber value="${v.price}" type="currency"/>
+                                                        </c:if>
+                                                    </option>
+                                                </c:forEach>
+                                            </select>
+
+                                            <c:if test="${not empty _csrf}">
+                                                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+                                            </c:if>
+                                        </form>
+                                    </div>
+                                </div>
                             </c:if>
 
+                            <!-- Hiển thị phân loại hiện tại -->
                             <c:if test="${cd.variant != null}">
                                 <div class="text-gray-500 text-sm">Phân loại hiện tại: ${cd.variant.name}</div>
                             </c:if>
 
+                            <!-- Ngưng bán -->
                             <c:if test="${disabled}">
                                 <div class="text-red-500 text-xs mt-1">Sản phẩm đã ngưng bán</div>
                             </c:if>
@@ -99,9 +114,9 @@
 
                     <!-- Đơn giá -->
                     <div class="col-span-2 text-center">
-          <span class="text-[#ee4d2d] font-semibold">
-            <fmt:formatNumber value="${cd.price}" type="currency"/>
-          </span>
+                        <span class="text-[#ee4d2d] font-semibold">
+                            <fmt:formatNumber value="${cd.price}" type="currency"/>
+                        </span>
                     </div>
 
                     <!-- Số lượng -->
@@ -110,7 +125,6 @@
                             <span class="text-gray-400">${cd.quantity}</span>
                         </c:if>
                         <c:if test="${!disabled}">
-                            <%-- Form cập nhật số lượng: RIÊNG, không thuộc form checkout --%>
                             <form method="post" action="${pageContext.request.contextPath}/cart/update"
                                   class="flex justify-center items-center gap-2 qty-form">
                                 <input type="hidden" name="cartDetailId" value="${cd.id}"/>
@@ -125,7 +139,7 @@
                         </c:if>
                     </div>
 
-                    <!-- Số tiền -->
+                    <!-- Tổng tiền dòng -->
                     <div class="col-span-1 text-center font-semibold text-[#ee4d2d] line-total">
                         <fmt:formatNumber value="${cd.price * cd.quantity}" type="currency"/>
                     </div>
@@ -145,105 +159,112 @@
                 </div>
             </c:forEach>
 
-            <!-- Tổng của shop -->
+            <!-- Tổng từng shop -->
             <div class="flex justify-end items-center gap-2 px-4 py-3 border-t">
                 <span class="text-sm">Tạm tính shop:</span>
                 <span class="text-lg font-semibold text-[#ee4d2d] shop-total"
                       data-total="${group.shopTotal}">
-        <fmt:formatNumber value="${group.shopTotal}" type="currency"/>
-      </span>
+                    <fmt:formatNumber value="${group.shopTotal}" type="currency"/>
+                </span>
             </div>
         </div>
-        </c:forEach>
+    </c:forEach>
 
-        <!-- FOOTER: form checkout DUY NHẤT -->
-        <div class="bg-white border rounded-lg px-4 py-3 flex items-center justify-between">
-            <div class="flex items-center gap-4 text-sm">
-                <label class="inline-flex items-center gap-2">
-                    <input id="ck-all" type="checkbox" checked />
-                    Chọn Tất Cả
-                </label>
-            </div>
-
-            <form id="checkoutForm" method="post" action="${pageContext.request.contextPath}/cart/checkout"
-                  class="flex items-center gap-4">
-                <div class="text-sm text-gray-600">
-                    Tổng cộng (<span id="sel-count">0</span> Sản phẩm):
-                    <span class="text-xl font-bold text-[#ee4d2d]" id="grand-total">
-        <fmt:formatNumber value="${grandTotal}" type="currency"/>
-      </span>
-                </div>
-
-                <c:if test="${not empty _csrf}">
-                    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
-                </c:if>
-
-                <button type="submit" class="bg-[#ee4d2d] text-white px-6 py-2 rounded">
-                    Mua Hàng
-                </button>
-            </form>
+    <!-- Footer checkout -->
+    <div class="bg-white border rounded-lg px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-4 text-sm">
+            <label class="inline-flex items-center gap-2">
+                <input id="ck-all" type="checkbox" checked />
+                Chọn Tất Cả
+            </label>
         </div>
 
-        <%-- ... script phần dưới giữ nguyên, có chỉnh nhẹ nếu cần ... --%>
-        <script>
-            // Stepper tăng/giảm
-            document.querySelectorAll('.qty-form').forEach(form => {
-                const dec = form.querySelector('.btn-dec');
-                const inc = form.querySelector('.btn-inc');
-                const input = form.querySelector('.qty-input');
-                dec?.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const cur = parseInt(input.value || '1', 10);
-                    input.value = Math.max(1, cur - 1);
-                    form.submit();
-                });
-                inc?.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const cur = parseInt(input.value || '1', 10);
-                    input.value = cur + 1;
-                    form.submit();
-                });
-            });
+        <form id="checkoutForm" method="post" action="${pageContext.request.contextPath}/cart/checkout"
+              class="flex items-center gap-4">
+            <div class="text-sm text-gray-600">
+                Tổng cộng (<span id="sel-count">0</span> Sản phẩm):
+                <span class="text-xl font-bold text-[#ee4d2d]" id="grand-total">
+                    <fmt:formatNumber value="${grandTotal}" type="currency"/>
+                </span>
+            </div>
 
-            // Chọn sản phẩm để tính tổng
-            const rowCks = [...document.querySelectorAll('.rowck')];
-            const grand = document.getElementById('grand-total');
-            const selCount = document.getElementById('sel-count');
-            const ckAll = document.getElementById('ck-all');
+            <c:if test="${not empty _csrf}">
+                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+            </c:if>
 
-            function recalc() {
-                let total = 0, count = 0;
-                document.querySelectorAll('[data-line]').forEach(row => {
-                    const ck = row.querySelector('.rowck');
-                    if (ck && ck.checked && !ck.disabled) {
-                        const unit = Number(row.getAttribute('data-line').match(/"unit":(\d+(\.\d+)?)/)[1]);
-                        const qty  = Number(row.getAttribute('data-line').match(/"qty":(\d+)/)[1]);
-                        total += unit * qty;
-                        count += qty;
-                    }
-                });
-                grand.textContent = new Intl.NumberFormat('vi-VN', {style:'currency', currency:'VND'}).format(total);
-                selCount.textContent = count;
-            }
+            <button type="submit" class="bg-[#ee4d2d] text-white px-6 py-2 rounded">
+                Mua Hàng
+            </button>
+        </form>
+    </div>
+</div>
 
-            rowCks.forEach(ck => ck.addEventListener('change', recalc));
-            ckAll?.addEventListener('change', e => {
-                const on = e.target.checked;
-                rowCks.forEach(ck => { if (!ck.disabled) ck.checked = on; });
-                recalc();
-            });
+<!-- JS tăng/giảm số lượng -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll('.qty-form').forEach(form => {
+            const dec = form.querySelector('.btn-dec');
+            const inc = form.querySelector('.btn-inc');
+            const input = form.querySelector('.qty-input');
+            const submitWith = (val) => {
+                input.value = Math.max(1, parseInt(val || '1', 10));
+                form.submit();
+            };
+            dec?.addEventListener('click', e => { e.preventDefault(); submitWith(parseInt(input.value || '1', 10) - 1); });
+            inc?.addEventListener('click', e => { e.preventDefault(); submitWith(parseInt(input.value || '1', 10) + 1); });
+        });
 
-            // Chặn submit nếu không có gì được chọn
-            document.getElementById('checkoutForm')?.addEventListener('submit', (e) => {
-                const picked = rowCks.some(ck => ck.checked && !ck.disabled);
-                if (!picked) {
-                    e.preventDefault();
-                    alert('Vui lòng chọn ít nhất 1 sản phẩm để tiếp tục.');
+        // Tính tổng
+        const rowCks = [...document.querySelectorAll('.rowck')];
+        const grandEl = document.getElementById('grand-total');
+        const selCount = document.getElementById('sel-count');
+        const ckAll = document.getElementById('ck-all');
+
+        function recalc() {
+            let total = 0, count = 0;
+            document.querySelectorAll('[data-unit][data-qty]').forEach(row => {
+                const ck = row.querySelector('.rowck');
+                if (ck && ck.checked && !ck.disabled) {
+                    const unit = Number(row.dataset.unit) || 0;
+                    const qty = Number(row.dataset.qty) || 0;
+                    total += unit * qty;
+                    count += qty;
                 }
             });
+            grandEl.textContent = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(total);
+            selCount.textContent = count;
+        }
 
+        rowCks.forEach(ck => ck.addEventListener('change', recalc));
+        ckAll?.addEventListener('change', e => {
+            const on = e.target.checked;
+            rowCks.forEach(ck => { if (!ck.disabled) ck.checked = on; });
             recalc();
-        </script>
+        });
 
+        document.getElementById('checkoutForm')?.addEventListener('submit', e => {
+            const picked = rowCks.some(ck => ck.checked && !ck.disabled);
+            if (!picked) {
+                e.preventDefault();
+                alert('Vui lòng chọn ít nhất 1 sản phẩm để tiếp tục.');
+            }
+        });
+
+        // Toggle phân loại
+        document.querySelectorAll('[data-toggle-variant]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.getAttribute('data-toggle-variant');
+                const panel = document.getElementById('variant-panel-' + id);
+                if (!panel) return;
+                document.querySelectorAll('[id^="variant-panel-"]').forEach(p => {
+                    if (p !== panel) p.classList.add('hidden');
+                });
+                panel.classList.toggle('hidden');
+            });
+        });
+
+        recalc();
+    });
+</script>
 </body>
 </html>

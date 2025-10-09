@@ -104,26 +104,22 @@ public class CartService {
         return groupByShop(user).stream().mapToDouble(ShopCartDto::getShopTotal).sum();
     }
 
+    // CartService.java, cuối method changeVariant(...)
     @Transactional
     public void changeVariant(User user, Long cartDetailId, Long newVariantId) {
         Cart cart = cartRepo.findByUser_Id(user.getId()).orElseThrow();
-
         CartDetail target = cart.getCartDetails().stream()
                 .filter(cd -> cd.getId().equals(cartDetailId))
                 .findFirst().orElseThrow();
 
         Product product = target.getProduct();
-
-        // newVariantId == null => về bản base (không variant)
         ProductVariant newVariant = (newVariantId == null) ? null :
                 variantRepo.findById(newVariantId).orElseThrow();
 
-        // an toàn: variant bắt buộc thuộc cùng product
         if (newVariant != null && !newVariant.getProduct().getId().equals(product.getId())) {
             throw new IllegalArgumentException("Biến thể không thuộc sản phẩm này");
         }
 
-        // Nếu trong giỏ đã có dòng cùng (product + newVariant) thì MERGE số lượng
         Optional<CartDetail> duplicated = cart.getCartDetails().stream()
                 .filter(cd -> cd != target
                         && cd.getProduct().getId().equals(product.getId())
@@ -138,15 +134,16 @@ public class CartService {
         if (duplicated.isPresent()) {
             CartDetail dup = duplicated.get();
             dup.setQuantity(dup.getQuantity() + target.getQuantity());
-            // xóa dòng cũ
-            cart.getCartDetails().remove(target);
+            cart.getCartDetails().remove(target); // cần orphanRemoval=true ở mapping
         } else {
-            // cập nhật ngay dòng hiện tại
             target.setVariant(newVariant);
-            target.setPrice(newUnitPrice); // snapshot giá theo variant mới
+            target.setPrice(newUnitPrice);
         }
-        // save ở cuối transaction
+
+        // --- NEW: đảm bảo flush cập nhật ---
+        cartRepo.save(cart);
     }
+
 
     public class PagedCartView {
         public List<ShopCartDto> groups;
@@ -188,6 +185,27 @@ public class CartService {
                         LinkedHashMap::new, Collectors.toList()));
         List<ShopCartDto> result = new ArrayList<>();
         byShop.forEach((shop, cds) -> result.add(new ShopCartDto(shop, cds)));
+        return result;
+    }
+
+    // Gom dữ liệu cho 1 lựa chọn "mua ngay" để tái dùng view checkout hiện tại
+    public List<ShopCartDto> groupDirectItemByShop(Long productId, Long variantId, int qty) {
+        Product p = productRepo.findById(productId).orElseThrow();
+        ProductVariant v = (variantId == null) ? null : variantRepo.findById(variantId).orElse(null);
+
+        double unitPrice = (v != null && v.getPrice() != null) ? v.getPrice() : p.getPrice();
+
+        CartDetail fake = new CartDetail(); // dòng "ảo" chỉ để render
+        fake.setProduct(p);
+        fake.setVariant(v);
+        fake.setQuantity(Math.max(1, qty));
+        fake.setPrice(unitPrice);
+
+        List<CartDetail> list = new ArrayList<>();
+        list.add(fake);
+
+        List<ShopCartDto> result = new ArrayList<>();
+        result.add(new ShopCartDto(p.getShop(), list));
         return result;
     }
 
