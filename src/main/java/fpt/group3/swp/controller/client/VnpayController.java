@@ -24,13 +24,13 @@ public class VnpayController {
         boolean ok = vnPayService.validateReturn(params.entrySet().stream()
                            .collect(Collectors.toMap(Map.Entry::getKey, e -> new String[]{e.getValue()})));
 
-        String responseCode = params.get("vnp_ResponseCode"); // "00" là thành công
+        String responseCode = params.get("vnp_ResponseCode");
         String txnRef = params.get("vnp_TxnRef");
         String orderInfo = params.get("vnp_OrderInfo");
 
         if (ok && "00".equals(responseCode)) {
-            Long orderId = extractOrderId(orderInfo); // ví dụ parse từ "Thanh toan don #123"
-            orderService.markPaid(orderId);           // cập nhật trạng thái, xóa giỏ
+            Long orderId = extractOrderId(orderInfo);
+            orderService.markPaid(orderId);
             model.addAttribute("orderId", orderId);
             return "client/order/success";
         } else {
@@ -39,7 +39,6 @@ public class VnpayController {
         }
     }
 
-    // IPN (server → server)
     @GetMapping("/payment/vnp-ipn")
     @ResponseBody
     public String vnpIpn(@RequestParam Map<String,String> params) {
@@ -60,7 +59,6 @@ public class VnpayController {
     }
 
     private Long extractOrderId(String orderInfo) {
-        // ví dụ: "Thanh toan don #123" → 123
         if (orderInfo == null) return null;
         int idx = orderInfo.lastIndexOf('#');
         return (idx >= 0) ? Long.parseLong(orderInfo.substring(idx+1).trim()) : null;

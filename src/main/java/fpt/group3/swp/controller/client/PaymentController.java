@@ -27,9 +27,6 @@ public class PaymentController {
             order.setOrderStatus(OrderStatus.PAID);
             orderRepo.save(order);
         } else {
-            // tuỳ yêu cầu: để PENDING_PAYMENT hoặc chuyển CANCELED
-            // order.setOrderStatus(OrderStatus.PENDING_PAYMENT);
-            // orderRepo.save(order);
             model.addAttribute("error", "Thanh toán thất bại: " + rspCode);
         }
 

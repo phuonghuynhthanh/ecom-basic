@@ -10,16 +10,12 @@ import org.springframework.stereotype.Component;
 @Component
 @ConfigurationProperties(prefix = "ghn")
 public class GhnProperties {
-    /** https://online-gateway.ghn.vn/shiip/public-api hoặc https://dev-online-gateway.ghn.vn/shiip/public-api */
     private String baseUrl;
 
-    /** Token đúng theo môi trường baseUrl */
     private String token;
 
-    /** ShopId thuộc token & đã khai báo Pickup Address trên GHN Portal */
     private Integer shopId;
 
-    /** Kho cố định (không dùng DB) */
     private Integer fixedFromDistrictId;
     private String  fixedFromWardCode;
 }

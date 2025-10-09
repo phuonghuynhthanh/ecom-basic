@@ -109,7 +109,7 @@ public class OrderService {
         return saved;
     }
 
-    // ============== NEW: MUA NGAY (không qua giỏ) ==============
+    // MUA NGAY (không qua giỏ)
     @Transactional
     public Order createFromDirectItem(
             User user,
@@ -138,7 +138,6 @@ public class OrderService {
         int unit = (int) Math.round(basePrice);
         int lineTotal = unit * qty;
 
-        // Chuẩn bị order
         Order order = new Order();
         order.setUser(user);
         order.setPaymentMethod(payment);
@@ -153,7 +152,6 @@ public class OrderService {
         order.setReceiverDistrict(rDist);
         order.setReceiverWard(rWard);
 
-        // Tính phí ship cho shop của sản phẩm
         Shop shop = product.getShop();
         int shopShip = shippingService.calcShopShippingFee(qty);
 
@@ -162,7 +160,6 @@ public class OrderService {
         oi.setOrder(order);
         oi.setShop(shop);
         oi.setProduct(product);
-        // Nếu entity OrderItem của bạn có thuộc tính variant, bỏ comment dòng dưới:
         // oi.setVariant(variant);
         oi.setQuantity(qty);
         oi.setUnitPrice(unit);
@@ -180,7 +177,6 @@ public class OrderService {
         // Save toàn bộ
         return orderRepo.save(order);
     }
-    // ===========================================================
 
     public Order getById(Long id) {
         return orderRepo.findById(id).orElseThrow();
@@ -191,7 +187,6 @@ public class OrderService {
         Order o = orderRepo.findById(orderId).orElseThrow();
         o.setOrderStatus(OrderStatus.PAID);
         orderRepo.save(o);
-        // TODO: xóa giỏ ở đây (sau khi thanh toán thành công)
     }
 
     @Transactional

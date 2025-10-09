@@ -4,7 +4,6 @@ import lombok.Data;
 
 import java.util.List;
 
-// FeeCalcRequestGHN.java
 @Data
 public class FeeCalcRequestGHN {
     private Integer toDistrictId;

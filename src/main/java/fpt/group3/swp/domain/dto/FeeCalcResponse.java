@@ -4,7 +4,6 @@ import lombok.Data;
 
 import java.util.List;
 
-// FeeCalcResponse.java
 @Data
 public class FeeCalcResponse {
     private List<ShopFee> shops;

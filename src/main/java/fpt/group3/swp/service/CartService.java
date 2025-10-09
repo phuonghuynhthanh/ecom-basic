@@ -140,7 +140,6 @@ public class CartService {
             target.setPrice(newUnitPrice);
         }
 
-        // --- NEW: đảm bảo flush cập nhật ---
         cartRepo.save(cart);
     }
 
@@ -158,7 +157,6 @@ public class CartService {
                 PageRequest.of(page - 1, size)
         );
 
-        // group theo Shop, giữ LinkedHashMap để bảo toàn thứ tự
         Map<Shop, List<CartDetail>> grouped = p.getContent().stream()
                 .collect(Collectors.groupingBy(
                         cd -> cd.getProduct().getShop(),
@@ -188,29 +186,28 @@ public class CartService {
         return result;
     }
 
-    // Gom dữ liệu cho 1 lựa chọn "mua ngay" để tái dùng view checkout hiện tại
-    public List<ShopCartDto> groupDirectItemByShop(Long productId, Long variantId, int qty) {
-        Product p = productRepo.findById(productId).orElseThrow();
-        ProductVariant v = (variantId == null) ? null : variantRepo.findById(variantId).orElse(null);
+    // Gom dữ liệu cho 1 lựa chọn "mua ngay"
+//    public List<ShopCartDto> groupDirectItemByShop(Long productId, Long variantId, int qty) {
+//        Product p = productRepo.findById(productId).orElseThrow();
+//        ProductVariant v = (variantId == null) ? null : variantRepo.findById(variantId).orElse(null);
+//
+//        double unitPrice = (v != null && v.getPrice() != null) ? v.getPrice() : p.getPrice();
+//
+//        CartDetail fake = new CartDetail()
+//        fake.setProduct(p);
+//        fake.setVariant(v);
+//        fake.setQuantity(Math.max(1, qty));
+//        fake.setPrice(unitPrice);
+//
+//        List<CartDetail> list = new ArrayList<>();
+//        list.add(fake);
+//
+//        List<ShopCartDto> result = new ArrayList<>();
+//        result.add(new ShopCartDto(p.getShop(), list));
+//        return result;
+//    }
 
-        double unitPrice = (v != null && v.getPrice() != null) ? v.getPrice() : p.getPrice();
-
-        CartDetail fake = new CartDetail(); // dòng "ảo" chỉ để render
-        fake.setProduct(p);
-        fake.setVariant(v);
-        fake.setQuantity(Math.max(1, qty));
-        fake.setPrice(unitPrice);
-
-        List<CartDetail> list = new ArrayList<>();
-        list.add(fake);
-
-        List<ShopCartDto> result = new ArrayList<>();
-        result.add(new ShopCartDto(p.getShop(), list));
-        return result;
-    }
-
-    // Ước lượng cân nặng (nếu cần)
-    public double estimateWeight(List<CartDetail> items) {
-        return items.stream().mapToDouble(cd -> cd.getQuantity() * 0.3).sum(); // 0.3kg/sp demo
-    }
+//    public double estimateWeight(List<CartDetail> items) {
+//        return items.stream().mapToDouble(cd -> cd.getQuantity() * 0.3).sum();
+//    }
 }

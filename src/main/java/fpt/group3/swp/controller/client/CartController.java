@@ -38,16 +38,13 @@ public class CartController {
         model.addAttribute("currentPage", pv.currentPage);
         model.addAttribute("totalPages", pv.totalPages);
 
-        // --- NEW: variantsMap cho JSP hiển thị dropdown đổi phân loại ---
         Map<Long, java.util.List<ProductVariant>> variantsMap = new HashMap<>();
         pv.groups.forEach(g -> g.getItems().forEach(cd -> {
             Long pid = cd.getProduct().getId();
-            // Tránh query lặp lại
             variantsMap.computeIfAbsent(pid, variantRepo::findByProduct_Id);
         }));
         model.addAttribute("variantsMap", variantsMap);
 
-        // --- NEW: grandTotal dùng cho số hiển thị ban đầu ---
         model.addAttribute("grandTotal", cartService.calcGrandTotal(user));
 
         return "client/cart/show";
@@ -67,7 +64,6 @@ public class CartController {
         return "redirect:/cart";
     }
 
-    // CartController.java
     @PostMapping("/cart/change-variant")
     public String changeVariant(@RequestParam Long cartDetailId,
                                 @RequestParam(value = "variantId", required = false) String variantIdRaw,
