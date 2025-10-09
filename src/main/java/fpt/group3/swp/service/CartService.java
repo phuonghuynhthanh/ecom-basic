@@ -104,7 +104,6 @@ public class CartService {
         return groupByShop(user).stream().mapToDouble(ShopCartDto::getShopTotal).sum();
     }
 
-    // CartService.java, cuối method changeVariant(...)
     @Transactional
     public void changeVariant(User user, Long cartDetailId, Long newVariantId) {
         Cart cart = cartRepo.findByUser_Id(user.getId()).orElseThrow();
