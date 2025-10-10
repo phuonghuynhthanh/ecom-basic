@@ -1,15 +1,41 @@
 // Product Detail Page JavaScript - Shopee Style
-document.addEventListener("DOMContentLoaded", function () {
+console.log("📦 product-detail.js file loaded");
+
+// Sử dụng function này để đảm bảo chạy dù DOMContentLoaded đã fired hay chưa
+function initProductDetail() {
+  console.log("🚀 Initializing Product Detail Page...");
+  console.log("Document ready state:", document.readyState);
+  console.log("Timestamp:", new Date().toISOString());
+
   initImageCarousel();
   initQuantityControl();
   initVariantSelection();
   initAddToCart();
-});
+
+  console.log("✅ Product Detail Page Initialized Successfully");
+}
+
+// Kiểm tra nếu DOM đã ready thì chạy ngay, nếu không thì đợi DOMContentLoaded
+console.log("Checking document state:", document.readyState);
+
+if (document.readyState === "loading") {
+  // DOM chưa ready, đợi event
+  console.log("⏳ Waiting for DOMContentLoaded...");
+  document.addEventListener("DOMContentLoaded", initProductDetail);
+} else {
+  // DOM đã ready, nhưng chờ thêm 50ms để đảm bảo tất cả đã render
+  console.log("✅ DOM already ready, initializing after short delay...");
+  setTimeout(initProductDetail, 50);
+}
 
 // ========== IMAGE CAROUSEL ==========
 function initImageCarousel() {
+  console.log("📸 Initializing Image Carousel...");
   const carousel = document.getElementById("imageCarousel");
-  if (!carousel) return;
+  if (!carousel) {
+    console.warn("⚠️ Carousel element not found");
+    return;
+  }
 
   const track = carousel.querySelector(".carousel-track");
   const slides = carousel.querySelectorAll(".carousel-slide");
@@ -112,11 +138,17 @@ function initImageCarousel() {
 
 // ========== QUANTITY CONTROL ==========
 function initQuantityControl() {
+  console.log("🔢 Initializing Quantity Control...");
   const minusBtn = document.getElementById("qtyMinus");
   const plusBtn = document.getElementById("qtyPlus");
   const input = document.getElementById("quantity");
 
-  if (!minusBtn || !plusBtn || !input) return;
+  console.log("Quantity elements:", { minusBtn, plusBtn, input });
+
+  if (!minusBtn || !plusBtn || !input) {
+    console.warn("⚠️ Quantity control elements not found");
+    return;
+  }
 
   const min = parseInt(input.min) || 1;
   const max = parseInt(input.max) || 999;
@@ -152,7 +184,9 @@ function initQuantityControl() {
 
 // ========== VARIANT SELECTION ==========
 function initVariantSelection() {
+  console.log("🎨 Initializing Variant Selection...");
   const variantInputs = document.querySelectorAll('input[name="variantId"]');
+  console.log(`Found ${variantInputs.length} variant inputs`);
 
   variantInputs.forEach((input) => {
     input.addEventListener("change", function () {
@@ -204,12 +238,17 @@ function updateCarouselToVariantImage(imageUrl) {
 
 // ========== ADD TO CART ==========
 function initAddToCart() {
+  console.log("🛒 Initializing Add to Cart...");
   const addToCartBtn = document.getElementById("addToCartBtn");
   const buyNowBtn = document.getElementById("buyNowBtn");
   const productForm = document.getElementById("productForm");
 
+  console.log("Cart elements:", { addToCartBtn, buyNowBtn, productForm });
+
   if (addToCartBtn && productForm) {
+    console.log("✅ Add to Cart button found, attaching click event...");
     addToCartBtn.addEventListener("click", function (e) {
+      console.log("🖱️ Add to Cart button clicked!");
       e.preventDefault();
 
       if (!validateSelection()) {
@@ -397,9 +436,16 @@ function showLoading() {
   document.body.appendChild(overlay);
 }
 
-// Add notification toast styles dynamically
-const style = document.createElement("style");
-style.textContent = `
+// Add notification toast styles dynamically (wrap in IIFE to avoid conflicts)
+(function () {
+  // Check if styles already added
+  if (document.getElementById("product-detail-toast-styles")) {
+    return;
+  }
+
+  const toastStyle = document.createElement("style");
+  toastStyle.id = "product-detail-toast-styles";
+  toastStyle.textContent = `
     .notification-toast {
         position: fixed;
         top: 80px;
@@ -510,4 +556,5 @@ style.textContent = `
         }
     }
 `;
-document.head.appendChild(style);
+  document.head.appendChild(toastStyle);
+})(); // End IIFE

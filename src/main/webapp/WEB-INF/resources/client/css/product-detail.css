@@ -22,7 +22,7 @@ body {
 /* Container */
 .product-container {
   max-width: 1200px;
-  margin: 0 auto;
+  margin: 20px auto;
   padding: 20px;
 }
 
@@ -424,6 +424,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Prevent icon from blocking click events */
+.quantity-btn i {
+  pointer-events: none;
 }
 
 .quantity-btn:hover:not(:disabled) {

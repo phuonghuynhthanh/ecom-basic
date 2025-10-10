@@ -13,10 +13,14 @@
                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
                 <!-- Product Detail CSS -->
-                <link rel="stylesheet" href="<c:url value='/resources/client/css/product-detail.css'/>">
+                <link rel="stylesheet"
+                    href="${pageContext.request.contextPath}/resources/client/css/product-detail.css">
             </head>
 
             <body>
+                <!-- Include Header -->
+                <jsp:include page="../layout/header.jsp" />
+
                 <!-- Product Container -->
                 <div class="product-container">
                     <!-- Breadcrumb -->
@@ -204,7 +208,8 @@
                                             <c:forEach var="v" items="${variants}">
                                                 <div class="variant-option">
                                                     <input type="radio" name="variantId" value="${v.id}"
-                                                        id="variant_${v.id}" data-image="${v.imageUrl}">
+                                                        id="variant_${v.id}" data-image="${v.imageUrl}"
+                                                        data-price="${v.price}" data-variant-name="${v.name}">
                                                     <label for="variant_${v.id}">
                                                         <c:if test="${not empty v.imageUrl}">
                                                             <img src="<c:url value='/images/${v.imageUrl}'/>"
@@ -212,9 +217,10 @@
                                                         </c:if>
                                                         <span>${v.name}</span>
                                                         <c:if test="${v.price != null && v.price > 0}">
-                                                            <span class="variant-price" style="display: none;">
-                                                                <fmt:formatNumber value="${v.price}" type="number"
-                                                                    maxFractionDigits="0" />₫
+                                                            <span class="variant-price-display">
+                                                                +
+                                                                <fmt:formatNumber value="${v.price - product.price}"
+                                                                    type="number" maxFractionDigits="0" />₫
                                                             </span>
                                                         </c:if>
                                                     </label>
@@ -298,12 +304,30 @@
                             </c:choose>
                         </div>
                     </div>
-
-
                 </div>
 
+                <!-- Include Footer -->
+                <jsp:include page="../layout/footer.jsp" />
+
+                <!-- Inline Debug Script -->
+                <script>
+                    console.log("=== INLINE SCRIPT IN DETAIL.JSP ===");
+                    console.log("Page URL:", window.location.href);
+                    console.log("Document readyState:", document.readyState);
+
+                    // Check key elements
+                    setTimeout(() => {
+                        console.log("--- Element Check (after 100ms) ---");
+                        console.log("qtyMinus:", document.getElementById("qtyMinus"));
+                        console.log("qtyPlus:", document.getElementById("qtyPlus"));
+                        console.log("quantity input:", document.getElementById("quantity"));
+                        console.log("addToCartBtn:", document.getElementById("addToCartBtn"));
+                    }, 100);
+                </script>
+
                 <!-- Product Detail JavaScript -->
-                <script src="<c:url value='/resources/client/js/product-detail.js'/>"></script>
+                <script
+                    src="<c:url value='/resources/client/js/product-detail.js'/>?v=<%= System.currentTimeMillis() %>"></script>
             </body>
 
             </html>
