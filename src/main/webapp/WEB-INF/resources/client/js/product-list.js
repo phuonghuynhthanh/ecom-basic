@@ -4,11 +4,11 @@ console.log("📦 product-list.js loaded");
 // Initialize when DOM is ready
 function initProductList() {
   console.log("🚀 Initializing Product List Page...");
-  
+
   initQuickAddToCart();
   initCardAnimations();
   initLazyLoading();
-  
+
   console.log("✅ Product List Page Initialized");
 }
 
@@ -21,107 +21,110 @@ if (document.readyState === "loading") {
 
 // ========== QUICK ADD TO CART ==========
 function initQuickAddToCart() {
-  const addToCartForms = document.querySelectorAll('.quick-add-cart-form');
-  
-  addToCartForms.forEach(form => {
-    form.addEventListener('submit', function(e) {
+  const addToCartForms = document.querySelectorAll(".quick-add-cart-form");
+
+  addToCartForms.forEach((form) => {
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
       e.stopPropagation();
-      
+
       const submitBtn = this.querySelector('button[type="submit"]');
       const originalText = submitBtn.innerHTML;
-      
+
       // Show loading
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
-      
+
       // Submit via AJAX
       fetch(this.action, {
-        method: 'POST',
-        body: new FormData(this)
+        method: "POST",
+        body: new FormData(this),
       })
-      .then(response => {
-        if (response.ok) {
-          showNotification('✓ Đã thêm vào giỏ hàng!', 'success');
-          updateCartCount();
-          
-          // Animate button
-          submitBtn.innerHTML = '<i class="fas fa-check"></i>';
-          setTimeout(() => {
+        .then((response) => {
+          if (response.ok) {
+            showNotification("✓ Đã thêm vào giỏ hàng!", "success");
+            updateCartCount();
+
+            // Animate button
+            submitBtn.innerHTML = '<i class="fas fa-check"></i>';
+            setTimeout(() => {
+              submitBtn.innerHTML = originalText;
+              submitBtn.disabled = false;
+            }, 1500);
+          } else {
+            showNotification("Có lỗi xảy ra. Vui lòng thử lại!", "error");
             submitBtn.innerHTML = originalText;
             submitBtn.disabled = false;
-          }, 1500);
-        } else {
-          showNotification('Có lỗi xảy ra. Vui lòng thử lại!', 'error');
+          }
+        })
+        .catch((error) => {
+          console.error("Error:", error);
+          showNotification("Có lỗi xảy ra. Vui lòng thử lại!", "error");
           submitBtn.innerHTML = originalText;
           submitBtn.disabled = false;
-        }
-      })
-      .catch(error => {
-        console.error('Error:', error);
-        showNotification('Có lỗi xảy ra. Vui lòng thử lại!', 'error');
-        submitBtn.innerHTML = originalText;
-        submitBtn.disabled = false;
-      });
+        });
     });
   });
 }
 
 // ========== CARD ANIMATIONS ==========
 function initCardAnimations() {
-  const cards = document.querySelectorAll('.product-card');
-  
+  const cards = document.querySelectorAll(".product-card");
+
   // Intersection Observer for fade-in animation
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, index) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-        }, index * 50); // Stagger animation
-        observer.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.1
-  });
-  
-  cards.forEach(card => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(20px)';
-    card.style.transition = 'opacity 0.4s, transform 0.4s';
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+          }, index * 50); // Stagger animation
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.1,
+    }
+  );
+
+  cards.forEach((card) => {
+    card.style.opacity = "0";
+    card.style.transform = "translateY(20px)";
+    card.style.transition = "opacity 0.4s, transform 0.4s";
     observer.observe(card);
   });
 }
 
 // ========== LAZY LOADING IMAGES ==========
 function initLazyLoading() {
-  const images = document.querySelectorAll('img[data-src]');
-  
+  const images = document.querySelectorAll("img[data-src]");
+
   const imageObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
         const img = entry.target;
         img.src = img.dataset.src;
-        img.removeAttribute('data-src');
+        img.removeAttribute("data-src");
         observer.unobserve(img);
       }
     });
   });
-  
-  images.forEach(img => imageObserver.observe(img));
+
+  images.forEach((img) => imageObserver.observe(img));
 }
 
 // ========== NOTIFICATION ==========
-function showNotification(message, type = 'success') {
+function showNotification(message, type = "success") {
   // Remove existing notification
-  const existing = document.querySelector('.notification-toast');
+  const existing = document.querySelector(".notification-toast");
   if (existing) existing.remove();
 
-  const toast = document.createElement('div');
+  const toast = document.createElement("div");
   toast.className = `notification-toast ${type}`;
-  
-  const icon = type === 'success' ? '✓' : type === 'warning' ? '⚠' : '✗';
+
+  const icon = type === "success" ? "✓" : type === "warning" ? "⚠" : "✗";
   toast.innerHTML = `
     <div class="toast-icon">${icon}</div>
     <div class="toast-message">${message}</div>
@@ -129,38 +132,38 @@ function showNotification(message, type = 'success') {
 
   document.body.appendChild(toast);
 
-  setTimeout(() => toast.classList.add('show'), 100);
+  setTimeout(() => toast.classList.add("show"), 100);
 
   setTimeout(() => {
-    toast.classList.remove('show');
+    toast.classList.remove("show");
     setTimeout(() => toast.remove(), 400);
   }, 3000);
 }
 
 // ========== UPDATE CART COUNT ==========
 function updateCartCount() {
-  const cartCount = document.querySelector('.cart-count');
+  const cartCount = document.querySelector(".cart-count");
   if (cartCount) {
     const current = parseInt(cartCount.textContent) || 0;
     cartCount.textContent = current + 1;
-    
+
     // Animate cart icon
-    const cartIcon = document.querySelector('.cart-icon');
+    const cartIcon = document.querySelector(".cart-icon");
     if (cartIcon) {
-      cartIcon.style.transform = 'scale(1.2)';
+      cartIcon.style.transform = "scale(1.2)";
       setTimeout(() => {
-        cartIcon.style.transform = 'scale(1)';
+        cartIcon.style.transform = "scale(1)";
       }, 300);
     }
   }
 }
 
 // Add notification styles dynamically
-(function() {
-  if (document.getElementById('product-list-toast-styles')) return;
-  
-  const toastStyle = document.createElement('style');
-  toastStyle.id = 'product-list-toast-styles';
+(function () {
+  if (document.getElementById("product-list-toast-styles")) return;
+
+  const toastStyle = document.createElement("style");
+  toastStyle.id = "product-list-toast-styles";
   toastStyle.textContent = `
     .notification-toast {
       position: fixed;
