@@ -44,7 +44,7 @@ public class ItemController {
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", prs.getTotalPages());
         model.addAttribute("sort", sort);
-        return "client/product/show";
+        return "client/product/list";
     }
 
     @GetMapping("/product/{id}")
