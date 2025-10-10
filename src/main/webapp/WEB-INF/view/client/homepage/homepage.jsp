@@ -173,7 +173,8 @@
                             <div class="col-lg-3 col-md-6 mb-4">
                                 <div class="product-card ${p.status != 'ACTIVE' ? 'disabled' : ''}">
                                     <div class="product-image">
-                                        <img src="${p.imageUrl}" alt="${p.name}" class="img-fluid">
+                                        <img src="${pageContext.request.contextPath}/images/${p.imageUrl}"
+                                            alt="${p.name}" class="img-fluid">
                                         <c:if test="${p.status != 'ACTIVE'}">
                                             <div class="product-badge disabled">Ngưng bán</div>
                                         </c:if>
@@ -181,14 +182,14 @@
                                     <div class="product-info">
                                         <h5 class="product-name">${p.name}</h5>
                                         <div class="product-price">
-                        <span class="current-price">
-                            <fmt:formatNumber value="${p.price}" type="currency"/>
-                        </span>
+                                            <span class="current-price">
+                                                <fmt:formatNumber value="${p.price}" type="currency" />
+                                            </span>
                                         </div>
 
                                         <!-- Nút xem chi tiết -->
                                         <a href="<c:url value='/product/${p.id}'/>"
-                                           class="btn ${p.status == 'ACTIVE' ? 'btn-primary' : 'btn-secondary disabled'} w-100">
+                                            class="btn ${p.status == 'ACTIVE' ? 'btn-primary' : 'btn-secondary disabled'} w-100">
                                             <i class="fas fa-eye me-2"></i>Xem chi tiết
                                         </a>
                                     </div>

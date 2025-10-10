@@ -126,15 +126,15 @@ document.addEventListener("DOMContentLoaded", function () {
           return;
         }
 
-        // Redirect to product detail page
-        const productId = this.dataset.productId;
-        if (productId) {
-          window.location.href = `/product/${productId}`;
-        } else {
-          console.log("Product clicked:", this);
-          // Temporary - show alert for demo
-          alert("Chức năng xem chi tiết sản phẩm đang được phát triển");
-        }
+        // // Redirect to product detail page
+        // const productId = this.dataset.productId;
+        // if (productId) {
+        //   window.location.href = `/product/${productId}`;
+        // } else {
+        //   console.log("Product clicked:", this);
+        //   // Temporary - show alert for demo
+        //   alert("Chức năng xem chi tiết sản phẩm đang được phát triển");
+        // }
       });
     });
 
