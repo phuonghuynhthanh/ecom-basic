@@ -60,10 +60,6 @@
                                     class="sort-btn ${sort == 'gia-giam-dan' ? 'active' : ''}">
                                     <i class="fas fa-arrow-down"></i> Giá giảm dần
                                 </a>
-                                <a href="${pageContext.request.contextPath}/products?page=${currentPage}&sort=moi-nhat"
-                                    class="sort-btn ${sort == 'moi-nhat' ? 'active' : ''}">
-                                    <i class="fas fa-clock"></i> Mới nhất
-                                </a>
                             </div>
                         </div>
 
