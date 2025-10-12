@@ -242,19 +242,33 @@
                                             </div>
 
                                             <!-- Price -->
-                                            <div class="product-price-wrapper">
-                                                <div class="price-group">
-                                                    <span class="price-current">
-                                                        <fmt:formatNumber value="${p.price}" type="number"
-                                                            maxFractionDigits="0" />₫
-                                                    </span>
-                                                    <c:if test="${p.status == 'ACTIVE'}">
-                                                        <span class="price-original">
-                                                            <fmt:formatNumber value="${p.price * 1.25}" type="number"
+                                            <div class="product-price">
+                                                <c:choose>
+                                                    <c:when
+                                                        test="${p.priceMin != null && p.priceMax != null && p.priceMin ne p.priceMax}">
+                                                        <span class="current-price">
+                                                            <fmt:formatNumber value="${p.priceMin}" type="number"
                                                                 maxFractionDigits="0" />₫
                                                         </span>
-                                                    </c:if>
-                                                </div>
+                                                        <span style="color: #999; font-size: 14px;"> - </span>
+                                                        <span class="current-price">
+                                                            <fmt:formatNumber value="${p.priceMax}" type="number"
+                                                                maxFractionDigits="0" />₫
+                                                        </span>
+                                                    </c:when>
+                                                    <c:otherwise>
+                                                        <span class="current-price">
+                                                            <fmt:formatNumber value="${p.price}" type="number"
+                                                                maxFractionDigits="0" />₫
+                                                        </span>
+                                                        <c:if test="${p.price > 0}">
+                                                            <span class="original-price">
+                                                                <fmt:formatNumber value="${p.price * 1.2}" type="number"
+                                                                    maxFractionDigits="0" />₫
+                                                            </span>
+                                                        </c:if>
+                                                    </c:otherwise>
+                                                </c:choose>
                                             </div>
 
                                             <!-- Action Button -->
@@ -389,12 +403,6 @@
                     </div>
                     <div class="fb-messenger-tooltip">Chat với chúng tôi</div>
                 </a>
-
-                <!-- Bootstrap JS -->
-                <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-                <!-- jQuery -->
-                <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
 
                 <!-- Homepage JS -->
                 <script src="<c:url value='/resources/client/js/homepage.js'/>"></script>

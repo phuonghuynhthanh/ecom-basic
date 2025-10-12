@@ -328,21 +328,58 @@
   margin-left: 5px;
 }
 
+/* Product Price Styling - Modern Design */
 .product-price {
   margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .current-price {
-  font-size: 1.3rem;
+  font-size: 1rem;
   font-weight: 700;
   color: #ee4d2d;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
 }
 
+/* Price Range Styling */
+.product-price .current-price:first-child {
+  position: relative;
+}
+
+.product-price span[style*="color: #999"] {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #757575 !important;
+  margin: 0 4px;
+}
+
+/* Original Price (Strikethrough) */
 .original-price {
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: #999;
   text-decoration: line-through;
-  margin-left: 10px;
+  font-weight: 400;
+  opacity: 0.8;
+  margin-left: 8px;
+}
+
+/* Discount Percent Badge */
+.discount-percent {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff6b35, #ee4d2d);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-left: 8px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 4px rgba(238, 77, 45, 0.2);
 }
 
 .add-to-cart {

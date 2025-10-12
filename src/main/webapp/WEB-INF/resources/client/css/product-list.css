@@ -333,7 +333,7 @@ body {
 
 .current-price {
   color: var(--shopee-primary);
-  font-size: 18px;
+  font-size: 13px;
   font-weight: 700;
 }
 
