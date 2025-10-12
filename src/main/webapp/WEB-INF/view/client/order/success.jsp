@@ -45,11 +45,6 @@
                                 <i class="fas fa-receipt" style="color: var(--shopee-primary); margin-right: 8px;"></i>
                                 Mã đơn hàng: <strong>#${orderId}</strong>
                             </div>
-                            <div style="font-size: 14px; color: var(--text-secondary); margin-top: 8px;">
-                                <i class="fas fa-clock" style="margin-right: 6px;"></i>
-                                Thời gian đặt:
-                                <fmt:formatDate value="${orderDate}" pattern="dd/MM/yyyy HH:mm" />
-                            </div>
                         </div>
 
                         <!-- Actions -->
