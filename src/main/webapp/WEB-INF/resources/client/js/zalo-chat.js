@@ -55,22 +55,6 @@ function initZaloChatButton() {
       showMobileTooltip();
     }
   });
-
-  // Hide notification dot after first hover
-  if (ZALO_CONFIG.showNotificationDot) {
-    zaloButton.addEventListener(
-      "mouseenter",
-      function () {
-        const dot = this.querySelector(".zalo-notification-dot");
-        if (dot) {
-          setTimeout(() => {
-            dot.style.display = "none";
-          }, 2000);
-        }
-      },
-      { once: true }
-    );
-  }
 }
 
 /**

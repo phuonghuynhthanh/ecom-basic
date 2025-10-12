@@ -32,6 +32,9 @@
 
                 <!-- Zalo Chat CSS -->
                 <link rel="stylesheet" href="<c:url value='/resources/client/css/zalo-chat.css'/>">
+
+                <!-- Facebook Messenger CSS -->
+                <link rel="stylesheet" href="<c:url value='/resources/client/css/fb-messenger.css'/>">
             </head>
 
             <body>
@@ -372,6 +375,21 @@
                     <div class="zalo-tooltip">Chat với chúng tôi</div>
                 </a>
 
+                <!-- Facebook Messenger Button -->
+                <a href="javascript:void(0);" class="fb-messenger-button" title="Chat với chúng tôi qua Messenger">
+                    <div class="fb-messenger-container">
+                        <div class="fb-messenger-icon-wrapper">
+                            <img src="<c:url value='/resources/client/images/icon-message.png'/>"
+                                alt="Facebook Messenger Icon" class="fb-messenger-icon-img">
+                        </div>
+                        <div class="fb-messenger-text">
+                            <span class="fb-messenger-text-line2">Chat Messenger</span>
+                        </div>
+                        <span class="fb-messenger-notification-dot"></span>
+                    </div>
+                    <div class="fb-messenger-tooltip">Chat với chúng tôi</div>
+                </a>
+
                 <!-- Bootstrap JS -->
                 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -383,6 +401,9 @@
 
                 <!-- Zalo Chat JS -->
                 <script src="<c:url value='/resources/client/js/zalo-chat.js'/>"></script>
+
+                <!-- Facebook Messenger JS -->
+                <script src="<c:url value='/resources/client/js/fb-messenger.js'/>"></script>
             </body>
 
             </html>
