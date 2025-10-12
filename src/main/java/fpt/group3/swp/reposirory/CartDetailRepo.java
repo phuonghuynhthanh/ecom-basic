@@ -10,4 +10,5 @@ import java.util.List;
 public interface CartDetailRepo extends JpaRepository<CartDetail, Long> {
     Page<CartDetail> findByCart_User_IdOrderByIdAsc(Long userId, Pageable pageable);
     List<CartDetail> findByCart_Id(Long cartId);
+    List<CartDetail> findByCart_User_Id(Long userId);
 }
