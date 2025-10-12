@@ -29,6 +29,9 @@
 
                 <!-- Homepage CSS -->
                 <link rel="stylesheet" href="<c:url value='/resources/client/css/homepage.css'/>">
+
+                <!-- Zalo Chat CSS -->
+                <link rel="stylesheet" href="<c:url value='/resources/client/css/zalo-chat.css'/>">
             </head>
 
             <body>
@@ -354,6 +357,21 @@
                 <!-- Include Footer -->
                 <jsp:include page="../layout/footer.jsp" />
 
+                <!-- Zalo Chat Button -->
+                <a href="javascript:void(0);" class="zalo-chat-button" title="Chat với chúng tôi qua Zalo">
+                    <div class="zalo-chat-container">
+                        <div class="zalo-icon-wrapper">
+                            <img src="<c:url value='/resources/client/images/icon-zalo.png'/>" alt="Zalo Icon"
+                                class="zalo-icon-img">
+                        </div>
+                        <div class="zalo-text">
+                            <span class="zalo-text-line2">Chat Zalo</span>
+                        </div>
+                        <span class="zalo-notification-dot"></span>
+                    </div>
+                    <div class="zalo-tooltip">Chat với chúng tôi</div>
+                </a>
+
                 <!-- Bootstrap JS -->
                 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -362,6 +380,9 @@
 
                 <!-- Homepage JS -->
                 <script src="<c:url value='/resources/client/js/homepage.js'/>"></script>
+
+                <!-- Zalo Chat JS -->
+                <script src="<c:url value='/resources/client/js/zalo-chat.js'/>"></script>
             </body>
 
             </html>
