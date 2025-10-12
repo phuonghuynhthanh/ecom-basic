@@ -1,388 +1,337 @@
-<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt"%>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <fmt:setLocale value="vi_VN"/>
-
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
-    <title>Thanh toán</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="context-path" content="${pageContext.request.contextPath}">
+    <title>Thanh toán - SWP Shop</title>
 
-    <!-- CSRF (nếu bật Spring Security CSRF) -->
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Order CSS -->
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/client/css/order.css">
+
+    <!-- CSRF Meta Tags -->
     <c:if test="${not empty _csrf}">
         <meta name="_csrf" content="${_csrf.token}"/>
         <meta name="_csrf_header" content="${_csrf.headerName}"/>
     </c:if>
 </head>
+
 <body>
-<div class="container py-4">
-    <h3>Thanh toán</h3>
+    <!-- Include Header -->
+    <jsp:include page="../layout/header.jsp" />
 
-    <form id="placeOrderForm" method="post" action="${pageContext.request.contextPath}/order/place">
-        <div class="row">
-            <div class="col-md-8">
-
-                <!-- Địa chỉ nhận hàng -->
-                <div class="card mb-3">
-                    <div class="card-header"><strong>Địa chỉ nhận hàng</strong></div>
-                    <div class="card-body">
-                        <div class="row g-2">
-                            <div class="col-md-6">
-                                <input class="form-control" name="receiverName" placeholder="Họ tên" required/>
-                            </div>
-                            <div class="col-md-6">
-                                <input class="form-control" name="receiverPhone" placeholder="Số điện thoại" required/>
-                            </div>
-                            <div class="col-12 mt-2">
-                                <input class="form-control" name="receiverAddress" placeholder="Địa chỉ chi tiết (Số nhà, đường...)" required/>
-                            </div>
-
-                            <!-- Province -->
-                            <div class="col-md-4 mt-2">
-                                <label class="form-label">Tỉnh/Thành phố</label>
-                                <select id="province" class="form-select" required>
-                                    <option value="">-- Chọn Tỉnh/TP --</option>
-                                </select>
-                                <input type="hidden" name="receiverProvince" id="receiverProvince"/>
-                            </div>
-                            <!-- District -->
-                            <div class="col-md-4 mt-2">
-                                <label class="form-label">Quận/Huyện</label>
-                                <select id="district" class="form-select" required disabled>
-                                    <option value="">-- Chọn Quận/Huyện --</option>
-                                </select>
-                                <input type="hidden" name="receiverDistrict" id="receiverDistrict"/>
-                            </div>
-                            <!-- Ward -->
-                            <div class="col-md-4 mt-2">
-                                <label class="form-label">Phường/Xã</label>
-                                <select id="ward" class="form-select" required disabled>
-                                    <option value="">-- Chọn Phường/Xã --</option>
-                                </select>
-                                <input type="hidden" name="receiverWard" id="receiverWard"/>
-                            </div>
-
-                            <!-- GHN target -->
-                            <input type="hidden" name="toDistrictId" id="toDistrictId"/>
-                            <input type="hidden" name="toWardCode"   id="toWardCode"/>
-                        </div>
-                    </div>
+    <!-- Checkout Container -->
+    <div class="checkout-container">
+        <!-- Header -->
+        <div class="checkout-header">
+            <h1 class="checkout-title">
+                <i class="fas fa-shopping-cart"></i>
+                Thanh toán
+            </h1>
+            <div class="checkout-steps">
+                <div class="step">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Giỏ hàng</span>
                 </div>
-
-                <!-- Các shop & sản phẩm -->
-                <c:set var="itemsTotal" value="0" scope="page"/>
-                <div id="shopBlocks">
-                    <c:forEach var="g" items="${groups}">
-                        <div class="card mb-3" data-shop-id="${g.shop.id}">
-                            <div class="card-header d-flex justify-content-between align-items-center">
-                                <strong>${g.shop.displayName}</strong>
-                                <small class="text-muted">Mã shop: ${g.shop.id}</small>
-                            </div>
-                            <div class="card-body">
-                                <table class="table table-sm align-middle">
-                                    <thead>
-                                    <tr>
-                                        <th style="width:55%">Sản phẩm</th>
-                                        <th style="width:15%">Đơn giá</th>
-                                        <th style="width:15%">SL</th>
-                                        <th style="width:15%">Tạm tính</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    <c:forEach var="cd" items="${g.items}">
-                                        <tr>
-                                            <td>
-                                                    ${cd.product.name}
-                                                <c:if test="${cd.variant != null}">
-                                                    <span class="text-muted"> - ${cd.variant.name}</span>
-                                                </c:if>
-                                            </td>
-                                            <td><fmt:formatNumber value="${cd.price}" type="currency"/></td>
-                                            <td>${cd.quantity}</td>
-                                            <td><fmt:formatNumber value="${cd.price * cd.quantity}" type="currency"/></td>
-                                        </tr>
-                                        <c:set var="itemsTotal" value="${itemsTotal + (cd.price * cd.quantity)}"/>
-                                    </c:forEach>
-                                    </tbody>
-                                </table>
-
-<%--                                <div class="d-flex justify-content-between mt-2">--%>
-<%--                                    <span>Phí vận chuyển (shop):</span>--%>
-<%--                                    <strong class="text-danger shop-fee" data-shop-id="${g.shop.id}">0 ₫</strong>--%>
-<%--                                </div>--%>
-                            </div>
-                        </div>
-                    </c:forEach>
+                <i class="fas fa-chevron-right" style="color: #ddd;"></i>
+                <div class="step active">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Thanh toán</span>
                 </div>
-
-                <!-- Phương thức thanh toán -->
-                <div class="card">
-                    <div class="card-header"><strong>Phương thức thanh toán</strong></div>
-                    <div class="card-body">
-                        <div class="form-check">
-                            <input class="form-check-input" type="radio" name="paymentMethod" id="pmCOD" value="COD" checked>
-                            <label class="form-check-label" for="pmCOD">Thanh toán khi nhận hàng (COD)</label>
-                        </div>
-                        <div class="form-check mt-2">
-                            <input class="form-check-input" type="radio" name="paymentMethod" id="pmVNPAY" value="VNPAY">
-                            <label class="form-check-label" for="pmVNPAY">Thanh toán VNPay</label>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-3">
-                    <button id="btnPlaceOrder" class="btn btn-primary btn-lg">Đặt hàng</button>
-                </div>
-            </div>
-
-            <!-- Tóm tắt -->
-            <div class="col-md-4">
-                <div class="card" id="summaryCard">
-                    <div class="card-header"><strong>Tóm tắt đơn hàng</strong></div>
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between">
-                            <span>Tổng tiền hàng</span>
-                            <strong id="itemsTotalText"><fmt:formatNumber value="${itemsTotal}" type="currency"/></strong>
-                        </div>
-                        <!-- số thô để JS tính toán chính xác -->
-                        <input type="hidden" id="itemsTotalValue" value="${itemsTotal}"/>
-
-                        <div class="d-flex justify-content-between">
-                            <span>Tổng phí vận chuyển</span>
-                            <strong id="shipTotalText">0 ₫</strong>
-                        </div>
-                        <hr/>
-                        <div class="d-flex justify-content-between">
-                            <span>Thành tiền</span>
-                            <h5 class="mb-0 text-danger" id="grandTotalText">
-                                <fmt:formatNumber value="${itemsTotal}" type="currency"/>
-                            </h5>
-                        </div>
-                        <input type="hidden" name="clientShipTotal" id="clientShipTotal" value="0"/>
-                    </div>
+                <i class="fas fa-chevron-right" style="color: #ddd;"></i>
+                <div class="step">
+                    <i class="fas fa-check-double"></i>
+                    <span>Hoàn thành</span>
                 </div>
             </div>
         </div>
 
-        <c:if test="${not empty _csrf}">
-            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
-        </c:if>
-    </form>
-</div>
+        <!-- Main Layout -->
+        <form id="checkout-form" method="post" action="${pageContext.request.contextPath}/order/place">
+            <div class="checkout-layout">
+                <!-- Left Column -->
+                <div class="checkout-left">
+                    <!-- Address Section -->
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h2 class="section-title">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Địa chỉ nhận hàng
+                            </h2>
+                        </div>
+                        <div class="section-body">
+                            <!-- Name & Phone -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        Họ và tên <span class="required">*</span>
+                                    </label>
+                                    <input type="text" 
+                                           name="receiverName" 
+                                           class="form-input" 
+                                           placeholder="Nhập họ và tên người nhận"
+                                           required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        Số điện thoại <span class="required">*</span>
+                                    </label>
+                                    <input type="tel" 
+                                           name="receiverPhone" 
+                                           class="form-input" 
+                                           placeholder="Nhập số điện thoại"
+                                           pattern="[0-9]{10,11}"
+                                           required>
+                                </div>
+                            </div>
 
-<script>
-    // ===== CartDetail IDs (chắc chắn không có dấu phẩy thừa) =====
-    const cartDetailIds = [];
-    <c:forEach var="g" items="${groups}">
-    <c:forEach var="cd" items="${g.items}">
-    cartDetailIds.push(${cd.id});
-    </c:forEach>
-    </c:forEach>
+                            <!-- Address -->
+                            <div class="form-row full">
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        Địa chỉ chi tiết <span class="required">*</span>
+                                    </label>
+                                    <input type="text" 
+                                           name="receiverAddress" 
+                                           class="form-input" 
+                                           placeholder="Số nhà, tên đường..."
+                                           required>
+                                </div>
+                            </div>
 
-    const vnd = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
-    // Lấy tổng tiền hàng dạng số thô (server render)
-    const itemsTotal = Number(document.getElementById('itemsTotalValue')?.value || 0);
+                            <!-- Province, District, Ward -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        Tỉnh/Thành phố <span class="required">*</span>
+                                    </label>
+                                    <select id="province" class="form-select" required>
+                                        <option value="">-- Đang tải... --</option>
+                                    </select>
+                                    <input type="hidden" name="receiverProvince" id="receiver-province">
+                                </div>
 
-    // CSRF header (nếu bật)
-    const csrfToken  = document.querySelector('meta[name="_csrf"]')?.getAttribute('content');
-    const csrfHeader = document.querySelector('meta[name="_csrf_header"]')?.getAttribute('content') || 'X-CSRF-TOKEN';
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        Quận/Huyện <span class="required">*</span>
+                                    </label>
+                                    <select id="district" class="form-select" required disabled>
+                                        <option value="">-- Chọn Quận/Huyện --</option>
+                                    </select>
+                                    <input type="hidden" name="receiverDistrict" id="receiver-district">
+                                    <input type="hidden" name="toDistrictId" id="to-district-id">
+                                </div>
+                            </div>
 
-    // ===== GHN địa giới =====
-    async function loadProvinces() {
-        try {
-            const res = await fetch('${pageContext.request.contextPath}/shipping/ghn/provinces');
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            const data = await res.json();
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        Phường/Xã <span class="required">*</span>
+                                    </label>
+                                    <select id="ward" class="form-select" required disabled>
+                                        <option value="">-- Chọn Phường/Xã --</option>
+                                    </select>
+                                    <input type="hidden" name="receiverWard" id="receiver-ward">
+                                    <input type="hidden" name="toWardCode" id="to-ward-code">
+                                </div>
+                                <div></div>
+                            </div>
+                        </div>
+                    </div>
 
-            const sel = document.getElementById('province');
-            sel.innerHTML = ''; // clear
-            const opt0 = document.createElement('option');
-            opt0.value = '';
-            opt0.textContent = '-- Chọn Tỉnh/TP --';
-            sel.appendChild(opt0);
+                    <!-- Products Section -->
+                    <c:set var="itemsTotal" value="0" scope="page"/>
+                    <c:forEach var="g" items="${groups}">
+                        <div class="shop-block" data-shop-id="${g.shop.id}">
+                            <!-- Shop Header -->
+                            <div class="shop-header-info">
+                                <div class="shop-name-badge">
+                                    <span class="shop-name-text">
+                                        <i class="fas fa-store"></i>
+                                        ${g.shop.displayName}
+                                    </span>
+                                    <span class="shop-badge">OFFICIAL</span>
+                                </div>
+                                <span class="shop-id">ID: ${g.shop.id}</span>
+                            </div>
 
-            if (Array.isArray(data)) {
-                data.forEach(p => {
-                    const opt = document.createElement('option');
-                    opt.value = p.ProvinceID;
-                    opt.textContent = p.ProvinceName ?? String(p.ProvinceID);
-                    opt.dataset.name = p.ProvinceName ?? '';
-                    sel.appendChild(opt);
-                });
-            }
-        } catch (e) {
-            console.error('loadProvinces error:', e);
-            alert('Không tải được danh sách Tỉnh/TP');
-        }
-    }
+                            <!-- Products Table -->
+                            <table class="product-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 45%;">Sản phẩm</th>
+                                        <th style="width: 20%;">Đơn giá</th>
+                                        <th style="width: 15%; text-align: center;">Số lượng</th>
+                                        <th style="width: 20%; text-align: right;">Tạm tính</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <c:forEach var="cd" items="${g.items}">
+                                        <tr>
+                                            <td>
+                                                <div class="product-info">
+                                                    <c:choose>
+                                                        <c:when test="${not empty cd.product.imageUrl}">
+                                                            <img src="${pageContext.request.contextPath}/images/${cd.product.imageUrl}"
+                                                                 alt="${cd.product.name}"
+                                                                 class="product-image">
+                                                        </c:when>
+                                                        <c:otherwise>
+                                                            <img src="https://via.placeholder.com/60x60?text=No+Image"
+                                                                 alt="${cd.product.name}"
+                                                                 class="product-image">
+                                                        </c:otherwise>
+                                                    </c:choose>
+                                                    <div class="product-details">
+                                                        <div class="product-name">${cd.product.name}</div>
+                                                        <c:if test="${cd.variant != null}">
+                                                            <div class="product-variant">
+                                                                <i class="fas fa-tag"></i> ${cd.variant.name}
+                                                            </div>
+                                                        </c:if>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="product-price">
+                                                <fmt:formatNumber value="${cd.price}" type="currency"/>
+                                            </td>
+                                            <td class="product-quantity">
+                                                x${cd.quantity}
+                                            </td>
+                                            <td class="product-subtotal">
+                                                <fmt:formatNumber value="${cd.price * cd.quantity}" type="currency"/>
+                                            </td>
+                                        </tr>
+                                        <c:set var="itemsTotal" value="${itemsTotal + (cd.price * cd.quantity)}"/>
+                                    </c:forEach>
+                                </tbody>
+                            </table>
 
-    async function loadDistricts(provinceId) {
-        try {
-            const res = await fetch('${pageContext.request.contextPath}/shipping/ghn/districts?provinceId=' + provinceId);
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            const data = await res.json();
+                            <!-- Shop Shipping -->
+                            <div class="shop-shipping">
+                                <span class="shop-shipping-label">
+                                    <i class="fas fa-shipping-fast"></i> Phí vận chuyển:
+                                </span>
+                                <span class="shop-shipping-amount" data-shop-id="${g.shop.id}">0 ₫</span>
+                            </div>
+                        </div>
+                    </c:forEach>
 
-            const sel = document.getElementById('district');
-            sel.disabled = false;
-            sel.innerHTML = '';
-            const opt0 = document.createElement('option');
-            opt0.value = '';
-            opt0.textContent = '-- Chọn Quận/Huyện --';
-            sel.appendChild(opt0);
+                    <!-- Payment Method -->
+                    <div class="section-card">
+                        <div class="section-header">
+                            <h2 class="section-title">
+                                <i class="fas fa-credit-card"></i>
+                                Phương thức thanh toán
+                            </h2>
+                        </div>
+                        <div class="section-body">
+                            <div class="payment-options">
+                                <!-- COD -->
+                                <label class="payment-option active">
+                                    <input type="radio" 
+                                           name="paymentMethod" 
+                                           value="COD" 
+                                           class="payment-radio"
+                                           checked>
+                                    <div class="payment-info">
+                                        <div class="payment-name">Thanh toán khi nhận hàng (COD)</div>
+                                        <div class="payment-description">
+                                            Thanh toán bằng tiền mặt khi nhận hàng
+                                        </div>
+                                    </div>
+                                    <div class="payment-icon cod">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                    </div>
+                                </label>
 
-            if (Array.isArray(data)) {
-                data.forEach(d => {
-                    const opt = document.createElement('option');
-                    opt.value = d.DistrictID;
-                    opt.textContent = d.DistrictName ?? String(d.DistrictID);
-                    opt.dataset.name = d.DistrictName ?? '';
-                    sel.appendChild(opt);
-                });
-            }
+                                <!-- VNPay -->
+                                <label class="payment-option">
+                                    <input type="radio" 
+                                           name="paymentMethod" 
+                                           value="VNPAY" 
+                                           class="payment-radio">
+                                    <div class="payment-info">
+                                        <div class="payment-name">Thanh toán VNPay</div>
+                                        <div class="payment-description">
+                                            Thanh toán qua cổng VNPay (ATM, Visa, MasterCard...)
+                                        </div>
+                                    </div>
+                                    <div class="payment-icon vnpay">
+                                        <i class="fas fa-university"></i>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-            const wardSel = document.getElementById('ward');
-            wardSel.disabled = true;
-            wardSel.innerHTML = '';
-            const w0 = document.createElement('option');
-            w0.value = '';
-            w0.textContent = '-- Chọn Phường/Xã --';
-            wardSel.appendChild(w0);
-            document.getElementById('receiverWard').value = '';
-            document.getElementById('toWardCode').value = '';
-        } catch (e) {
-            console.error('loadDistricts error:', e);
-            alert('Không tải được Quận/Huyện');
-        }
-    }
+                <!-- Right Column - Summary -->
+                <div class="summary-sidebar">
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <i class="fas fa-receipt"></i>
+                            Tóm tắt đơn hàng
+                        </div>
+                        <div class="summary-body">
+                            <div class="summary-row">
+                                <span class="summary-label">Tổng tiền hàng:</span>
+                                <span class="summary-value" id="items-total">
+                                    <fmt:formatNumber value="${itemsTotal}" type="currency"/>
+                                </span>
+                            </div>
 
-    async function loadWards(districtId) {
-        try {
-            const res = await fetch('${pageContext.request.contextPath}/shipping/ghn/wards?districtId=' + districtId);
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            const data = await res.json();
+                            <div class="summary-row">
+                                <span class="summary-label">Phí vận chuyển:</span>
+                                <span class="summary-value" id="shipping-total">0 ₫</span>
+                            </div>
 
-            const sel = document.getElementById('ward');
-            sel.disabled = false;
-            sel.innerHTML = '';
-            const w0 = document.createElement('option');
-            w0.value = '';
-            w0.textContent = '-- Chọn Phường/Xã --';
-            sel.appendChild(w0);
+                            <div class="summary-row summary-total">
+                                <span class="summary-label">Tổng thanh toán:</span>
+                                <span class="summary-value" id="grand-total">
+                                    <fmt:formatNumber value="${itemsTotal}" type="currency"/>
+                                </span>
+                            </div>
 
-            if (Array.isArray(data)) {
-                data.forEach(w => {
-                    const opt = document.createElement('option');
-                    opt.value = w.WardCode;
-                    opt.textContent = w.WardName ?? String(w.WardCode);
-                    opt.dataset.name = w.WardName ?? '';
-                    sel.appendChild(opt);
-                });
-            }
-        } catch (e) {
-            console.error('loadWards error:', e);
-            alert('Không tải được Phường/Xã');
-        }
-    }
+                            <button type="submit" class="checkout-button">
+                                <i class="fas fa-check-circle"></i>
+                                Đặt hàng ngay
+                            </button>
 
-    // ===== Gọi tính phí GHN =====
-    async function recalcShippingFee() {
-        const toDistrictId = document.getElementById('district').value;
-        const toWardCode   = document.getElementById('ward').value;
-        if (!toDistrictId || !toWardCode || cartDetailIds.length === 0) {
-            setShipTotals(0, []); return;
-        }
+                            <div style="margin-top: 16px; padding: 12px; background: var(--shopee-orange-light); border-radius: 6px; font-size: 13px; color: var(--text-secondary);">
+                                <i class="fas fa-shield-alt" style="color: var(--shopee-primary);"></i>
+                                Đơn hàng của bạn được bảo vệ bởi SWP Shop
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        try {
-            const headers = { 'Content-Type': 'application/json' };
-            if (csrfToken) headers[csrfHeader] = csrfToken;
+            <!-- Hidden Inputs -->
+            <input type="hidden" name="clientShipTotal" id="client-ship-total" value="0">
+            <input type="hidden" id="items-total-value" value="${itemsTotal}">
+            <input type="hidden" id="cart-detail-ids" value="<c:forEach var='g' items='${groups}'><c:forEach var='cd' items='${g.items}'>${cd.id},</c:forEach></c:forEach>">
 
-            const payload = {
-                cartDetailIds,
-                toDistrictId: parseInt(toDistrictId, 10),
-                toWardCode
-            };
-            const res = await fetch('${pageContext.request.contextPath}/shipping/ghn/fee', {
-                method: 'POST',
-                headers,
-                body: JSON.stringify(payload)
-            });
-            if (!res.ok) throw new Error('Fee API HTTP ' + res.status);
-            const data = await res.json();
-            setShipTotals(Number(data.totalFee || 0), data.shops || []);
-        } catch (e) {
-            console.error('recalcShippingFee error:', e);
-            setShipTotals(0, []);
-        }
-    }
+            <!-- CSRF Token -->
+            <c:if test="${not empty _csrf}">
+                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+            </c:if>
+        </form>
+    </div>
 
-    // ===== Cập nhật tổng phí & grand total =====
-    function setShipTotals(totalFee, shopFees) {
-        document.getElementById('shipTotalText').textContent = vnd.format(totalFee);
-        document.getElementById('clientShipTotal').value = totalFee;
+    <!-- Include Footer -->
+    <jsp:include page="../layout/footer.jsp" />
 
-        const grand = itemsTotal + (Number(totalFee) || 0);
-        document.getElementById('grandTotalText').textContent = vnd.format(grand);
-
-        document.querySelectorAll('.shop-fee').forEach(el => {
-            const sid = Number(el.getAttribute('data-shop-id'));
-            const found = Array.isArray(shopFees) ? shopFees.find(s => Number(s.shopId) === sid) : null;
-            el.textContent = vnd.format(found ? (found.fee || 0) : 0);
-        });
-    }
-
-    // ===== Events =====
-    document.addEventListener('DOMContentLoaded', () => {
-        loadProvinces();
-
-        document.getElementById('province').addEventListener('change', e => {
-            const opt  = e.target.selectedOptions[0];
-            const name = opt ? (opt.dataset.name || '') : '';
-            document.getElementById('receiverProvince').value = name;
-
-            const pid = e.target.value;
-            document.getElementById('receiverDistrict').value = '';
-            document.getElementById('receiverWard').value = '';
-            document.getElementById('toDistrictId').value = '';
-            document.getElementById('toWardCode').value   = '';
-            if (pid) loadDistricts(pid);
-            setShipTotals(0, []);
-        });
-
-        document.getElementById('district').addEventListener('change', e => {
-            const opt  = e.target.selectedOptions[0];
-            const name = opt ? (opt.dataset.name || '') : '';
-            document.getElementById('receiverDistrict').value = name;
-            document.getElementById('toDistrictId').value = e.target.value;
-
-            document.getElementById('receiverWard').value = '';
-            document.getElementById('toWardCode').value   = '';
-            const did = e.target.value;
-            if (did) loadWards(did);
-            setShipTotals(0, []);
-        });
-
-        document.getElementById('ward').addEventListener('change', e => {
-            const opt  = e.target.selectedOptions[0];
-            const name = opt ? (opt.dataset.name || '') : '';
-            document.getElementById('receiverWard').value = name;
-            document.getElementById('toWardCode').value   = e.target.value;
-            recalcShippingFee();
-        });
-
-        // Chặn submit nếu chưa đủ địa chỉ GHN
-        document.getElementById('placeOrderForm').addEventListener('submit', (ev) => {
-            const toDistrictId = document.getElementById('toDistrictId').value;
-            const toWardCode   = document.getElementById('toWardCode').value;
-            if (!toDistrictId || !toWardCode) {
-                ev.preventDefault();
-                alert('Vui lòng chọn đủ Tỉnh/TP, Quận/Huyện, Phường/Xã để tính phí vận chuyển.');
-            }
-        });
-    });
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Order JavaScript -->
+    <script src="${pageContext.request.contextPath}/resources/client/js/order.js?v=<%= System.currentTimeMillis() %>"></script>
 </body>
+
 </html>

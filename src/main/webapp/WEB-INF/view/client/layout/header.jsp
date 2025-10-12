@@ -110,7 +110,9 @@
                                     <li class="nav-item position-relative me-3">
                                         <a class="nav-link" href="<c:url value='/cart' />" title="Giỏ hàng">
                                             <i class="fas fa-shopping-cart"></i>
-                                            <span class="notification-badge" style="background: #1a252f;">2</span>
+                                            <span class="notification-badge cart-count">
+                                                ${not empty sessionScope.cartCount ? sessionScope.cartCount : 0}
+                                            </span>
                                         </a>
                                     </li> <!-- Menu user -->
                                     <li class="nav-item dropdown">
@@ -342,8 +344,10 @@
                         <li class="nav-item position-relative me-3">
                             <a class="nav-link" href="<c:url value='/cart' />" title="Shopping Cart">
                                 <i class="fas fa-shopping-cart fa-lg"></i>
-                                <span class="notification-badge"
-                                    style="background: linear-gradient(135deg, #00b894, #00a085);">2</span>
+                                <span class="notification-badge cart-count"
+                                    style="background: linear-gradient(135deg, #00b894, #00a085);">
+                                    ${not empty sessionScope.cartCount ? sessionScope.cartCount : 0}
+                                </span>
                             </a>
                         </li>
 
@@ -571,4 +575,48 @@
     }
 `;
             document.head.appendChild(style);
+
+            // Global function to update cart badge
+            window.updateCartBadge = function () {
+                // Reload page to get fresh cart count from session
+                // This ensures accurate count after adding products
+                const badges = document.querySelectorAll('.cart-count');
+
+                // Fetch current cart count via AJAX (simple approach: just reload badge from session)
+                fetch(window.location.href, {
+                    method: 'GET',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                    .then(response => response.text())
+                    .then(html => {
+                        // Parse the response to extract cart count
+                        const parser = new DOMParser();
+                        const doc = parser.parseFromString(html, 'text/html');
+                        const newBadge = doc.querySelector('.cart-count');
+
+                        if (newBadge) {
+                            const newCount = newBadge.textContent.trim();
+                            badges.forEach(badge => {
+                                badge.textContent = newCount;
+
+                                // Show/hide based on count
+                                if (parseInt(newCount) > 0) {
+                                    badge.style.display = 'flex';
+                                    // Add animation
+                                    badge.style.animation = 'shake 0.5s ease-in-out';
+                                    setTimeout(() => {
+                                        badge.style.animation = '';
+                                    }, 500);
+                                } else {
+                                    badge.style.display = 'none';
+                                }
+                            });
+                        }
+                    })
+                    .catch(err => {
+                        console.log('Could not update cart badge:', err);
+                    });
+            };
         </script>

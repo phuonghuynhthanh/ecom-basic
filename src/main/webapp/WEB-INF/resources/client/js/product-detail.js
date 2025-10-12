@@ -312,18 +312,24 @@ function initAddToCart() {
   }
 }
 
-// Update cart count in header (if cart count element exists)
+// Update cart count in header (fetch from server for accurate count)
 function updateCartCount() {
-  const cartCountElement = document.querySelector(".cart-count, .badge-cart");
-  if (cartCountElement) {
-    const currentCount = parseInt(cartCountElement.textContent) || 0;
-    cartCountElement.textContent = currentCount + 1;
+  // Use global function from header.jsp if available
+  if (typeof window.updateCartBadge === "function") {
+    window.updateCartBadge();
+  } else {
+    // Fallback: simple increment (may be inaccurate for duplicate products)
+    const cartCountElement = document.querySelector(".cart-count, .badge-cart");
+    if (cartCountElement) {
+      const currentCount = parseInt(cartCountElement.textContent) || 0;
+      cartCountElement.textContent = currentCount + 1;
 
-    // Add pulse animation
-    cartCountElement.style.animation = "pulse 0.3s ease";
-    setTimeout(() => {
-      cartCountElement.style.animation = "";
-    }, 300);
+      // Add pulse animation
+      cartCountElement.style.animation = "pulse 0.3s ease";
+      setTimeout(() => {
+        cartCountElement.style.animation = "";
+      }, 300);
+    }
   }
 }
 

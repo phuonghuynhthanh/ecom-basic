@@ -142,18 +142,24 @@ function showNotification(message, type = "success") {
 
 // ========== UPDATE CART COUNT ==========
 function updateCartCount() {
-  const cartCount = document.querySelector(".cart-count");
-  if (cartCount) {
-    const current = parseInt(cartCount.textContent) || 0;
-    cartCount.textContent = current + 1;
+  // Use global function from header.jsp if available (accurate count from server)
+  if (typeof window.updateCartBadge === "function") {
+    window.updateCartBadge();
+  } else {
+    // Fallback: simple increment
+    const cartCount = document.querySelector(".cart-count");
+    if (cartCount) {
+      const current = parseInt(cartCount.textContent) || 0;
+      cartCount.textContent = current + 1;
 
-    // Animate cart icon
-    const cartIcon = document.querySelector(".cart-icon");
-    if (cartIcon) {
-      cartIcon.style.transform = "scale(1.2)";
-      setTimeout(() => {
-        cartIcon.style.transform = "scale(1)";
-      }, 300);
+      // Animate cart icon
+      const cartIcon = document.querySelector(".cart-icon");
+      if (cartIcon) {
+        cartIcon.style.transform = "scale(1.2)";
+        setTimeout(() => {
+          cartIcon.style.transform = "scale(1)";
+        }, 300);
+      }
     }
   }
 }

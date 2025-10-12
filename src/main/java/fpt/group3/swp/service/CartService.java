@@ -209,4 +209,18 @@ public class CartService {
 //    public double estimateWeight(List<CartDetail> items) {
 //        return items.stream().mapToDouble(cd -> cd.getQuantity() * 0.3).sum();
 //    }
+
+    // Tổng số loại sản phẩm trong giỏ hàng (dùng cho badge ở header)
+    // VD: 10 áo loại 1 + 2 áo loại 2 = hiển thị 2 (không phải 12)
+    public int getTotalCartItemsCount(User user) {
+        // Use custom query to avoid lazy loading issues
+        List<CartDetail> details = cartDetailRepo.findByCart_User_Id(user.getId());
+        
+        if (details == null || details.isEmpty()) {
+            return 0;
+        }
+        
+        // Đếm số dòng (số loại sản phẩm), không phải tổng quantity
+        return details.size();
+    }
 }

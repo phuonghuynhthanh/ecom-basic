@@ -237,6 +237,9 @@
     if (checkoutBtn) {
       checkoutBtn.disabled = selectedCount === 0;
     }
+
+    // Update cart badge in header
+    updateCartBadge();
   }
 
   /**
@@ -485,11 +488,33 @@
     }, 3000);
   }
 
+  /**
+   * Update cart count badge in header
+   */
+  function updateCartBadge() {
+    // Count number of cart items (not total quantity)
+    // Example: 10 shirts type 1 + 2 shirts type 2 = show 2 (not 12)
+    const totalItems = document.querySelectorAll(".cart-item").length;
+
+    // Update all cart badges in header
+    document.querySelectorAll(".cart-count").forEach((badge) => {
+      badge.textContent = totalItems;
+
+      // Show/hide badge based on count
+      if (totalItems > 0) {
+        badge.style.display = "flex";
+      } else {
+        badge.style.display = "none";
+      }
+    });
+  }
+
   // Expose utilities to global scope if needed
   window.cartUtils = {
     showToast,
     showLoading,
     hideLoading,
     recalculateTotals,
+    updateCartBadge,
   };
 })();
