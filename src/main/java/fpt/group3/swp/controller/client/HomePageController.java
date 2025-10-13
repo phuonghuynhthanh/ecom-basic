@@ -25,15 +25,17 @@ public class HomePageController {
     private final PasswordEncoder passwordEncoder;
     private final ProductRepository productRepository;
 
-    public HomePageController(UserService userService, PasswordEncoder passwordEncoder, ProductRepository productRepository) {
+    public HomePageController(UserService userService, PasswordEncoder passwordEncoder,
+            ProductRepository productRepository) {
         this.userService = userService;
         this.passwordEncoder = passwordEncoder;
         this.productRepository = productRepository;
     }
+
     @GetMapping("/")
     public String getHomePage(Model model,
-                              @RequestParam(defaultValue = "0") int page,
-                              @RequestParam(defaultValue = "8") int size) {
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "8") int size) {
 
         // Lấy sản phẩm ACTIVE và chưa bị xóa
         Page<Product> products = productRepository.findByStatusAndDeleted(
@@ -76,8 +78,8 @@ public class HomePageController {
         return "redirect:/login";
     }
 
-    @RequestMapping(value = "/access-deny", method = {RequestMethod.GET, RequestMethod.POST})
+    @RequestMapping(value = "/access-deny", method = { RequestMethod.GET, RequestMethod.POST })
     public String denyPage(Model model) {
-        return "client/user/hello";
+        return "client/access-deny";
     }
 }

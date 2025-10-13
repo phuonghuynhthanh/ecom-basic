@@ -5,6 +5,7 @@ import fpt.group3.swp.service.UserService;
 import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -48,8 +49,10 @@ public class SecurityConfiguration {
         authProvider.setPasswordEncoder(passwordEncoder);
 
         // tuỳ chọn: hiển thị chi tiết lỗi khi user không tồn tại
-        // mặc định = true => Spring sẽ ẩn lỗi UsernameNotFoundException và chỉ trả về BadCredentialsException
-        // nếu bạn set false => sẽ ném UsernameNotFoundException thật sự (ít an toàn hơn)
+        // mặc định = true => Spring sẽ ẩn lỗi UsernameNotFoundException và chỉ trả về
+        // BadCredentialsException
+        // nếu bạn set false => sẽ ném UsernameNotFoundException thật sự (ít an toàn
+        // hơn)
         // authProvider.setHideUserNotFoundExceptions(false);
 
         return authProvider;
@@ -66,35 +69,72 @@ public class SecurityConfiguration {
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                .authorizeHttpRequests(authorize -> authorize
-                        .dispatcherTypeMatchers(DispatcherType.FORWARD,
-                                DispatcherType.INCLUDE)
+                .authorizeHttpRequests(auth -> auth
+                        // Static & core public
+                        .dispatcherTypeMatchers(DispatcherType.FORWARD, DispatcherType.INCLUDE).permitAll()
+                        .requestMatchers("/", "/login", "/register", "/register/**",
+                                "/css/**", "/js/**", "/images/**", "/resources/**")
                         .permitAll()
-                        .requestMatchers("/api/seller/products/**").permitAll()
-//                        .requestMatchers("/", "/login", "/product/**", "/register",
-//                                "/client/**", "/css/**", "/js/**", "/images/**")
-//                        .permitAll()
 
+                        // Product browsing
+                        .requestMatchers(HttpMethod.GET, "/products", "/product/**").permitAll()
 
-//                        .anyRequest().authenticated())
-                        .anyRequest().permitAll())
+                        // Password recovery
+                        .requestMatchers("/forgot-password", "/reset-password").permitAll()
 
+                        // Seller signup
+                        .requestMatchers(HttpMethod.GET, "/seller/register").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/seller/register/save-draft").permitAll()
 
+                        // Payment returns
+                        .requestMatchers(HttpMethod.GET, "/payment/vnp-return", "/payment/vnpay-return").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/payment/vnp-ipn").permitAll()
 
-                .sessionManagement((sessionManagement) -> sessionManagement
+                        // GHN public endpoints
+                        .requestMatchers(HttpMethod.GET, "/shipping/ghn/provinces", "/shipping/ghn/districts",
+                                "/shipping/ghn/wards")
+                        .permitAll()
+                        .requestMatchers(HttpMethod.POST, "/shipping/ghn/fee").permitAll()
+
+                        // Account (USER)
+                        .requestMatchers("/account/**", "/change-password").hasRole("USER")
+
+                        // Cart & Order (USER)
+                        .requestMatchers("/cart/**", "/checkout", "/order/**",
+                                "/add-product-to-cart/**", "/add-product-from-view-detail")
+                        .hasRole("USER")
+
+                        // Seller area
+                        .requestMatchers("/seller/**").hasRole("SELLER")
+
+                        // Admin area
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+
+                        .anyRequest().authenticated())
+
+                // Session
+                .sessionManagement(s -> s
                         .sessionCreationPolicy(SessionCreationPolicy.ALWAYS)
                         .invalidSessionUrl("/logout?expired")
                         .maximumSessions(1)
                         .maxSessionsPreventsLogin(false))
 
-                .logout(logout -> logout
+                // Logout
+                .logout(l -> l
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout")
                         .deleteCookies("JSESSIONID")
                         .invalidateHttpSession(true))
-                .csrf(csrf -> csrf.disable())
+
+                // CSRF:
+                .csrf(csrf -> csrf
+                        // .ignoringRequestMatchers("/payment/vnp-ipn")
+                        .disable() // nếu bạn muốn tắt toàn bộ
+                )
+
                 .rememberMe(r -> r.rememberMeServices(rememberMeServices()))
-                .formLogin(formLogin -> formLogin
+
+                .formLogin(f -> f
                         .loginPage("/login")
                         .failureUrl("/login?error")
                         .successHandler(customSuccessHandler())
@@ -103,4 +143,5 @@ public class SecurityConfiguration {
 
         return http.build();
     }
+
 }

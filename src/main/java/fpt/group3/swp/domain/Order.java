@@ -4,14 +4,17 @@ import fpt.group3.swp.common.OrderStatus;
 import fpt.group3.swp.common.PaymentMethod;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.Nationalized;
 
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Set;
 
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-@AllArgsConstructor @NoArgsConstructor
-@Getter @Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
 @Entity
 @Table(name = "orders")
 public class Order implements Serializable {
@@ -42,12 +45,29 @@ public class Order implements Serializable {
     @Column(name = "total_amount", nullable = false, columnDefinition = "INT DEFAULT 0")
     private int totalAmount;
 
-    @Column(name = "receiver_name", length = 150)    private String receiverName;
-    @Column(name = "receiver_phone", length = 20)    private String receiverPhone;
-    @Column(name = "receiver_address", length = 255) private String receiverAddress;
-    @Column(name = "receiver_province", length = 100) private String receiverProvince;
-    @Column(name = "receiver_district", length = 100) private String receiverDistrict;
-    @Column(name = "receiver_ward", length = 100)     private String receiverWard;
+    @Nationalized
+    @Column(name = "receiver_name", length = 150)
+    private String receiverName;
+
+    @Nationalized
+    @Column(name = "receiver_phone", length = 20)
+    private String receiverPhone;
+
+    @Nationalized
+    @Column(name = "receiver_address", length = 255)
+    private String receiverAddress;
+
+    @Nationalized
+    @Column(name = "receiver_province", length = 100)
+    private String receiverProvince;
+
+    @Nationalized
+    @Column(name = "receiver_district", length = 100)
+    private String receiverDistrict;
+
+    @Nationalized
+    @Column(name = "receiver_ward", length = 100)
+    private String receiverWard;
 
     @Column(name = "created_at", nullable = false)
     private LocalDate createdAt = LocalDate.now();

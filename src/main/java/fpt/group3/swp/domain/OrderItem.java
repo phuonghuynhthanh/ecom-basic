@@ -3,10 +3,13 @@ package fpt.group3.swp.domain;
 import fpt.group3.swp.common.OrderItemStatus;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.Nationalized;
 
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-@AllArgsConstructor @NoArgsConstructor
-@Getter @Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
 @Entity
 @Table(name = "order_items")
 public class OrderItem {
@@ -24,6 +27,7 @@ public class OrderItem {
     private int totalPrice;
 
     @Enumerated(EnumType.STRING)
+    @Nationalized
     private OrderItemStatus status;
 
     @ManyToOne

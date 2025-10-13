@@ -83,7 +83,6 @@ public class OrderService {
                 oi.setOrder(order);
                 oi.setShop(shop);
                 oi.setProduct(cd.getProduct());
-                // Nếu OrderItem của bạn có field variant, có thể set thêm ở đây:
                 // oi.setVariant(cd.getVariant());
                 oi.setQuantity(cd.getQuantity());
                 oi.setUnitPrice(unit);
@@ -100,21 +99,20 @@ public class OrderService {
         order.setTotalAmount(itemsTotal + shippingTotal);
         order.setOrderItems(orderItems);
 
-        // Chỉ cần 1 lần save
         Order saved = orderRepo.save(order);
 
-        // Xoá cart
-        cartDetailRepo.deleteAll(lines);
+        if (payment == PaymentMethod.COD) {
+            cartDetailRepo.deleteAll(lines);
+        }
 
         return saved;
     }
 
-    // MUA NGAY (không qua giỏ)
     @Transactional
     public Order createFromDirectItem(
             User user,
             Long productId,
-            Long variantId,   // có thể null
+            Long variantId,
             int qty,
             PaymentMethod payment,
             String rName, String rPhone,
@@ -131,7 +129,6 @@ public class OrderService {
             }
         }
 
-        // Xác định đơn giá theo variant (nếu có) hoặc theo product
         double basePrice = (variant != null && variant.getPrice() != null)
                 ? variant.getPrice()
                 : product.getPrice();
@@ -155,7 +152,6 @@ public class OrderService {
         Shop shop = product.getShop();
         int shopShip = shippingService.calcShopShippingFee(qty);
 
-        // Tạo order item
         OrderItem oi = new OrderItem();
         oi.setOrder(order);
         oi.setShop(shop);
@@ -174,7 +170,6 @@ public class OrderService {
         order.setTotalAmount(lineTotal + shopShip);
         order.setOrderItems(orderItems);
 
-        // Save toàn bộ
         return orderRepo.save(order);
     }
 
@@ -187,6 +182,38 @@ public class OrderService {
         Order o = orderRepo.findById(orderId).orElseThrow();
         o.setOrderStatus(OrderStatus.PAID);
         orderRepo.save(o);
+
+        if (o.getPaymentMethod() == PaymentMethod.VNPAY && o.getOrderItems() != null && !o.getOrderItems().isEmpty()) {
+            // Lấy TẤT CẢ cart details rồi lọc theo user
+            List<CartDetail> userCartLines = cartDetailRepo.findAll().stream()
+                    .filter(cd -> cd.getCart() != null
+                            && cd.getCart().getUser() != null
+                            && cd.getCart().getUser().getId() == o.getUser().getId())
+                    // trừ FIFO theo thời gian thêm vào giỏ
+                    .sorted(Comparator.comparing(CartDetail::getCreatedAt))
+                    .collect(Collectors.toList());
+
+            for (OrderItem oi : o.getOrderItems()) {
+                long productId = oi.getProduct().getId();
+                int need = oi.getQuantity();
+
+                for (CartDetail cd : userCartLines) {
+                    if (need <= 0) break;
+                    if (cd.getProduct() == null || cd.getProduct().getId() != productId) continue;
+
+                    int take = Math.min(cd.getQuantity(), need);
+                    int remain = cd.getQuantity() - take;
+
+                    if (remain > 0) {
+                        cd.setQuantity(remain);
+                        cartDetailRepo.save(cd);
+                    } else {
+                        cartDetailRepo.delete(cd);
+                    }
+                    need -= take;
+                }
+            }
+        }
     }
 
     @Transactional
