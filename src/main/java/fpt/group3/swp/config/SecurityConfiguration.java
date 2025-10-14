@@ -15,6 +15,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.session.security.web.authentication.SpringSessionRememberMeServices;
 
 @Configuration
@@ -41,20 +42,8 @@ public class SecurityConfiguration {
             PasswordEncoder passwordEncoder,
             UserDetailsService userDetailsService) {
         DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
-
-        // chỉ định service để load thông tin user
         authProvider.setUserDetailsService(userDetailsService);
-
-        // chỉ định password encoder (BCrypt, scrypt, v.v.) de so sanh
         authProvider.setPasswordEncoder(passwordEncoder);
-
-        // tuỳ chọn: hiển thị chi tiết lỗi khi user không tồn tại
-        // mặc định = true => Spring sẽ ẩn lỗi UsernameNotFoundException và chỉ trả về
-        // BadCredentialsException
-        // nếu bạn set false => sẽ ném UsernameNotFoundException thật sự (ít an toàn
-        // hơn)
-        // authProvider.setHideUserNotFoundExceptions(false);
-
         return authProvider;
     }
 
@@ -62,86 +51,52 @@ public class SecurityConfiguration {
     public SpringSessionRememberMeServices rememberMeServices() {
         SpringSessionRememberMeServices rememberMeServices = new SpringSessionRememberMeServices();
         rememberMeServices.setAlwaysRemember(true);
-
         return rememberMeServices;
     }
 
     @Bean
-    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain filterChain(HttpSecurity http,
+                                    AuthoritiesRefreshFilter authoritiesRefreshFilter) throws Exception { // 👈 THÊM THAM SỐ Ở ĐÂY
         http
                 .authorizeHttpRequests(auth -> auth
-                        // Static & core public
                         .dispatcherTypeMatchers(DispatcherType.FORWARD, DispatcherType.INCLUDE).permitAll()
                         .requestMatchers("/", "/login", "/register", "/register/**",
-                                "/css/**", "/js/**", "/images/**", "/resources/**")
-                        .permitAll()
-
-                        // Product browsing
+                                "/css/**", "/js/**", "/images/**", "/resources/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/products", "/product/**").permitAll()
-
-                        // Password recovery
                         .requestMatchers("/forgot-password", "/reset-password").permitAll()
-
-                        // Seller signup
                         .requestMatchers(HttpMethod.GET, "/seller/register").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/seller/register").permitAll()
                         .requestMatchers(HttpMethod.POST, "/seller/register/save-draft").permitAll()
-
-                        // Payment returns
                         .requestMatchers(HttpMethod.GET, "/payment/vnp-return", "/payment/vnpay-return").permitAll()
                         .requestMatchers(HttpMethod.GET, "/payment/vnp-ipn").permitAll()
-
-                        // GHN public endpoints
-                        .requestMatchers(HttpMethod.GET, "/shipping/ghn/provinces", "/shipping/ghn/districts",
-                                "/shipping/ghn/wards")
-                        .permitAll()
+                        .requestMatchers(HttpMethod.GET, "/shipping/ghn/provinces", "/shipping/ghn/districts", "/shipping/ghn/wards").permitAll()
                         .requestMatchers(HttpMethod.POST, "/shipping/ghn/fee").permitAll()
-
-                        // Account (USER)
                         .requestMatchers("/account/**", "/change-password").hasRole("USER")
-
-                        // Cart & Order (USER)
                         .requestMatchers("/cart/**", "/checkout", "/order/**",
-                                "/add-product-to-cart/**", "/add-product-from-view-detail")
-                        .hasRole("USER")
-
-                        // Seller area
+                                "/add-product-to-cart/**", "/add-product-from-view-detail", "buy-now", "/checkout/buynow").hasRole("USER")
                         .requestMatchers("/seller/**").hasRole("SELLER")
-
-                        // Admin area
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-
                         .anyRequest().authenticated())
-
-                // Session
                 .sessionManagement(s -> s
                         .sessionCreationPolicy(SessionCreationPolicy.ALWAYS)
                         .invalidSessionUrl("/logout?expired")
                         .maximumSessions(1)
                         .maxSessionsPreventsLogin(false))
-
-                // Logout
                 .logout(l -> l
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login?logout")
                         .deleteCookies("JSESSIONID")
                         .invalidateHttpSession(true))
-
-                // CSRF:
-                .csrf(csrf -> csrf
-                        // .ignoringRequestMatchers("/payment/vnp-ipn")
-                        .disable() // nếu bạn muốn tắt toàn bộ
-                )
-
+                .csrf(csrf -> csrf.disable())
                 .rememberMe(r -> r.rememberMeServices(rememberMeServices()))
-
                 .formLogin(f -> f
                         .loginPage("/login")
                         .failureUrl("/login?error")
                         .successHandler(customSuccessHandler())
                         .permitAll())
+                .addFilterAfter(authoritiesRefreshFilter, UsernamePasswordAuthenticationFilter.class) // 👈 dùng biến tham số
                 .exceptionHandling(ex -> ex.accessDeniedPage("/access-deny"));
 
         return http.build();
     }
-
 }
