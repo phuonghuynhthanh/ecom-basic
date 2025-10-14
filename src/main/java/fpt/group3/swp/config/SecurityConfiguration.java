@@ -84,6 +84,7 @@ public class SecurityConfiguration {
 
                         // Seller signup
                         .requestMatchers(HttpMethod.GET, "/seller/register").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/seller/register").permitAll()
                         .requestMatchers(HttpMethod.POST, "/seller/register/save-draft").permitAll()
 
                         // Payment returns
@@ -101,7 +102,7 @@ public class SecurityConfiguration {
 
                         // Cart & Order (USER)
                         .requestMatchers("/cart/**", "/checkout", "/order/**",
-                                "/add-product-to-cart/**", "/add-product-from-view-detail")
+                                "/add-product-to-cart/**", "/add-product-from-view-detail", "buy-now", "/checkout/buynow")
                         .hasRole("USER")
 
                         // Seller area
