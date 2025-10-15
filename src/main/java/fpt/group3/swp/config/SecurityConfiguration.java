@@ -71,9 +71,6 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.GET, "/payment/vnp-ipn").permitAll()
                         .requestMatchers(HttpMethod.GET, "/shipping/ghn/provinces", "/shipping/ghn/districts", "/shipping/ghn/wards").permitAll()
                         .requestMatchers(HttpMethod.POST, "/shipping/ghn/fee").permitAll()
-                        .requestMatchers("/account/**", "/change-password").hasRole("USER")
-                        .requestMatchers("/cart/**", "/checkout", "/order/**",
-                                "/add-product-to-cart/**", "/add-product-from-view-detail", "buy-now", "/checkout/buynow").hasRole("USER")
                         .requestMatchers("/seller/**").hasRole("SELLER")
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
