@@ -258,13 +258,11 @@ function initAddToCart() {
       // Show loading
       showLoading();
 
-      // Submit form via AJAX
+      // Submit form via AJAX with authentication check
       const formData = new FormData(productForm);
 
-      fetch(productForm.action, {
-        method: "POST",
-        body: formData,
-      })
+      window
+        .safeAddToCart(productForm.action, formData)
         .then((response) => {
           // Remove loading
           const loadingOverlay = document.querySelector(".loading-overlay");
@@ -283,14 +281,26 @@ function initAddToCart() {
             // Optional: Update cart count in header if exists
             updateCartCount();
           } else {
-            showNotification("Có lỗi xảy ra. Vui lòng thử lại!", "warning");
+            showNotification(
+              "Vui lòng đăng nhập trước khi thêm sản phẩm vào giỏ hàng!",
+              "warning"
+            );
           }
         })
         .catch((error) => {
           const loadingOverlay = document.querySelector(".loading-overlay");
           if (loadingOverlay) loadingOverlay.remove();
-          showNotification("Có lỗi xảy ra. Vui lòng thử lại!", "warning");
-          console.error("Error:", error);
+
+          // If authentication required, auth-utils.js already handles redirect
+          // For other errors, show notification
+          if (error.message !== "AUTHENTICATION_REQUIRED") {
+            showNotification(
+              "Vui lòng đăng nhập trước khi thêm sản phẩm vào giỏ hàng!",
+              "warning"
+            );
+            console.error("Error:", error);
+          }
+          // If AUTHENTICATION_REQUIRED, do nothing - auth-utils handles it
         });
     });
   }
