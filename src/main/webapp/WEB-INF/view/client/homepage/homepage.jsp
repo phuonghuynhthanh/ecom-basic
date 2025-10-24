@@ -82,14 +82,16 @@
                     <div class="container">
                         <div class="search-container">
                             <div class="search-form">
-                                <div class="input-group input-group-lg">
-                                    <input type="text" class="form-control"
-                                        placeholder="Tìm kiếm sản phẩm, thương hiệu, danh mục...">
-                                    <button class="btn btn-primary" type="button">
-                                        <i class="fas fa-search"></i>
-                                        Tìm kiếm
-                                    </button>
-                                </div>
+                                <form method="get" action="${pageContext.request.contextPath}/products">
+                                    <div class="input-group input-group-lg">
+                                        <input type="text" class="form-control" name="q"
+                                               placeholder="Tìm kiếm sản phẩm, thương hiệu, danh mục...">
+                                        <button class="btn btn-primary" type="submit">
+                                            <i class="fas fa-search"></i>
+                                            Tìm kiếm
+                                        </button>
+                                    </div>
+                                </form>
                             </div>
                             <div class="trending-keywords">
                                 <span class="trending-label">Từ khóa hot:</span>

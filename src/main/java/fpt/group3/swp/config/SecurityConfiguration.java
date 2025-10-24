@@ -15,6 +15,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+import org.springframework.security.web.authentication.AuthenticationFailureHandler;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.session.security.web.authentication.SpringSessionRememberMeServices;
 
@@ -35,6 +36,11 @@ public class SecurityConfiguration {
     @Bean
     public AuthenticationSuccessHandler customSuccessHandler() {
         return new SuccessHandler();
+    }
+
+    @Bean
+    public AuthenticationFailureHandler customFailureHandler() {
+        return new CustomAuthenticationFailureHandler();
     }
 
     @Bean
@@ -88,7 +94,7 @@ public class SecurityConfiguration {
                 .rememberMe(r -> r.rememberMeServices(rememberMeServices()))
                 .formLogin(f -> f
                         .loginPage("/login")
-                        .failureUrl("/login?error")
+                        .failureHandler(customFailureHandler())
                         .successHandler(customSuccessHandler())
                         .permitAll())
                 .addFilterAfter(authoritiesRefreshFilter, UsernamePasswordAuthenticationFilter.class) // 👈 dùng biến tham số

@@ -79,6 +79,20 @@
                         </li>
                     </ul>
                 </div>
+
+                <!-- Review Management Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Quản lý đánh giá</div>
+                    <ul class="nav-menu">
+                        <li class="nav-item">
+                            <a href="<c:url value='/admin/reviews/products'/>"
+                               class="nav-link ${requestScope['javax.servlet.forward.servlet_path'] == '/admin/reviews/products' ? 'active' : ''}">
+                                <i class="fas fa-comments"></i>
+                                <span class="nav-link-text">Đánh giá sản phẩm</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </nav>
 
             <!-- User Profile Section -->

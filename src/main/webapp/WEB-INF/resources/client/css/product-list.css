@@ -29,6 +29,43 @@ body {
   padding: 24px 16px;
 }
 
+/* Layout with Sidebar */
+.content-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 16px;
+}
+
+.filter-sidebar {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  padding: 16px;
+  height: fit-content;
+  position: sticky;
+  top: 16px;
+}
+
+.filter-form input[type="text"],
+.filter-form input[type="number"],
+.filter-form select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--shopee-border);
+  border-radius: 8px;
+}
+
+.filter-group { margin-bottom: 16px; }
+.filter-title { font-weight: 600; margin-bottom: 8px; }
+.filter-options { display: grid; gap: 8px; max-height: 220px; overflow: auto; }
+.filter-checkbox, .filter-radio { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.price-range { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+
+.filter-actions { display: flex; gap: 8px; }
+.filter-actions .btn { flex: 1; text-align: center; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; }
+.btn-apply { background: var(--shopee-primary); color: #fff; border: none; }
+.btn-clear { background: #f1f1f1; color: var(--shopee-text); }
+
 /* Page Header */
 .page-header {
   background: white;

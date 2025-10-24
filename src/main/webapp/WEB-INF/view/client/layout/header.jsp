@@ -65,9 +65,9 @@
                         <!-- ===== THANH TÌM KIẾM ===== -->
                         <div class="search-wrapper">
                             <div class="search-container">
-                                <form class="d-flex" action="<c:url value='/search' />" method="get">
+                                <form class="d-flex" action="<c:url value='/products' />" method="get">
                                     <input class="search-input" type="search" name="q"
-                                        placeholder="Tìm kiếm sản phẩm, thương hiệu..." autocomplete="off">
+                                           placeholder="Tìm kiếm sản phẩm, thương hiệu..." autocomplete="off">
                                     <button class="search-btn" type="submit">
                                         <i class="fas fa-search"></i>
                                     </button>

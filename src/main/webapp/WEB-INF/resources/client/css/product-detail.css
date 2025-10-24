@@ -762,3 +762,12 @@ body {
     font-size: 14px;
   }
 }
+
+/* Footer full width only on product page */
+.product-page .footer-section {
+  width: 100%;
+}
+.product-page .footer-section > .container {
+  max-width: 100% !important;
+  width: 100% !important;
+}

@@ -17,6 +17,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 import java.util.stream.Collectors;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 @Service
 @RequiredArgsConstructor
@@ -34,16 +36,16 @@ public class OrderService {
             List<Long> selectedCartDetailIds,
             PaymentMethod payment,
             String rName, String rPhone,
-            String rAddr, String rProv, String rDist, String rWard
-    ) {
+            String rAddr, String rProv, String rDist, String rWard) {
         List<CartDetail> lines = cartDetailRepo.findAllById(selectedCartDetailIds);
-        if (lines.isEmpty()) throw new IllegalArgumentException("Không có sản phẩm hợp lệ.");
+        if (lines.isEmpty())
+            throw new IllegalArgumentException("Không có sản phẩm hợp lệ.");
 
         Order order = new Order();
         order.setUser(user);
         order.setPaymentMethod(payment);
         order.setOrderStatus(payment == PaymentMethod.COD
-                ? OrderStatus.PENDING_CONFIRM
+                ? OrderStatus.PAID
                 : OrderStatus.PENDING_PAYMENT);
 
         order.setReceiverName(rName);
@@ -116,9 +118,9 @@ public class OrderService {
             int qty,
             PaymentMethod payment,
             String rName, String rPhone,
-            String rAddr, String rProv, String rDist, String rWard
-    ) {
-        if (qty <= 0) qty = 1;
+            String rAddr, String rProv, String rDist, String rWard) {
+        if (qty <= 0)
+            qty = 1;
 
         Product product = productRepo.findById(productId).orElseThrow();
         ProductVariant variant = null;
@@ -139,7 +141,7 @@ public class OrderService {
         order.setUser(user);
         order.setPaymentMethod(payment);
         order.setOrderStatus(payment == PaymentMethod.COD
-                ? OrderStatus.PENDING_CONFIRM
+                ? OrderStatus.PAID
                 : OrderStatus.PENDING_PAYMENT);
 
         order.setReceiverName(rName);
@@ -177,6 +179,23 @@ public class OrderService {
         return orderRepo.findById(id).orElseThrow();
     }
 
+    public java.util.List<Order> findAllByUser(Long userId) {
+        return orderRepo.findAllByUser_IdOrderByCreatedAtDesc(userId);
+    }
+
+    public java.util.List<Order> findAllByShop(Long shopId) {
+        return orderRepo.findAllByShopId(shopId);
+    }
+
+    // Paged
+    public Page<Order> findAllByUser(Long userId, Pageable pageable) {
+        return orderRepo.findAllByUser_Id(userId, pageable);
+    }
+
+    public Page<Order> findAllByShop(Long shopId, Pageable pageable) {
+        return orderRepo.findAllByShopId(shopId, pageable);
+    }
+
     @Transactional
     public void markPaid(Long orderId) {
         Order o = orderRepo.findById(orderId).orElseThrow();
@@ -198,8 +217,10 @@ public class OrderService {
                 int need = oi.getQuantity();
 
                 for (CartDetail cd : userCartLines) {
-                    if (need <= 0) break;
-                    if (cd.getProduct() == null || cd.getProduct().getId() != productId) continue;
+                    if (need <= 0)
+                        break;
+                    if (cd.getProduct() == null || cd.getProduct().getId() != productId)
+                        continue;
 
                     int take = Math.min(cd.getQuantity(), need);
                     int remain = cd.getQuantity() - take;

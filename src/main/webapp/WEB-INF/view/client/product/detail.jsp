@@ -14,7 +14,7 @@
     <!-- Product Detail CSS -->
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/client/css/product-detail.css">
 </head>
-<body>
+<body class="product-page">
 <!-- Include Header -->
 <jsp:include page="../layout/header.jsp" />
 
@@ -155,18 +155,21 @@
             <!-- Rating & Sold -->
             <div class="product-meta">
                 <div class="rating-wrapper">
-                    <span class="rating-score">4.8</span>
-                    <div class="stars">
+                    <span class="rating-score">
+                        <fmt:formatNumber value="${avgRating != null ? avgRating : 0}" maxFractionDigits="1" />
+                    </span>
+                    <div class="stars" title="Đánh giá trung bình">
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
-                        <i class="fas fa-star-half-alt"></i>
+                        <i class="fas fa-star"></i>
                     </div>
+                    <span class="rating-count">(${reviewCount}) đánh giá</span>
                 </div>
                 <span class="divider"></span>
                 <div class="sold-count">
-                    <strong>1.2k</strong> Đã bán
+                    <strong>—</strong> Đã bán
                 </div>
             </div>
 
@@ -300,8 +303,105 @@
             </c:choose>
         </div>
     </div>
-</div>
 
+    <!-- Reviews -->
+    <div class="description-section" id="reviews" style="margin-top: 32px;">
+        <div class="description-header">
+            <div class="description-title-wrapper">
+                <i class="fas fa-comments"></i>
+                <h2 class="description-title">Đánh giá sản phẩm</h2>
+            </div>
+        </div>
+
+        <c:if test="${not empty sessionScope.id}">
+            <div style="background:#f0f9ff; border:1px solid #bae6fd; color:#0c4a6e; padding:12px 16px; border-radius:8px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Hãy vào trang <strong>Đánh giá sản phẩm đã mua</strong> để gửi nhận xét của bạn.</span>
+                </div>
+                <a href="${pageContext.request.contextPath}/orders/reviews" class="btn-review" style="background:#0ea5e9; padding:8px 14px; border-radius:8px; text-decoration:none; color:#fff;">
+                    <i class="fas fa-star"></i> Đánh giá ngay
+                </a>
+            </div>
+        </c:if>
+        <c:if test="${empty sessionScope.id}">
+            <div style="background:#fffbe6; border:1px solid #ffe58f; color:#ad6800; padding:12px 16px; border-radius:8px; margin-bottom:16px;">
+                Vui lòng đăng nhập và hoàn tất mua hàng để đánh giá sản phẩm này.
+            </div>
+        </c:if>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+            <c:choose>
+                <c:when test="${reviewCount == 0}">
+                    <div style="color:#666; background:#fafafa; border:1px dashed #ddd; padding:16px; border-radius:8px;">
+                        Chưa có đánh giá nào. Hãy là người đầu tiên chia sẻ cảm nhận!
+                    </div>
+                </c:when>
+                <c:otherwise>
+                    <c:if test="${empty reviews}">
+                        <div style="color:#666; background:#fffbe6; border:1px solid #ffe58f; padding:16px; border-radius:8px;">
+                            Không có đánh giá nào ở trang này. Vui lòng chọn trang khác.
+                        </div>
+                    </c:if>
+                    <c:forEach var="rv" items="${reviews}">
+                        <div style="background:#fff; border:1px solid #eee; border-radius:8px; padding:12px 16px;">
+                            <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                                <strong>${rv.user.fullName}</strong>
+                                <span style="color:#999;">• ${rv.createdAt}</span>
+                            </div>
+                            <div style="color:#f59e0b; margin-bottom:6px;">${rv.rating} ⭐</div>
+                            <c:if test="${not empty rv.title}">
+                                <div style="font-weight:600; margin-bottom:4px;">${rv.title}</div>
+                            </c:if>
+                            <div style="white-space:pre-wrap;">${rv.comment}</div>
+                        </div>
+                    </c:forEach>
+                    <c:if test="${reviewTotalPages >= 1}">
+                        <div style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:16px; flex-wrap:wrap;">
+                            <c:if test="${reviewCurrentPage > 1}">
+                                <c:url var="prevReviewUrl" value='/product/${product.id}'>
+                                    <c:param name="reviewPage" value="${reviewCurrentPage - 1}" />
+                                    <c:param name="reviewSize" value="${reviewPageSize}" />
+                                    <c:if test="${not empty param.reviewed}">
+                                        <c:param name="reviewed" value="${param.reviewed}" />
+                                    </c:if>
+                                </c:url>
+                                <a href="${prevReviewUrl}#reviews" style="padding:8px 12px; border:1px solid #ddd; border-radius:6px; text-decoration:none; color:#0f172a; background:#fff;">«</a>
+                            </c:if>
+                            <c:forEach var="i" begin="1" end="${reviewTotalPages}">
+                                <c:url var="reviewPageUrl" value='/product/${product.id}'>
+                                    <c:param name="reviewPage" value="${i}" />
+                                    <c:param name="reviewSize" value="${reviewPageSize}" />
+                                    <c:if test="${not empty param.reviewed}">
+                                        <c:param name="reviewed" value="${param.reviewed}" />
+                                    </c:if>
+                                </c:url>
+                                <c:choose>
+                                    <c:when test="${i == reviewCurrentPage}">
+                                        <span style="padding:8px 12px; border-radius:6px; background:#0ea5e9; color:#fff; font-weight:600;">${i}</span>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <a href="${reviewPageUrl}#reviews" style="padding:8px 12px; border:1px solid #ddd; border-radius:6px; text-decoration:none; color:#0f172a;">${i}</a>
+                                    </c:otherwise>
+                                </c:choose>
+                            </c:forEach>
+                            <c:if test="${reviewCurrentPage < reviewTotalPages}">
+                                <c:url var="nextReviewUrl" value='/product/${product.id}'>
+                                    <c:param name="reviewPage" value="${reviewCurrentPage + 1}" />
+                                    <c:param name="reviewSize" value="${reviewPageSize}" />
+                                    <c:if test="${not empty param.reviewed}">
+                                        <c:param name="reviewed" value="${param.reviewed}" />
+                                    </c:if>
+                                </c:url>
+                                <a href="${nextReviewUrl}#reviews" style="padding:8px 12px; border:1px solid #ddd; border-radius:6px; text-decoration:none; color:#0f172a; background:#fff;">»</a>
+                            </c:if>
+                        </div>
+                    </c:if>
+                </c:otherwise>
+            </c:choose>
+        </div>
+    </div>
+</div>
 <!-- Include Footer -->
 <jsp:include page="../layout/footer.jsp" />
 

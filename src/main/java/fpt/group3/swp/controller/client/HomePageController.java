@@ -18,6 +18,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 @Controller
 public class HomePageController {
@@ -57,6 +59,13 @@ public class HomePageController {
     @GetMapping("/login")
     public String getLoginPage(Model model) {
         return "client/auth/login";
+    }
+
+    // Backward-compatible search endpoint -> redirect to /products
+    @GetMapping("/search")
+    public String redirectSearch(@RequestParam(value = "q", required = false) String q) {
+        String qs = (q == null) ? "" : URLEncoder.encode(q, StandardCharsets.UTF_8);
+        return "redirect:/products" + (qs.isEmpty() ? "" : ("?q=" + qs));
     }
 
     @PostMapping("/register")

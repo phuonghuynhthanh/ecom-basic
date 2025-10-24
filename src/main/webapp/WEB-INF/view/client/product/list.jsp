@@ -34,39 +34,134 @@
                                 </h1>
                                 <c:if test="${not empty products}">
                                     <span class="product-count">
-                                        Hiển thị ${(currentPage - 1) * 20 + 1} - ${currentPage * 20 >
-                                        fn:length(products) ? fn:length(products) : currentPage * 20}
+                                        Hiển thị ${ (currentPage-1) * pageSize + (products.size() > 0 ? 1 : 0) }
+                                        - ${ (currentPage-1) * pageSize + products.size() }
                                         trên tổng số ${totalProducts} sản phẩm
                                     </span>
                                 </c:if>
                             </div>
                         </div>
 
-                        <!-- Toolbar -->
-                        <div class="toolbar">
-                            <span class="sort-label">
-                                <i class="fas fa-sort-amount-down"></i> Sắp xếp theo:
-                            </span>
-                            <div class="sort-options">
-                                <a href="${pageContext.request.contextPath}/products?page=${currentPage}"
-                                    class="sort-btn ${empty sort ? 'active' : ''}">
-                                    <i class="fas fa-star"></i> Mặc định
-                                </a>
-                                <a href="${pageContext.request.contextPath}/products?page=${currentPage}&sort=gia-tang-dan"
-                                    class="sort-btn ${sort == 'gia-tang-dan' ? 'active' : ''}">
-                                    <i class="fas fa-arrow-up"></i> Giá tăng dần
-                                </a>
-                                <a href="${pageContext.request.contextPath}/products?page=${currentPage}&sort=gia-giam-dan"
-                                    class="sort-btn ${sort == 'gia-giam-dan' ? 'active' : ''}">
-                                    <i class="fas fa-arrow-down"></i> Giá giảm dần
-                                </a>
-                            </div>
-                        </div>
+                        <div class="content-layout">
+                            <!-- Sidebar Filters -->
+                            <aside class="filter-sidebar">
+                                <form method="get" action="${pageContext.request.contextPath}/products" class="filter-form" id="productFilterForm">
+                                    <div class="filter-group">
+                                        <div class="filter-title">Tìm kiếm</div>
+                                        <input type="text" name="q" value="${q}" placeholder="Tên sản phẩm..." />
+                                    </div>
+                                    <div class="filter-group">
+                                        <div class="filter-title">Danh mục</div>
+                                        <div class="filter-options">
+                                            <c:forEach var="c" items="${categories}">
+                                                <label class="filter-checkbox">
+                                                    <input type="checkbox" name="category" value="${c.id}"
+                                                           <c:if test='${selectedCategories != null && selectedCategories.contains(c.id)}'>checked</c:if> />
+                                                    <span>${c.name}</span>
+                                                </label>
+                                            </c:forEach>
+                                        </div>
+                                    </div>
+                                    <div class="filter-group">
+                                        <div class="filter-title">Khoảng giá</div>
+                                        <div class="price-range">
+                                            <input type="number" min="0" step="any" inputmode="decimal" name="minPrice" value="${minPrice}" placeholder="Từ" />
+                                            <span>-</span>
+                                            <input type="number" min="0" step="any" inputmode="decimal" name="maxPrice" value="${maxPrice}" placeholder="Đến" />
+                                        </div>
+                                    </div>
+                                    <div class="filter-group">
+                                        <div class="filter-title">Đánh giá</div>
+                                        <div class="filter-options">
+                                            <label class="filter-radio"><input type="radio" name="rating" value="" <c:if test='${empty rating}'>checked</c:if>/> Bất kỳ</label>
+                                            <label class="filter-radio"><input type="radio" name="rating" value="5" <c:if test='${rating == 5}'>checked</c:if>/> 5 sao</label>
+                                            <label class="filter-radio"><input type="radio" name="rating" value="4" <c:if test='${rating == 4}'>checked</c:if>/> Từ 4 sao</label>
+                                            <label class="filter-radio"><input type="radio" name="rating" value="3" <c:if test='${rating == 3}'>checked</c:if>/> Từ 3 sao</label>
+                                            <label class="filter-radio"><input type="radio" name="rating" value="2" <c:if test='${rating == 2}'>checked</c:if>/> Từ 2 sao</label>
+                                            <label class="filter-radio"><input type="radio" name="rating" value="1" <c:if test='${rating == 1}'>checked</c:if>/> Từ 1 sao</label>
+                                        </div>
+                                        <div class="mt-2">
+                                            <label class="filter-checkbox">
+                                                <input type="checkbox" name="includeUnrated" value="true" <c:if test='${includeUnrated}'>checked</c:if> />
+                                                <span>Bao gồm sản phẩm chưa có đánh giá</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="filter-actions">
+                                        <input type="hidden" name="sort" value="${sort}" />
+                                        <button type="submit" class="btn btn-apply">Áp dụng</button>
+                                        <a class="btn btn-clear" href="${pageContext.request.contextPath}/products">Xóa lọc</a>
+                                    </div>
+                                </form>
+                            </aside>
 
-                        <!-- Products Grid -->
-                        <c:choose>
-                            <c:when test="${not empty products}">
-                                <div class="products-grid">
+                            <!-- Main Content -->
+                            <section>
+                                <!-- Toolbar -->
+                                <div class="toolbar">
+                                    <span class="sort-label">
+                                        <i class="fas fa-sort-amount-down"></i> Sắp xếp theo:
+                                    </span>
+                                    <div class="sort-options">
+                                        <c:url var="baseParams" value="/products">
+                                            <c:param name="page" value="${currentPage}"/>
+                                            <c:param name="size" value="${pageSize}"/>
+                                            <c:if test='${not empty q}'><c:param name="q" value="${q}"/></c:if>
+                                            <c:if test='${not empty minPrice}'><c:param name="minPrice" value="${minPrice}"/></c:if>
+                                            <c:if test='${not empty maxPrice}'><c:param name="maxPrice" value="${maxPrice}"/></c:if>
+                                            <c:if test='${not empty rating}'><c:param name="rating" value="${rating}"/></c:if>
+                                            <c:forEach var="cid" items="${selectedCategories}"><c:param name="category" value="${cid}"/></c:forEach>
+                                        </c:url>
+                                        <a href="${pageContext.request.contextPath}${baseParams}"
+                                           class="sort-btn ${empty sort ? 'active' : ''}">
+                                            <i class="fas fa-star"></i> Mặc định
+                                        </a>
+                                        <c:url var="sortAscUrl" value="/products">
+                                            <c:param name="page" value="${currentPage}"/><c:param name="size" value="${pageSize}"/>
+                                            <c:param name="sort" value="gia-tang-dan"/>
+                                            <c:if test='${not empty q}'><c:param name="q" value="${q}"/></c:if>
+                                            <c:if test='${not empty minPrice}'><c:param name="minPrice" value="${minPrice}"/></c:if>
+                                            <c:if test='${not empty maxPrice}'><c:param name="maxPrice" value="${maxPrice}"/></c:if>
+                                            <c:if test='${not empty rating}'><c:param name="rating" value="${rating}"/></c:if>
+                                            <c:forEach var="cid" items="${selectedCategories}"><c:param name="category" value="${cid}"/></c:forEach>
+                                        </c:url>
+                                        <a href="${pageContext.request.contextPath}${sortAscUrl}"
+                                           class="sort-btn ${sort == 'gia-tang-dan' ? 'active' : ''}">
+                                            <i class="fas fa-arrow-up"></i> Giá tăng dần
+                                        </a>
+                                        <c:url var="sortDescUrl" value="/products">
+                                            <c:param name="page" value="${currentPage}"/><c:param name="size" value="${pageSize}"/>
+                                            <c:param name="sort" value="gia-giam-dan"/>
+                                            <c:if test='${not empty q}'><c:param name="q" value="${q}"/></c:if>
+                                            <c:if test='${not empty minPrice}'><c:param name="minPrice" value="${minPrice}"/></c:if>
+                                            <c:if test='${not empty maxPrice}'><c:param name="maxPrice" value="${maxPrice}"/></c:if>
+                                            <c:if test='${not empty rating}'><c:param name="rating" value="${rating}"/></c:if>
+                                            <c:forEach var="cid" items="${selectedCategories}"><c:param name="category" value="${cid}"/></c:forEach>
+                                        </c:url>
+                                        <a href="${pageContext.request.contextPath}${sortDescUrl}"
+                                           class="sort-btn ${sort == 'gia-giam-dan' ? 'active' : ''}">
+                                            <i class="fas fa-arrow-down"></i> Giá giảm dần
+                                        </a>
+                                        <c:url var="sortNewUrl" value="/products">
+                                            <c:param name="page" value="${currentPage}"/><c:param name="size" value="${pageSize}"/>
+                                            <c:param name="sort" value="moi-nhat"/>
+                                            <c:if test='${not empty q}'><c:param name="q" value="${q}"/></c:if>
+                                            <c:if test='${not empty minPrice}'><c:param name="minPrice" value="${minPrice}"/></c:if>
+                                            <c:if test='${not empty maxPrice}'><c:param name="maxPrice" value="${maxPrice}"/></c:if>
+                                            <c:if test='${not empty rating}'><c:param name="rating" value="${rating}"/></c:if>
+                                            <c:forEach var="cid" items="${selectedCategories}"><c:param name="category" value="${cid}"/></c:forEach>
+                                        </c:url>
+                                        <a href="${pageContext.request.contextPath}${sortNewUrl}"
+                                           class="sort-btn ${sort == 'moi-nhat' ? 'active' : ''}">
+                                            <i class="fas fa-clock"></i> Mới nhất
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Products Grid -->
+                                <c:choose>
+                                    <c:when test="${not empty products}">
+                                        <div class="products-grid">
                                     <c:forEach var="p" items="${products}" varStatus="status">
                                         <div class="product-card">
                                             <!-- Badge -->
@@ -167,16 +262,23 @@
                                     </c:forEach>
                                 </div>
 
-                                <!-- Pagination -->
-                                <c:if test="${totalPages > 1}">
-                                    <div class="pagination">
+                                        <!-- Pagination -->
+                                        <c:if test="${totalPages > 1}">
+                                            <div class="pagination">
                                         <!-- Previous Button -->
                                         <c:choose>
                                             <c:when test="${currentPage > 1}">
-                                                <a href="${pageContext.request.contextPath}/products?page=${currentPage - 1}<c:if test='${not empty sort}'>&sort=${sort}</c:if>"
-                                                    class="page-btn">
-                                                    <i class="fas fa-chevron-left"></i>
-                                                </a>
+                                                <c:url var="prevUrl" value="/products">
+                                                    <c:param name="page" value="${currentPage - 1}"/><c:param name="size" value="${pageSize}"/>
+                                                    <c:if test='${not empty sort}'><c:param name="sort" value="${sort}"/></c:if>
+                                                    <c:if test='${not empty q}'><c:param name="q" value="${q}"/></c:if>
+                                                    <c:if test='${not empty minPrice}'><c:param name="minPrice" value="${minPrice}"/></c:if>
+                                                    <c:if test='${not empty maxPrice}'><c:param name="maxPrice" value="${maxPrice}"/></c:if>
+                                                    <c:if test='${includeUnrated}'><c:param name="includeUnrated" value="true"/></c:if>
+                                                    <c:if test='${not empty rating}'><c:param name="rating" value="${rating}"/></c:if>
+                                                    <c:forEach var="cid" items="${selectedCategories}"><c:param name="category" value="${cid}"/></c:forEach>
+                                                </c:url>
+                                                <a href="${pageContext.request.contextPath}${prevUrl}" class="page-btn"><i class="fas fa-chevron-left"></i></a>
                                             </c:when>
                                             <c:otherwise>
                                                 <button class="page-btn" disabled>
@@ -187,12 +289,18 @@
 
                                         <!-- Page Numbers -->
                                         <c:forEach var="i" begin="1" end="${totalPages}">
-                                            <c:if
-                                                test="${i == 1 || i == totalPages || (i >= currentPage - 2 && i <= currentPage + 2)}">
-                                                <a href="${pageContext.request.contextPath}/products?page=${i}<c:if test='${not empty sort}'>&sort=${sort}</c:if>"
-                                                    class="page-btn ${i == currentPage ? 'active' : ''}">
-                                                    ${i}
-                                                </a>
+                                            <c:if test="${i == 1 || i == totalPages || (i >= currentPage - 2 && i <= currentPage + 2)}">
+                                                <c:url var="pageUrl" value="/products">
+                                                    <c:param name="page" value="${i}"/><c:param name="size" value="${pageSize}"/>
+                                                    <c:if test='${not empty sort}'><c:param name="sort" value="${sort}"/></c:if>
+                                                    <c:if test='${not empty q}'><c:param name="q" value="${q}"/></c:if>
+                                                    <c:if test='${not empty minPrice}'><c:param name="minPrice" value="${minPrice}"/></c:if>
+                                                    <c:if test='${not empty maxPrice}'><c:param name="maxPrice" value="${maxPrice}"/></c:if>
+                                                    <c:if test='${includeUnrated}'><c:param name="includeUnrated" value="true"/></c:if>
+                                                    <c:if test='${not empty rating}'><c:param name="rating" value="${rating}"/></c:if>
+                                                    <c:forEach var="cid" items="${selectedCategories}"><c:param name="category" value="${cid}"/></c:forEach>
+                                                </c:url>
+                                                <a href="${pageContext.request.contextPath}${pageUrl}" class="page-btn ${i == currentPage ? 'active' : ''}">${i}</a>
                                             </c:if>
                                             <c:if test="${i == currentPage - 3 && i > 1}">
                                                 <span class="page-btn"
@@ -207,10 +315,17 @@
                                         <!-- Next Button -->
                                         <c:choose>
                                             <c:when test="${currentPage < totalPages}">
-                                                <a href="${pageContext.request.contextPath}/products?page=${currentPage + 1}<c:if test='${not empty sort}'>&sort=${sort}</c:if>"
-                                                    class="page-btn">
-                                                    <i class="fas fa-chevron-right"></i>
-                                                </a>
+                                                <c:url var="nextUrl" value="/products">
+                                                    <c:param name="page" value="${currentPage + 1}"/><c:param name="size" value="${pageSize}"/>
+                                                    <c:if test='${not empty sort}'><c:param name="sort" value="${sort}"/></c:if>
+                                                    <c:if test='${not empty q}'><c:param name="q" value="${q}"/></c:if>
+                                                    <c:if test='${not empty minPrice}'><c:param name="minPrice" value="${minPrice}"/></c:if>
+                                                    <c:if test='${not empty maxPrice}'><c:param name="maxPrice" value="${maxPrice}"/></c:if>
+                                                    <c:if test='${includeUnrated}'><c:param name="includeUnrated" value="true"/></c:if>
+                                                    <c:if test='${not empty rating}'><c:param name="rating" value="${rating}"/></c:if>
+                                                    <c:forEach var="cid" items="${selectedCategories}"><c:param name="category" value="${cid}"/></c:forEach>
+                                                </c:url>
+                                                <a href="${pageContext.request.contextPath}${nextUrl}" class="page-btn"><i class="fas fa-chevron-right"></i></a>
                                             </c:when>
                                             <c:otherwise>
                                                 <button class="page-btn" disabled>
@@ -218,22 +333,42 @@
                                                 </button>
                                             </c:otherwise>
                                         </c:choose>
-                                    </div>
-                                </c:if>
-                            </c:when>
-                            <c:otherwise>
-                                <!-- Empty State -->
-                                <div class="empty-state">
-                                    <i class="fas fa-box-open"></i>
-                                    <h3>Không tìm thấy sản phẩm</h3>
-                                    <p>Hiện tại chưa có sản phẩm nào trong danh mục này.</p>
-                                    <a href="${pageContext.request.contextPath}/" class="btn">
-                                        <i class="fas fa-home"></i> Về trang chủ
-                                    </a>
-                                </div>
-                            </c:otherwise>
-                        </c:choose>
+                                            </div>
+                                        </c:if>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <!-- Empty State -->
+                                        <div class="empty-state">
+                                            <i class="fas fa-box-open"></i>
+                                            <h3>Không tìm thấy sản phẩm</h3>
+                                            <p>Hãy thử điều chỉnh bộ lọc hoặc từ khóa tìm kiếm.</p>
+                                            <a href="${pageContext.request.contextPath}/products" class="btn">
+                                                <i class="fas fa-redo"></i> Xóa lọc
+                                            </a>
+                                        </div>
+                                    </c:otherwise>
+                                </c:choose>
+                            </section>
+                        </div>
                     </div>
+                    <script>
+                        (function () {
+                            const form = document.getElementById('productFilterForm');
+                            if (!form) return;
+                            form.addEventListener('submit', function (e) {
+                                const minInput = form.querySelector('input[name="minPrice"]');
+                                const maxInput = form.querySelector('input[name="maxPrice"]');
+                                const minVal = minInput && minInput.value !== '' ? Number(minInput.value) : null;
+                                const maxVal = maxInput && maxInput.value !== '' ? Number(maxInput.value) : null;
+                                if (minVal != null && maxVal != null && !isNaN(minVal) && !isNaN(maxVal) && minVal > maxVal) {
+                                    // Swap to keep valid range
+                                    const tmp = minInput.value;
+                                    minInput.value = maxInput.value;
+                                    maxInput.value = tmp;
+                                }
+                            });
+                        })();
+                    </script>
 
                     <!-- Include Footer -->
                     <jsp:include page="../layout/footer.jsp" />
