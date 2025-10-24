@@ -56,6 +56,14 @@
                             </ul>
                         </li>
 
+                        <li class="nav-item">
+                            <a href="<c:url value='/seller/orders'/>"
+                                class="nav-link ${pageContext.request.servletPath.contains('/orders') ? 'active' : ''}">
+                                <i class="fas fa-shopping-bag"></i>
+                                <span class="nav-link-text">Đơn hàng</span>
+                            </a>
+                        </li>
+
                     </ul>
                 </div>
             </nav>
