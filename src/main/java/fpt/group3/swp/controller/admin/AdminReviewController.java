@@ -28,6 +28,7 @@ public class AdminReviewController {
         Page<ProductReview> result = adminReviewService.search(productId, visible, q, pageIndex, size);
         model.addAttribute("reviews", result.getContent());
         model.addAttribute("totalPages", result.getTotalPages());
+        model.addAttribute("totalElements", result.getTotalElements());
         model.addAttribute("currentPage", page);
         model.addAttribute("size", size);
         model.addAttribute("productId", productId);

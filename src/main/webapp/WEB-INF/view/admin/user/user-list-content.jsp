@@ -1,13 +1,58 @@
 <%@ page contentType="text/html; charset=UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
+<!-- Filter + Search (aligned with Shop list) -->
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+        <form class="row g-2 align-items-end" method="get" action="${pageContext.request.contextPath}/admin/user">
+            <div class="col-12 col-md-4">
+                <label class="form-label">Tìm kiếm</label>
+                <input type="text" class="form-control" name="q" value="${q}" placeholder="Tên, email hoặc SĐT">
+            </div>
+            <div class="col-6 col-md-3">
+                <label class="form-label">Trạng thái</label>
+                <select class="form-select" name="status">
+                    <option value="" ${filterStatus == null ? 'selected' : ''}>Tất cả</option>
+                    <option value="ACTIVE" ${filterStatus == 'ACTIVE' ? 'selected' : ''}>Đang hoạt động</option>
+                    <option value="INACTIVE" ${filterStatus == 'INACTIVE' ? 'selected' : ''}>Đã khóa</option>
+                </select>
+            </div>
+            <div class="col-6 col-md-3">
+                <label class="form-label">Vai trò</label>
+                <select class="form-select" name="role">
+                    <option value="" ${empty filterRole ? 'selected' : ''}>Tất cả</option>
+                    <c:forEach var="r" items="${roles}">
+                        <option value="${r.name}" ${filterRole == r.name ? 'selected' : ''}>${r.name}</option>
+                    </c:forEach>
+                </select>
+            </div>
+            <div class="col-6 col-md-2">
+                <label class="form-label">Kích thước trang</label>
+                <select class="form-select" name="size">
+                    <c:set var="ps" value="${pageSize != null ? pageSize : 10}"/>
+                    <option value="10" ${ps == 10 ? 'selected' : ''}>10</option>
+                    <option value="20" ${ps == 20 ? 'selected' : ''}>20</option>
+                    <option value="30" ${ps == 30 ? 'selected' : ''}>30</option>
+                    <option value="50" ${ps == 50 ? 'selected' : ''}>50</option>
+                </select>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-filter me-1"></i> Lọc
+                </button>
+                <a class="btn btn-outline-secondary" href="${pageContext.request.contextPath}/admin/user">Xóa lọc</a>
+            </div>
+        </form>
+    </div>
+    </div>
+
 <div class="card border-0 shadow-sm">
     <div class="card-header bg-white py-3">
         <div class="row align-items-center">
             <div class="col">
                 <h5 class="mb-0">Danh sách người dùng</h5>
             </div>
-            <div class="col-auto">
+            <div class="col-auto d-none">
                 <form method="get" action="${pageContext.request.contextPath}/admin/user" class="d-flex gap-2">
                     <input type="hidden" name="page" value="1"/>
                     <input type="hidden" name="size" value="${pageSize != null ? pageSize : 10}"/>
@@ -32,25 +77,6 @@
         </div>
     </div>
     <div class="card-body">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-            <div class="text-muted small">
-                Tổng: ${totalElements} người dùng · Trang ${currentPage}/${totalPages == 0 ? 1 : totalPages}
-            </div>
-            <form method="get" action="${pageContext.request.contextPath}/admin/user" class="d-flex align-items-center gap-2">
-                <input type="hidden" name="q" value="${q}"/>
-                <input type="hidden" name="status" value="${filterStatus}"/>
-                <input type="hidden" name="role" value="${filterRole}"/>
-                <label class="small text-muted">Hiển thị</label>
-                <select name="size" class="form-select form-select-sm" onchange="this.form.submit()">
-                    <c:set var="ps" value="${pageSize != null ? pageSize : 10}"/>
-                    <option value="10" ${ps == 10 ? 'selected' : ''}>10</option>
-                    <option value="20" ${ps == 20 ? 'selected' : ''}>20</option>
-                    <option value="30" ${ps == 30 ? 'selected' : ''}>30</option>
-                    <option value="50" ${ps == 50 ? 'selected' : ''}>50</option>
-                </select>
-                <input type="hidden" name="page" value="1"/>
-            </form>
-        </div>
         <div class="table-responsive">
             <table class="table align-middle">
                 <thead>
@@ -159,23 +185,27 @@
                 </tbody>
             </table>
         </div>
-        <!-- Pagination -->
-        <c:if test="${totalPages > 1}">
-            <nav aria-label="Page navigation">
-                <ul class="pagination pagination-sm mb-0 justify-content-end">
-                    <li class="page-item ${currentPage == 1 ? 'disabled' : ''}">
-                        <a class="page-link" href="${pageContext.request.contextPath}/admin/user?q=${q}&status=${filterStatus}&role=${filterRole}&size=${pageSize}&page=${currentPage - 1}"><i class="fas fa-chevron-left"></i></a>
-                    </li>
-                    <c:forEach var="p" begin="1" end="${totalPages}">
-                        <li class="page-item ${p == currentPage ? 'active' : ''}">
-                            <a class="page-link" href="${pageContext.request.contextPath}/admin/user?q=${q}&status=${filterStatus}&role=${filterRole}&size=${pageSize}&page=${p}">${p}</a>
+    </div>
+    <div class="card-footer bg-white py-3">
+        <div class="row align-items-center">
+            <div class="col">
+                <small class="text-muted">Trang ${currentPage}/${totalPages} • Tổng ${totalElements} người dùng</small>
+            </div>
+            <div class="col-auto">
+                <nav aria-label="Page navigation">
+                    <ul class="pagination pagination-sm mb-0">
+                        <c:set var="prevPage" value="${currentPage - 1}" />
+                        <c:set var="nextPage" value="${currentPage + 1}" />
+                        <li class="page-item ${currentPage <= 1 ? 'disabled' : ''}">
+                            <a class="page-link" href="<c:url value='/admin/user'><c:param name='page' value='${prevPage}'/><c:param name='size' value='${pageSize}'/><c:param name='q' value='${q}'/><c:param name='status' value='${filterStatus}'/><c:param name='role' value='${filterRole}'/></c:url>"><i class="fas fa-chevron-left"></i></a>
                         </li>
-                    </c:forEach>
-                    <li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}">
-                        <a class="page-link" href="${pageContext.request.contextPath}/admin/user?q=${q}&status=${filterStatus}&role=${filterRole}&size=${pageSize}&page=${currentPage + 1}"><i class="fas fa-chevron-right"></i></a>
-                    </li>
-                </ul>
-            </nav>
-        </c:if>
+                        <li class="page-item disabled"><a class="page-link" href="#">${currentPage}</a></li>
+                        <li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}">
+                            <a class="page-link" href="<c:url value='/admin/user'><c:param name='page' value='${nextPage}'/><c:param name='size' value='${pageSize}'/><c:param name='q' value='${q}'/><c:param name='status' value='${filterStatus}'/><c:param name='role' value='${filterRole}'/></c:url>"><i class="fas fa-chevron-right"></i></a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
     </div>
 </div>

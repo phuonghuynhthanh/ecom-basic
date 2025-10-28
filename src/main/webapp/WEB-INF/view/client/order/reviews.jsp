@@ -198,7 +198,24 @@
             </c:forEach>
             </c:if>
             <c:if test="${totalPages >= 1}">
-                <div style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:24px; flex-wrap:wrap;">
+                <nav aria-label="Page navigation" style="margin-top:24px; display:flex; justify-content:center;">
+                    <ul class="pagination pagination-sm mb-0">
+                        <c:set var="prevPage" value="${currentPage - 1}"/>
+                        <c:set var="nextPage" value="${currentPage + 1}"/>
+                        <li class="page-item ${currentPage <= 1 ? 'disabled' : ''}">
+                            <a class="page-link" href="<c:url value='/orders/reviews'><c:param name='page' value='${prevPage}'/><c:param name='size' value='${pageSize}'/></c:url>#reviewList">
+                                <i class="fas fa-chevron-left"></i>
+                            </a>
+                        </li>
+                        <li class="page-item disabled"><a class="page-link" href="#">${currentPage}/${totalPages}</a></li>
+                        <li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}">
+                            <a class="page-link" href="<c:url value='/orders/reviews'><c:param name='page' value='${nextPage}'/><c:param name='size' value='${pageSize}'/></c:url>#reviewList">
+                                <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+                <div style="display:none">
                     <c:if test="${currentPage > 1}">
                         <c:url var="prevPageUrl" value='/orders/reviews'>
                             <c:param name="page" value="${currentPage - 1}" />

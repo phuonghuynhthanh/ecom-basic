@@ -41,6 +41,21 @@ public class OrderService {
         if (lines.isEmpty())
             throw new IllegalArgumentException("Không có sản phẩm hợp lệ.");
 
+        // Validate that all products are sellable (ACTIVE, not deleted) and shop is not locked
+        for (CartDetail cd : lines) {
+            Product p = cd.getProduct();
+            if (p == null) {
+                throw new IllegalStateException("Invalid cart item.");
+            }
+            if (p.getStatus() != fpt.group3.swp.common.Status.ACTIVE || p.isDeleted()) {
+                throw new IllegalStateException("Product '" + p.getName() + "' is not available for sale.");
+            }
+            if (p.getShop() != null && p.getShop().getUser() != null
+                    && p.getShop().getUser().getStatus() == fpt.group3.swp.common.Status.INACTIVE) {
+                throw new IllegalStateException("Shop is locked and cannot sell.");
+            }
+        }
+
         Order order = new Order();
         order.setUser(user);
         order.setPaymentMethod(payment);
@@ -123,6 +138,13 @@ public class OrderService {
             qty = 1;
 
         Product product = productRepo.findById(productId).orElseThrow();
+        if (product.getStatus() != fpt.group3.swp.common.Status.ACTIVE || product.isDeleted()) {
+            throw new IllegalStateException("Product is not available for sale.");
+        }
+        if (product.getShop() != null && product.getShop().getUser() != null
+                && product.getShop().getUser().getStatus() == fpt.group3.swp.common.Status.INACTIVE) {
+            throw new IllegalStateException("Shop is locked and cannot sell.");
+        }
         ProductVariant variant = null;
         if (variantId != null) {
             variant = variantRepo.findById(variantId).orElseThrow();

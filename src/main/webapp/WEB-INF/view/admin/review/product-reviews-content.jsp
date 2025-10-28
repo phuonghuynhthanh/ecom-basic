@@ -1,13 +1,52 @@
 <%@ page contentType="text/html; charset=UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
+<!-- Filter + Search (aligned with Shop list) -->
+<div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+        <form method="get" action="${pageContext.request.contextPath}/admin/reviews/products" class="row g-2 align-items-end">
+            <div class="col-12 col-md-3">
+                <label class="form-label">Product ID</label>
+                <input type="number" class="form-control" name="productId" value="${productId}" min="1" placeholder="VD: 123" />
+            </div>
+            <div class="col-6 col-md-3">
+                <label class="form-label">Trạng thái hiển thị</label>
+                <select name="visible" class="form-select">
+                    <option value="" ${visible == null ? 'selected' : ''}>Tất cả</option>
+                    <option value="true" ${visible == true ? 'selected' : ''}>Hiển thị</option>
+                    <option value="false" ${visible == false ? 'selected' : ''}>Đã ẩn</option>
+                </select>
+            </div>
+            <div class="col-12 col-md-4">
+                <label class="form-label">Tìm kiếm</label>
+                <input type="text" class="form-control" name="q" value="${q}" placeholder="Sản phẩm, người dùng, tiêu đề, nội dung"/>
+            </div>
+            <div class="col-6 col-md-2">
+                <label class="form-label">Kích thước trang</label>
+                <select name="size" class="form-select">
+                    <c:set var="_size" value="${empty size ? 10 : size}"/>
+                    <option value="10" ${_size == 10 ? 'selected' : ''}>10</option>
+                    <option value="20" ${_size == 20 ? 'selected' : ''}>20</option>
+                    <option value="50" ${_size == 50 ? 'selected' : ''}>50</option>
+                </select>
+            </div>
+            <div class="col-12">
+                <button class="btn btn-primary" type="submit">
+                    <i class="fas fa-filter me-1"></i> Lọc
+                </button>
+                <a class="btn btn-outline-secondary" href="${pageContext.request.contextPath}/admin/reviews/products">Xóa lọc</a>
+            </div>
+        </form>
+    </div>
+</div>
+
 <div class="card border-0 shadow-sm">
     <div class="card-header bg-white py-3">
         <div class="row align-items-center">
             <div class="col">
                 <h5 class="mb-0">Đánh giá sản phẩm</h5>
             </div>
-            <div class="col-auto">
+            <div class="col-auto d-none">
                 <form method="get" action="${pageContext.request.contextPath}/admin/reviews/products" class="d-flex gap-2">
                     <input type="number" class="form-control form-control-sm" name="productId" value="${productId}" placeholder="Product ID" min="1"/>
                     <select name="visible" class="form-select form-select-sm">
@@ -139,23 +178,26 @@
             </table>
         </div>
 
-        <!-- Pagination -->
-        <c:if test='${totalPages > 1}'>
-            <nav aria-label="Page navigation">
-                <ul class="pagination pagination-sm mb-0 justify-content-end">
-                    <li class="page-item ${currentPage == 1 ? 'disabled' : ''}">
-                        <a class="page-link" href="${pageContext.request.contextPath}/admin/reviews/products?productId=${productId}&visible=${visible}&q=${q}&size=${size}&page=${currentPage - 1}"><i class="fas fa-chevron-left"></i></a>
-                    </li>
-                    <c:forEach var="p" begin="1" end="${totalPages}">
-                        <li class="page-item ${p == currentPage ? 'active' : ''}">
-                            <a class="page-link" href="${pageContext.request.contextPath}/admin/reviews/products?productId=${productId}&visible=${visible}&q=${q}&size=${size}&page=${p}">${p}</a>
+    </div>
+    <div class="card-footer bg-white py-3">
+        <div class="row align-items-center">
+            <div class="col">
+                <small class="text-muted">Trang ${currentPage}/${totalPages} • Tổng ${totalElements} đánh giá</small>
+            </div>
+            <div class="col-auto">
+                <nav aria-label="Page navigation">
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item ${currentPage <= 1 ? 'disabled' : ''}">
+                            <a class="page-link" href="${pageContext.request.contextPath}/admin/reviews/products?productId=${productId}&visible=${visible}&q=${q}&size=${size}&page=${currentPage - 1}"><i class="fas fa-chevron-left"></i></a>
                         </li>
-                    </c:forEach>
-                    <li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}">
-                        <a class="page-link" href="${pageContext.request.contextPath}/admin/reviews/products?productId=${productId}&visible=${visible}&q=${q}&size=${size}&page=${currentPage + 1}"><i class="fas fa-chevron-right"></i></a>
-                    </li>
-                </ul>
-            </nav>
-        </c:if>
+                        <li class="page-item disabled"><a class="page-link" href="#">${currentPage}</a></li>
+                        <li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}">
+                            <a class="page-link" href="${pageContext.request.contextPath}/admin/reviews/products?productId=${productId}&visible=${visible}&q=${q}&size=${size}&page=${currentPage + 1}"><i class="fas fa-chevron-right"></i></a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
     </div>
 </div>
