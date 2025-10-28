@@ -13,7 +13,7 @@
                                 <i class="fas fa-clock"></i>
                             </div>
                             <div class="ms-3">
-                                <h3 class="stats-value mb-1">0</h3>
+                                <h3 class="stats-value mb-1">${pendingOrdersCount != null ? pendingOrdersCount : 0}</h3>
                                 <p class="stats-label mb-0">Đơn hàng chờ xử lý</p>
                             </div>
                         </div>
@@ -28,7 +28,7 @@
                                 <i class="fas fa-box"></i>
                             </div>
                             <div class="ms-3">
-                                <h3 class="stats-value mb-1">0</h3>
+                                <h3 class="stats-value mb-1">${totalProductsCount != null ? totalProductsCount : 0}</h3>
                                 <p class="stats-label mb-0">Tổng sản phẩm</p>
                             </div>
                         </div>
@@ -43,7 +43,7 @@
                                 <i class="fas fa-exclamation-triangle"></i>
                             </div>
                             <div class="ms-3">
-                                <h3 class="stats-value mb-1">0</h3>
+                                <h3 class="stats-value mb-1">${lowStockCount != null ? lowStockCount : 0}</h3>
                                 <p class="stats-label mb-0">Sắp hết hàng</p>
                             </div>
                         </div>
@@ -58,7 +58,14 @@
                                 <i class="fas fa-dollar-sign"></i>
                             </div>
                             <div class="ms-3">
-                                <h3 class="stats-value mb-1">0₫</h3>
+                                <h3 class="stats-value mb-1">
+                                    <c:choose>
+                                        <c:when test="${totalRevenue != null}">
+                                            ${String.format("%,.0f", totalRevenue)}₫
+                                        </c:when>
+                                        <c:otherwise>0₫</c:otherwise>
+                                    </c:choose>
+                                </h3>
                                 <p class="stats-label mb-0">Doanh thu</p>
                             </div>
                         </div>
@@ -118,15 +125,63 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td colspan="6" class="text-center py-4">
-                                    <div class="empty-state">
-                                        <img src="<c:url value='/resources/seller/images/empty-orders.svg'/>"
-                                            alt="No orders" style="width: 120px; height: 120px;">
-                                        <p class="text-muted mt-2">Chưa có đơn hàng nào</p>
-                                    </div>
-                                </td>
-                            </tr>
+                            <c:choose>
+                                <c:when test="${not empty recentOrders}">
+                                    <c:forEach var="order" items="${recentOrders}">
+                                        <tr>
+                                            <td><strong>#${order.id}</strong></td>
+                                            <td>${order.user.fullName}</td>
+                                            <td>
+                                                <c:choose>
+                                                    <c:when test="${not empty order.orderItems}">
+                                                        ${order.orderItems.size()} sản phẩm
+                                                    </c:when>
+                                                    <c:otherwise>0 sản phẩm</c:otherwise>
+                                                </c:choose>
+                                            </td>
+                                            <td><strong>
+                                                    <c:out value="${String.format('%,d', order.totalAmount)}" />₫
+                                                </strong></td>
+                                            <td>
+                                                <c:choose>
+                                                    <c:when test="${order.orderStatus == 'PENDING_CONFIRM'}">
+                                                        <span class="badge bg-warning">Chờ xác nhận</span>
+                                                    </c:when>
+                                                    <c:when test="${order.orderStatus == 'PENDING_PAYMENT'}">
+                                                        <span class="badge bg-warning">Chờ thanh toán</span>
+                                                    </c:when>
+                                                    <c:when test="${order.orderStatus == 'PAID'}">
+                                                        <span class="badge bg-success">Đã thanh toán</span>
+                                                    </c:when>
+                                                    <c:when test="${order.orderStatus == 'CANCELED'}">
+                                                        <span class="badge bg-danger">Đã hủy</span>
+                                                    </c:when>
+                                                    <c:otherwise>
+                                                        <span class="badge bg-secondary">${order.orderStatus}</span>
+                                                    </c:otherwise>
+                                                </c:choose>
+                                            </td>
+                                            <td class="text-end">
+                                                <a href="<c:url value='/seller/orders/${order.id}'/>"
+                                                    class="btn btn-sm btn-outline-primary">
+                                                    <i class="fas fa-eye"></i> Xem
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </c:forEach>
+                                </c:when>
+                                <c:otherwise>
+                                    <tr>
+                                        <td colspan="6" class="text-center py-4">
+                                            <div class="empty-state">
+                                                <img src="<c:url value='/resources/seller/images/empty-orders.svg'/>"
+                                                    alt="No orders" style="width: 120px; height: 120px;">
+                                                <p class="text-muted mt-2">Chưa có đơn hàng nào</p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </c:otherwise>
+                            </c:choose>
                         </tbody>
                     </table>
                 </div>
