@@ -1,7 +1,7 @@
 :root {
-  --shopee-orange: #ee4d2d;
-  --shopee-orange-light: #ff6347;
-  --shopee-orange-dark: #d73527;
+  --shopee-orange: #5b9bd5;
+  --shopee-orange-light: #7bb3e8;
+  --shopee-orange-dark: #4a7ba7;
   --text-primary: #222222;
   --text-secondary: #666666;
   --text-muted: #999999;
@@ -165,13 +165,13 @@ body {
   border-radius: 50%;
   object-fit: cover;
   border: 4px solid var(--shopee-orange);
-  box-shadow: 0 8px 25px rgba(238, 77, 45, 0.2);
+  box-shadow: 0 8px 25px rgba(91, 155, 213, 0.2);
   transition: var(--transition);
 }
 
 .avatar-image:hover {
   transform: scale(1.05);
-  box-shadow: 0 12px 35px rgba(238, 77, 45, 0.3);
+  box-shadow: 0 12px 35px rgba(91, 155, 213, 0.3);
 }
 
 .avatar-placeholder {
@@ -189,7 +189,7 @@ body {
   color: white;
   font-size: 3rem;
   margin: 0 auto 25px;
-  box-shadow: 0 8px 25px rgba(238, 77, 45, 0.2);
+  box-shadow: 0 8px 25px rgba(91, 155, 213, 0.2);
 }
 
 .avatar-upload {
@@ -317,7 +317,7 @@ body {
 .form-input:focus {
   outline: none;
   border-color: var(--shopee-orange);
-  box-shadow: 0 0 0 3px rgba(238, 77, 45, 0.1);
+  box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.1);
 }
 
 .form-input:valid:not(:placeholder-shown) {
@@ -358,14 +358,14 @@ body {
   gap: 8px;
   cursor: pointer;
   transition: var(--transition);
-  box-shadow: 0 4px 15px rgba(238, 77, 45, 0.3);
+  box-shadow: 0 4px 15px rgba(91, 155, 213, 0.3);
   min-width: 160px;
   justify-content: center;
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(238, 77, 45, 0.4);
+  box-shadow: 0 6px 20px rgba(91, 155, 213, 0.4);
 }
 
 .btn-secondary {
@@ -391,7 +391,7 @@ body {
   color: white;
   text-decoration: none;
   transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(238, 77, 45, 0.3);
+  box-shadow: 0 4px 15px rgba(91, 155, 213, 0.3);
 }
 
 .error-state {

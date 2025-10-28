@@ -7,11 +7,11 @@
    PAGE HEADER
    ============================================ */
 .order-detail-header {
-  background: linear-gradient(135deg, #ee4d2d 0%, #ff6347 100%);
+  background: linear-gradient(135deg, #5b9bd5 0%, #7bb3e8 100%);
   padding: 24px 32px;
   border-radius: 12px;
   margin-bottom: 24px;
-  box-shadow: 0 4px 12px rgba(238, 77, 45, 0.15);
+  box-shadow: 0 4px 12px rgba(91, 155, 213, 0.15);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -41,7 +41,7 @@
 
 .btn-back-to-list {
   background: rgba(255, 255, 255, 0.95);
-  color: #ee4d2d;
+  color: #5b9bd5;
   padding: 10px 20px;
   border-radius: 8px;
   border: 2px solid transparent;
@@ -55,7 +55,7 @@
 
 .btn-back-to-list:hover {
   background: white;
-  color: #d63027;
+  color: #4a7ba7;
   border-color: rgba(255, 255, 255, 0.5);
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
@@ -260,7 +260,7 @@
 }
 
 .products-table tbody tr:hover {
-  background: #fff8f5;
+  background: #f0f7ff;
 }
 
 .products-table td {
@@ -281,7 +281,7 @@
   height: 32px;
   line-height: 32px;
   text-align: center;
-  background: linear-gradient(135deg, #ee4d2d, #ff6347);
+  background: linear-gradient(135deg, #5b9bd5, #7bb3e8);
   color: white;
   border-radius: 8px;
   font-weight: 700;
@@ -297,7 +297,7 @@
 /* Product Quantity */
 .product-quantity {
   font-weight: 600;
-  color: #ee4d2d;
+  color: #5b9bd5;
 }
 
 /* Product Price */
@@ -308,7 +308,7 @@
 
 .product-total-price {
   font-weight: 700;
-  color: #ee4d2d;
+  color: #5b9bd5;
   font-size: 15px;
 }
 
@@ -390,7 +390,7 @@
 .summary-total {
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 2px solid #ee4d2d;
+  border-top: 2px solid #5b9bd5;
 }
 
 .summary-total .summary-label {
@@ -402,7 +402,7 @@
 .summary-total .summary-value {
   font-size: 20px;
   font-weight: 700;
-  color: #ee4d2d;
+  color: #5b9bd5;
 }
 
 /* ============================================

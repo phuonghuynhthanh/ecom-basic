@@ -3,10 +3,10 @@
    ======================================== */
 
 :root {
-  --shopee-primary: #ee4d2d;
-  --shopee-primary-hover: #d73211;
-  --shopee-orange-light: #fff6f5;
-  --shopee-orange-bg: #ffede8;
+  --shopee-primary: #5b9bd5;
+  --shopee-primary-hover: #4a7ba7;
+  --shopee-orange-light: #f0f7ff;
+  --shopee-orange-bg: #e3f2fd;
   --text-primary: #333;
   --text-secondary: #757575;
   --text-disabled: #999;
@@ -191,7 +191,7 @@ body {
 .form-select:focus {
   outline: none;
   border-color: var(--shopee-primary);
-  box-shadow: 0 0 0 3px rgba(238, 77, 45, 0.1);
+  box-shadow: 0 0 0 3px rgba(91, 155, 213, 0.1);
 }
 
 .form-input:disabled,
@@ -502,14 +502,14 @@ body {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
-  box-shadow: 0 4px 8px rgba(238, 77, 45, 0.3);
+  box-shadow: 0 4px 8px rgba(91, 155, 213, 0.3);
   margin-top: 16px;
 }
 
 .checkout-button:hover {
   background: var(--shopee-primary-hover);
   transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(238, 77, 45, 0.4);
+  box-shadow: 0 6px 12px rgba(91, 155, 213, 0.4);
 }
 
 .checkout-button:disabled {
@@ -555,7 +555,7 @@ body {
 }
 
 .result-icon.failed {
-  background: linear-gradient(135deg, #ff424f 0%, #d73211 100%);
+  background: linear-gradient(135deg, #ff424f 0%, #d32f2f 100%);
   color: white;
   animation: shake 0.5s ease-out;
 }
@@ -658,13 +658,13 @@ body {
 .btn-primary {
   background: var(--shopee-primary);
   color: white;
-  box-shadow: 0 2px 4px rgba(238, 77, 45, 0.3);
+  box-shadow: 0 2px 4px rgba(91, 155, 213, 0.3);
 }
 
 .btn-primary:hover {
   background: var(--shopee-primary-hover);
   transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(238, 77, 45, 0.4);
+  box-shadow: 0 4px 8px rgba(91, 155, 213, 0.4);
 }
 
 .btn-secondary {
@@ -698,7 +698,7 @@ body {
 
 .confirmation-header {
   padding: 24px;
-  background: linear-gradient(135deg, var(--shopee-primary) 0%, #ff6633 100%);
+  background: linear-gradient(135deg, var(--shopee-primary) 0%, #7bb3e8 100%);
   color: white;
 }
 
