@@ -58,7 +58,7 @@ public class OrderController {
             return "redirect:/access-deny";
         }
         model.addAttribute("order", order);
-        return "client/order/confirmation";
+        return "client/order/detail";
     }
 
     @GetMapping("/orders/reviews")
