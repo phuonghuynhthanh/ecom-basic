@@ -194,6 +194,12 @@ body {
   box-shadow: 0 0 0 3px rgba(238, 77, 45, 0.1);
 }
 
+.form-input.just-filled {
+  border-color: var(--shopee-primary);
+  box-shadow: 0 0 0 3px rgba(238, 77, 45, 0.15);
+  transition: box-shadow 0.2s ease;
+}
+
 .form-input:disabled,
 .form-select:disabled {
   background: #f5f5f5;
@@ -203,6 +209,49 @@ body {
 
 .form-input::placeholder {
   color: var(--text-disabled);
+}
+
+/* Inline action button for inputs */
+.input-with-action {
+  position: relative;
+}
+
+.input-with-action .form-input {
+  padding-right: 44px; /* room for the button */
+}
+
+.input-action {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid var(--border-color);
+  background: var(--white);
+  color: var(--text-secondary);
+  border-radius: 6px;
+  height: 32px;
+  width: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.input-action i {
+  font-size: 14px;
+}
+
+.input-action:hover {
+  color: var(--shopee-primary);
+  border-color: var(--shopee-primary);
+  background: var(--shopee-orange-light);
+}
+
+.input-action:disabled,
+.input-action[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* ========================================
