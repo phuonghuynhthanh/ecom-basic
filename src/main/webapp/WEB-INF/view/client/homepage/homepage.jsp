@@ -321,15 +321,30 @@
 
                                             <!-- Rating -->
                                             <div class="product-rating">
+                                                <c:set var="rating" value="${productRatings[p.id]}" />
+                                                <c:set var="reviewCount" value="${productReviewCounts[p.id]}" />
                                                 <div class="stars">
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star"></i>
-                                                    <i class="fas fa-star-half-alt"></i>
+                                                    <c:forEach begin="1" end="5" var="i">
+                                                        <c:choose>
+                                                            <c:when test="${i <= rating}">
+                                                                <i class="fas fa-star"></i>
+                                                            </c:when>
+                                                            <c:when test="${i - rating < 1 && i - rating > 0}">
+                                                                <i class="fas fa-star-half-alt"></i>
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <i class="far fa-star"></i>
+                                                            </c:otherwise>
+                                                        </c:choose>
+                                                    </c:forEach>
                                                 </div>
-                                                <span class="rating-text">4.8</span>
-                                                <span class="sold-count">| Đã bán 1.2k</span>
+                                                <span class="rating-text">
+                                                    <fmt:formatNumber value="${rating}" maxFractionDigits="1"
+                                                        minFractionDigits="1" />
+                                                </span>
+                                                <c:if test="${reviewCount > 0}">
+                                                    <span class="sold-count">| ${reviewCount} đánh giá</span>
+                                                </c:if>
                                             </div>
 
                                             <!-- Price -->

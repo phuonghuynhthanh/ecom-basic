@@ -1,6 +1,8 @@
 package fpt.group3.swp.controller.client;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import fpt.group3.swp.domain.Product;
 import fpt.group3.swp.domain.ProductReview;
@@ -28,19 +30,25 @@ public class ItemController {
     private final ProductReviewService productReviewService;
     private final ProductService productService;
     private final fpt.group3.swp.reposirory.CategoryRepository categoryRepo;
+    private final fpt.group3.swp.reposirory.ProductReviewRepository productReviewRepo;
+    private final fpt.group3.swp.reposirory.OrderItemRepository orderItemRepo;
 
     public ItemController(ProductRepository productRepo,
                           ProductVariantRepository variantRepo,
                           CartService cartService,
                           ProductReviewService productReviewService,
                           ProductService productService,
-                          fpt.group3.swp.reposirory.CategoryRepository categoryRepo) {
+                          fpt.group3.swp.reposirory.CategoryRepository categoryRepo,
+                          fpt.group3.swp.reposirory.ProductReviewRepository productReviewRepo,
+                          fpt.group3.swp.reposirory.OrderItemRepository orderItemRepo) {
         this.productRepo = productRepo;
         this.variantRepo = variantRepo;
         this.cartService = cartService;
         this.productReviewService = productReviewService;
         this.productService = productService;
         this.categoryRepo = categoryRepo;
+        this.productReviewRepo = productReviewRepo;
+        this.orderItemRepo = orderItemRepo;
     }
 
     @GetMapping("/products")
@@ -52,9 +60,32 @@ public class ItemController {
                                  @RequestParam(value = "category", required = false) List<Long> categoryIds,
                                  @RequestParam(value = "minPrice", required = false) Double minPrice,
                                  @RequestParam(value = "maxPrice", required = false) Double maxPrice,
-                                 @RequestParam(value = "rating", required = false) Integer rating,
-                                 @RequestParam(value = "includeUnrated", required = false, defaultValue = "true") boolean includeUnrated
+                                 @RequestParam(value = "rating", required = false) String ratingParam,
+                                 @RequestParam(value = "includeUnrated", required = false) Boolean includeUnrated
                                  ) {
+        // Robust parsing of rating parameter: accept values like "5", "4.0" or "0.0".
+        // Treat any value < 1 (0, 0.0) as no filter (null) to avoid binding/type errors that break pagination.
+        Integer rating = null;
+        if (ratingParam != null && !ratingParam.isBlank()) {
+            try {
+                double d = Double.parseDouble(ratingParam);
+                if (d >= 1.0) {
+                    // floor to integer rating levels (e.g., 4.8 -> 4)
+                    rating = (int) Math.floor(d);
+                } else {
+                    // values like 0 or 0.0 => treat as no rating filter
+                    rating = null;
+                }
+            } catch (NumberFormatException ex) {
+                // Invalid input (e.g., non-numeric) -> ignore rating filter
+                rating = null;
+            }
+        }
+
+        // Xử lý includeUnrated: nếu không có rating filter thì mặc định là true (hiện tất cả)
+        // Nếu có rating filter mà không check includeUnrated thì là false
+        boolean finalIncludeUnrated = (includeUnrated != null) ? includeUnrated : (rating == null || rating <= 0);
+        
         // Build search via Specification
         Page<Product> prs = productService.search(
                 q,
@@ -65,10 +96,34 @@ public class ItemController {
                 Math.max(0, page-1),
                 Math.max(1, size),
                 sort,
-                includeUnrated
+                finalIncludeUnrated
         );
 
+        // Tính rating, review count và số lượng đã bán cho mỗi product
+        Map<Long, Double> productRatings = new HashMap<>();
+        Map<Long, Long> productReviewCounts = new HashMap<>();
+        Map<Long, Long> productSoldCounts = new HashMap<>();
+        
+        for (Product p : prs.getContent()) {
+            Double avgRating = productReviewRepo.averageRatingByProduct(p.getId());
+            Long reviewCount = productReviewRepo.countByProduct_IdAndIsDeletedFalseAndIsVisibleTrue(p.getId());
+            Long soldCount = orderItemRepo.countSoldByProduct(p.getId());
+            productRatings.put(p.getId(), avgRating != null ? avgRating : 0.0);
+            productReviewCounts.put(p.getId(), reviewCount != null ? reviewCount : 0L);
+            productSoldCounts.put(p.getId(), soldCount != null ? soldCount : 0L);
+            
+            // Debug log for rating filter
+            if (rating != null && rating > 0) {
+                System.out.println("Product: " + p.getName() + 
+                                 " | Avg Rating: " + (avgRating != null ? avgRating : "NULL") + 
+                                 " | Review Count: " + reviewCount);
+            }
+        }
+
         model.addAttribute("products", prs.getContent());
+        model.addAttribute("productRatings", productRatings);
+        model.addAttribute("productReviewCounts", productReviewCounts);
+        model.addAttribute("productSoldCounts", productSoldCounts);
         model.addAttribute("currentPage", page);
         model.addAttribute("pageSize", size);
         model.addAttribute("totalPages", prs.getTotalPages());
@@ -81,7 +136,7 @@ public class ItemController {
         model.addAttribute("minPrice", minPrice);
         model.addAttribute("maxPrice", maxPrice);
         model.addAttribute("rating", rating);
-        model.addAttribute("includeUnrated", includeUnrated);
+        model.addAttribute("includeUnrated", finalIncludeUnrated);
 
         // category list for sidebar
         model.addAttribute("categories", categoryRepo.findAll());
@@ -103,12 +158,17 @@ public class ItemController {
         Page<ProductReview> reviewPageData = productReviewService
                 .getVisibleByProduct(id, safeReviewPage - 1, safeReviewSize);
         Double avgRating = productReviewService.getAverageRating(id);
+        
+        // Tính số lượng đã bán
+        Long soldCount = orderItemRepo.countSoldByProduct(id);
+        
         model.addAttribute("reviews", reviewPageData.getContent());
         model.addAttribute("reviewCount", reviewPageData.getTotalElements());
         model.addAttribute("reviewCurrentPage", reviewPageData.getTotalPages() == 0 ? 1 : reviewPageData.getNumber() + 1);
         model.addAttribute("reviewTotalPages", reviewPageData.getTotalPages());
         model.addAttribute("reviewPageSize", reviewPageData.getSize());
         model.addAttribute("avgRating", avgRating);
+        model.addAttribute("soldCount", soldCount != null ? soldCount : 0L);
         return "client/product/detail";
     }
 

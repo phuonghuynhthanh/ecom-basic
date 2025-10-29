@@ -89,13 +89,7 @@
                                             <label class="filter-radio"><input type="radio" name="rating" value="1"
                                                     <c:if test='${rating == 1}'>checked</c:if>/> Từ 1 sao</label>
                                         </div>
-                                        <div class="mt-2">
-                                            <label class="filter-checkbox">
-                                                <input type="checkbox" name="includeUnrated" value="true" <c:if
-                                                    test='${includeUnrated}'>checked</c:if> />
-                                                <span>Bao gồm sản phẩm chưa có đánh giá</span>
-                                            </label>
-                                        </div>
+                                        <!-- Checkbox includeUnrated đã bị ẩn để đơn giản hóa UX -->
                                     </div>
                                     <div class="filter-actions">
                                         <input type="hidden" name="sort" value="${sort}" />
@@ -265,15 +259,30 @@
                                                         </a>
 
                                                         <!-- Rating -->
+                                                        <c:set var="rating" value="${productRatings[p.id]}" />
+                                                        <c:set var="reviewCount" value="${productReviewCounts[p.id]}" />
                                                         <div class="product-rating">
                                                             <div class="stars">
-                                                                <i class="fas fa-star"></i>
-                                                                <i class="fas fa-star"></i>
-                                                                <i class="fas fa-star"></i>
-                                                                <i class="fas fa-star"></i>
-                                                                <i class="fas fa-star-half-alt"></i>
+                                                                <c:forEach begin="1" end="5" var="i">
+                                                                    <c:choose>
+                                                                        <c:when test="${i <= rating}">
+                                                                            <i class="fas fa-star"></i>
+                                                                        </c:when>
+                                                                        <c:when
+                                                                            test="${i - rating < 1 && i - rating > 0}">
+                                                                            <i class="fas fa-star-half-alt"></i>
+                                                                        </c:when>
+                                                                        <c:otherwise>
+                                                                            <i class="far fa-star"></i>
+                                                                        </c:otherwise>
+                                                                    </c:choose>
+                                                                </c:forEach>
                                                             </div>
-                                                            <span class="rating-count">(4.5)</span>
+                                                            <span class="rating-count">
+                                                                (
+                                                                <fmt:formatNumber value="${rating}"
+                                                                    maxFractionDigits="1" minFractionDigits="1" />)
+                                                            </span>
                                                         </div>
 
                                                         <!-- Price -->
@@ -309,9 +318,23 @@
                                                         </div>
 
                                                         <!-- Sold Count -->
-                                                        <div class="sold-count">
-                                                            Đã bán <strong>${(status.index + 1) * 127}</strong>
-                                                        </div>
+                                                        <c:set var="soldCount" value="${productSoldCounts[p.id]}" />
+                                                        <c:if test="${soldCount > 0}">
+                                                            <div class="sold-count">
+                                                                <i class="fas fa-shopping-cart"></i> Đã bán <strong>
+                                                                    <c:choose>
+                                                                        <c:when test="${soldCount >= 1000}">
+                                                                            <fmt:formatNumber
+                                                                                value="${soldCount / 1000}"
+                                                                                maxFractionDigits="1" />k
+                                                                        </c:when>
+                                                                        <c:otherwise>
+                                                                            ${soldCount}
+                                                                        </c:otherwise>
+                                                                    </c:choose>
+                                                                </strong>
+                                                            </div>
+                                                        </c:if>
                                                     </div>
                                                 </div>
                                             </c:forEach>

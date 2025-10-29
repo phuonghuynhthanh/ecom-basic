@@ -178,7 +178,16 @@
                                 </div>
                                 <span class="divider"></span>
                                 <div class="sold-count">
-                                    <strong>—</strong> Đã bán
+                                    <strong>
+                                        <c:choose>
+                                            <c:when test="${soldCount >= 1000}">
+                                                <fmt:formatNumber value="${soldCount / 1000}" maxFractionDigits="1" />k
+                                            </c:when>
+                                            <c:otherwise>
+                                                ${soldCount}
+                                            </c:otherwise>
+                                        </c:choose>
+                                    </strong> Đã bán
                                 </div>
                             </div>
 

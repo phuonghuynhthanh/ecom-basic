@@ -6,6 +6,7 @@ import fpt.group3.swp.domain.Shop;
 import fpt.group3.swp.domain.User;
 import fpt.group3.swp.domain.dto.RegisterDTO;
 import fpt.group3.swp.reposirory.ProductRepository;
+import fpt.group3.swp.reposirory.ProductReviewRepository;
 import fpt.group3.swp.reposirory.ShopRepository;
 import fpt.group3.swp.service.ProductService;
 import fpt.group3.swp.service.UserService;
@@ -22,7 +23,9 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Controller
 public class HomePageController {
@@ -30,13 +33,16 @@ public class HomePageController {
     private final PasswordEncoder passwordEncoder;
     private final ProductRepository productRepository;
     private final ShopRepository shopRepository;
+    private final ProductReviewRepository productReviewRepository;
 
     public HomePageController(UserService userService, PasswordEncoder passwordEncoder,
-            ProductRepository productRepository, ShopRepository shopRepository) {
+            ProductRepository productRepository, ShopRepository shopRepository,
+            ProductReviewRepository productReviewRepository) {
         this.userService = userService;
         this.passwordEncoder = passwordEncoder;
         this.productRepository = productRepository;
         this.shopRepository = shopRepository;
+        this.productReviewRepository = productReviewRepository;
     }
 
     @GetMapping("/")
@@ -47,6 +53,17 @@ public class HomePageController {
         // Lấy sản phẩm ACTIVE và chưa bị xóa
         Page<Product> products = productRepository.findByStatusAndDeleted(
                 Status.ACTIVE, false, PageRequest.of(page, size));
+
+        // Tính rating và review count cho mỗi product
+        Map<Long, Double> productRatings = new HashMap<>();
+        Map<Long, Long> productReviewCounts = new HashMap<>();
+        
+        for (Product p : products.getContent()) {
+            Double avgRating = productReviewRepository.averageRatingByProduct(p.getId());
+            Long reviewCount = productReviewRepository.countByProduct_IdAndIsDeletedFalseAndIsVisibleTrue(p.getId());
+            productRatings.put(p.getId(), avgRating != null ? avgRating : 0.0);
+            productReviewCounts.put(p.getId(), reviewCount != null ? reviewCount : 0L);
+        }
 
         // Lấy top 6 shops nổi bật
         // Thử lấy shops VERIFIED trước
@@ -65,6 +82,8 @@ public class HomePageController {
         }
 
         model.addAttribute("products", products.getContent());
+        model.addAttribute("productRatings", productRatings);
+        model.addAttribute("productReviewCounts", productReviewCounts);
         model.addAttribute("topShops", topShops);
         model.addAttribute("currentPage", page);
         model.addAttribute("totalPages", products.getTotalPages());

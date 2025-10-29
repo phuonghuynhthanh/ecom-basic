@@ -24,6 +24,8 @@ public interface ProductReviewRepository extends JpaRepository<ProductReview, Lo
     @Query("SELECT COALESCE(AVG(r.rating), 0) FROM ProductReview r WHERE r.product.id = :productId AND r.isDeleted = false AND r.isVisible = true")
     Double averageRatingByProduct(@Param("productId") Long productId);
 
+    Long countByProduct_IdAndIsDeletedFalseAndIsVisibleTrue(Long productId);
+
     @Query(value = "SELECT r FROM ProductReview r " +
             "WHERE r.isDeleted = false " +
             "AND (:productId IS NULL OR r.product.id = :productId) " +
