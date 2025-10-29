@@ -77,6 +77,7 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.GET, "/payment/vnp-ipn").permitAll()
                         .requestMatchers(HttpMethod.GET, "/shipping/ghn/provinces", "/shipping/ghn/districts", "/shipping/ghn/wards").permitAll()
                         .requestMatchers(HttpMethod.POST, "/shipping/ghn/fee").permitAll()
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/seller/**").hasRole("SELLER")
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())

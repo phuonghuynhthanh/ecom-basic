@@ -62,21 +62,6 @@
                                 <span class="nav-link-text">Danh sách Shop</span>
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a href="<c:url value='/admin/seller/reports'/>"
-                                class="nav-link ${requestScope['javax.servlet.forward.servlet_path'] == '/admin/seller/reports' ? 'active' : ''}">
-                                <i class="fas fa-flag"></i>
-                                <span class="nav-link-text">Báo cáo vi phạm</span>
-                                <span class="badge bg-warning rounded-pill ms-2">3</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="<c:url value='/admin/seller/ratings'/>"
-                                class="nav-link ${requestScope['javax.servlet.forward.servlet_path'] == '/admin/seller/ratings' ? 'active' : ''}">
-                                <i class="fas fa-star"></i>
-                                <span class="nav-link-text">Đánh giá Shop</span>
-                            </a>
-                        </li>
                     </ul>
                 </div>
 
@@ -86,7 +71,7 @@
                     <ul class="nav-menu">
                         <li class="nav-item">
                             <a href="<c:url value='/admin/reviews/products'/>"
-                               class="nav-link ${requestScope['javax.servlet.forward.servlet_path'] == '/admin/reviews/products' ? 'active' : ''}">
+                                class="nav-link ${requestScope['javax.servlet.forward.servlet_path'] == '/admin/reviews/products' ? 'active' : ''}">
                                 <i class="fas fa-comments"></i>
                                 <span class="nav-link-text">Đánh giá sản phẩm</span>
                             </a>
