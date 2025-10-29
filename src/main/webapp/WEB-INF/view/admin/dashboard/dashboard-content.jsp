@@ -181,33 +181,40 @@
                     <div class="modal-body">
                         <form id="exportForm">
                             <div class="mb-3">
-                                <label class="form-label">Loại báo cáo</label>
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-file-alt me-1"></i>Loại báo cáo
+                                </label>
                                 <select class="form-select" id="reportType" name="reportType">
-                                    <option value="all">Tất cả dữ liệu</option>
-                                    <option value="summary">Tổng quan</option>
-                                    <option value="users">Người dùng</option>
-                                    <option value="orders">Đơn hàng</option>
-                                    <option value="products">Sản phẩm</option>
+                                    <option value="summary">Tổng quan (Thống kê tổng hợp)</option>
+                                    <option value="users">Người dùng (Toàn hệ thống - không theo thời gian)</option>
+                                    <option value="orders">Đơn hàng (Theo thời gian)</option>
+                                    <option value="products">Sản phẩm (Theo thời gian)</option>
                                 </select>
+                                <div class="form-text" id="reportTypeHelp">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span id="reportTypeDescription">Chọn loại báo cáo phù hợp với nhu cầu của
+                                        bạn</span>
+                                </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label class="form-label">Từ ngày</label>
+                                        <label class="form-label fw-bold">
+                                            <i class="fas fa-calendar-alt me-1"></i>Từ ngày
+                                        </label>
                                         <input type="date" class="form-control" id="startDate" name="startDate">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="mb-3">
-                                        <label class="form-label">Đến ngày</label>
+                                        <label class="form-label fw-bold">
+                                            <i class="fas fa-calendar-check me-1"></i>Đến ngày
+                                        </label>
                                         <input type="date" class="form-control" id="endDate" name="endDate">
                                     </div>
                                 </div>
                             </div>
-                            <div class="alert alert-info">
-                                <i class="fas fa-info-circle me-2"></i>
-                                Báo cáo sẽ bao gồm dữ liệu trong khoảng thời gian được chọn
-                            </div>
+
                         </form>
                     </div>
                     <div class="modal-footer">
@@ -238,6 +245,11 @@
 
                 document.getElementById('endDate').valueAsDate = today;
                 document.getElementById('startDate').valueAsDate = lastMonth;
+
+                // Add report type change listener
+                document.getElementById('reportType').addEventListener('change', function () {
+                    updateReportTypeDescription(this.value);
+                });
             });
 
             function loadChartData() {
@@ -399,6 +411,18 @@
             function openExportModal() {
                 const modal = new bootstrap.Modal(document.getElementById('exportModal'));
                 modal.show();
+                updateReportTypeDescription('all'); // Set default description
+            }
+
+            function updateReportTypeDescription(reportType) {
+                const descElement = document.getElementById('reportTypeDescription');
+                const descriptions = {
+                    'summary': 'Xuất bảng thống kê tổng hợp về đơn hàng, sản phẩm và người dùng',
+                    'users': 'Xuất danh sách tất cả người dùng (không phụ thuộc vào thời gian chọn)',
+                    'orders': 'Xuất danh sách đơn hàng chi tiết trong khoảng thời gian đã chọn',
+                    'products': 'Xuất danh sách sản phẩm chi tiết trong khoảng thời gian đã chọn'
+                };
+                descElement.textContent = descriptions[reportType] || descriptions['summary'];
             }
 
             function exportExcel() {
@@ -505,5 +529,47 @@
             .summary-stat .stat-content small {
                 font-size: 11px;
                 font-weight: 600;
+            }
+
+            /* Export Modal Styles */
+            #reportTypeHelp {
+                margin-top: 8px;
+                padding: 8px 12px;
+                background: #f0f8ff;
+                border-left: 3px solid #0dcaf0;
+                border-radius: 4px;
+                font-size: 13px;
+                color: #055160;
+            }
+
+            #reportTypeHelp i {
+                color: #0dcaf0;
+            }
+
+            .form-label.fw-bold {
+                color: #2c3e50;
+                margin-bottom: 8px;
+            }
+
+            .form-label.fw-bold i {
+                color: #3498db;
+            }
+
+            .alert-info ul {
+                padding-left: 20px;
+            }
+
+            .alert-info ul li {
+                margin-bottom: 4px;
+            }
+
+            .form-select {
+                font-size: 14px;
+                padding: 10px 12px;
+            }
+
+            .form-select:focus {
+                border-color: #0dcaf0;
+                box-shadow: 0 0 0 0.2rem rgba(13, 202, 240, 0.15);
             }
         </style>

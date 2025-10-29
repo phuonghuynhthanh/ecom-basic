@@ -35,9 +35,7 @@ public class AdminDashboardApiController {
     @Autowired
     private ProductRepository productRepository;
     
-    /**
-     * API lấy dữ liệu biểu đồ đơn hàng theo khoảng thời gian
-     */
+    // API lấy dữ liệu biểu đồ đơn hàng theo khoảng thời gian
     @GetMapping("/user-activity-chart")
     public ResponseEntity<Map<String, Object>> getUserActivityChart(
             @RequestParam(required = false, defaultValue = "month") String period) {
@@ -230,9 +228,7 @@ public class AdminDashboardApiController {
         return ResponseEntity.ok(response);
     }
     
-    /**
-     * API xuất báo cáo Excel
-     */
+    // API xuất báo cáo Excel
     @GetMapping("/export-report")
     public void exportReport(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
@@ -274,7 +270,8 @@ public class AdminDashboardApiController {
         LocalDateTime endDateTime = endDate.plusDays(1).atStartOfDay();
         
         // Tạo các sheet theo reportType
-        if (reportType.equals("all") || reportType.equals("users")) {
+        // Lưu ý: "all" chỉ xuất summary + orders + products (không xuất users vì không filter được theo thời gian)
+        if (reportType.equals("users")) {
             createUsersSheet(workbook, headerStyle, dataStyle, startDateTime, endDateTime);
         }
         
@@ -304,62 +301,130 @@ public class AdminDashboardApiController {
                                   LocalDateTime startDate, LocalDateTime endDate) {
         Sheet sheet = workbook.createSheet("Người dùng");
         
+        // Title with period
+        Row titleRow = sheet.createRow(0);
+        Cell titleCell = titleRow.createCell(0);
+        titleCell.setCellValue("DANH SÁCH NGƯỜI DÙNG");
+        Font titleFont = workbook.createFont();
+        titleFont.setBold(true);
+        titleFont.setFontHeightInPoints((short) 14);
+        CellStyle titleStyle = workbook.createCellStyle();
+        titleStyle.setFont(titleFont);
+        titleCell.setCellStyle(titleStyle);
+        
+        Row periodRow = sheet.createRow(1);
+        Cell periodCell = periodRow.createCell(0);
+        periodCell.setCellValue("Tổng số người dùng trong hệ thống (User không có thông tin ngày tạo)");
+        
+        // Empty row
+        sheet.createRow(2);
+        
         // Header
-        Row headerRow = sheet.createRow(0);
-        String[] headers = {"ID", "Email", "Họ tên", "Số điện thoại", "Vai trò", "Trạng thái"};
+        Row headerRow = sheet.createRow(3);
+        String[] headers = {"STT", "ID", "Email", "Họ tên", "Số điện thoại", "Vai trò", "Trạng thái"};
         for (int i = 0; i < headers.length; i++) {
             Cell cell = headerRow.createCell(i);
             cell.setCellValue(headers[i]);
             cell.setCellStyle(headerStyle);
-            sheet.setColumnWidth(i, 4000);
         }
         
-        // Data - lấy tất cả users (không có createdAt để filter)
+        // Set column widths
+        sheet.setColumnWidth(0, 2000);  // STT
+        sheet.setColumnWidth(1, 2500);  // ID
+        sheet.setColumnWidth(2, 7000);  // Email
+        sheet.setColumnWidth(3, 6000);  // Họ tên
+        sheet.setColumnWidth(4, 4000);  // SĐT
+        sheet.setColumnWidth(5, 4000);  // Vai trò
+        sheet.setColumnWidth(6, 4000);  // Trạng thái
+        
+        // Data - lấy tất cả users (User không có createdAt để filter theo thời gian)
         List<User> users = userRepository.findAll();
         
-        int rowNum = 1;
+        int rowNum = 4;
+        int stt = 1;
         for (User user : users) {
             Row row = sheet.createRow(rowNum++);
             
             Cell cell0 = row.createCell(0);
-            cell0.setCellValue(user.getId());
+            cell0.setCellValue(stt++);
             cell0.setCellStyle(dataStyle);
             
             Cell cell1 = row.createCell(1);
-            cell1.setCellValue(user.getEmail() != null ? user.getEmail() : "");
+            cell1.setCellValue(user.getId());
             cell1.setCellStyle(dataStyle);
             
             Cell cell2 = row.createCell(2);
-            cell2.setCellValue(user.getFullName() != null ? user.getFullName() : "");
+            cell2.setCellValue(user.getEmail() != null ? user.getEmail() : "");
             cell2.setCellStyle(dataStyle);
             
             Cell cell3 = row.createCell(3);
-            cell3.setCellValue(user.getPhone() != null ? user.getPhone() : "");
+            cell3.setCellValue(user.getFullName() != null ? user.getFullName() : "");
             cell3.setCellStyle(dataStyle);
             
             Cell cell4 = row.createCell(4);
-            cell4.setCellValue(user.getRole() != null ? user.getRole().getName() : "");
+            cell4.setCellValue(user.getPhone() != null ? user.getPhone() : "");
             cell4.setCellStyle(dataStyle);
             
             Cell cell5 = row.createCell(5);
-            cell5.setCellValue(user.isActive() ? "Hoạt động" : "Không hoạt động");
+            cell5.setCellValue(user.getRole() != null ? user.getRole().getName() : "");
             cell5.setCellStyle(dataStyle);
+            
+            Cell cell6 = row.createCell(6);
+            cell6.setCellValue(user.isActive() ? "Hoạt động" : "Không hoạt động");
+            cell6.setCellStyle(dataStyle);
         }
+        
+        // Summary row
+        Row summaryRow = sheet.createRow(rowNum + 1);
+        Cell summaryCell = summaryRow.createCell(0);
+        summaryCell.setCellValue("Tổng số người dùng: " + users.size());
+        Font boldFont = workbook.createFont();
+        boldFont.setBold(true);
+        CellStyle boldStyle = workbook.createCellStyle();
+        boldStyle.setFont(boldFont);
+        summaryCell.setCellStyle(boldStyle);
     }
     
     private void createOrdersSheet(Workbook workbook, CellStyle headerStyle, CellStyle dataStyle,
                                    LocalDateTime startDate, LocalDateTime endDate) {
         Sheet sheet = workbook.createSheet("Đơn hàng");
         
+        // Title with period
+        Row titleRow = sheet.createRow(0);
+        Cell titleCell = titleRow.createCell(0);
+        titleCell.setCellValue("DANH SÁCH ĐỖN HÀNG");
+        Font titleFont = workbook.createFont();
+        titleFont.setBold(true);
+        titleFont.setFontHeightInPoints((short) 14);
+        CellStyle titleStyle = workbook.createCellStyle();
+        titleStyle.setFont(titleFont);
+        titleCell.setCellStyle(titleStyle);
+        
+        Row periodRow = sheet.createRow(1);
+        Cell periodCell = periodRow.createCell(0);
+        periodCell.setCellValue("Từ ngày " + startDate.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + 
+                " đến " + endDate.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        
+        // Empty row
+        sheet.createRow(2);
+        
         // Header
-        Row headerRow = sheet.createRow(0);
-        String[] headers = {"ID", "Khách hàng", "Email", "Tổng tiền", "Trạng thái", "Ngày tạo"};
+        Row headerRow = sheet.createRow(3);
+        String[] headers = {"STT", "ID", "Khách hàng", "Email", "Tổng tiền", "Trạng thái", "Ngày tạo"};
         for (int i = 0; i < headers.length; i++) {
             Cell cell = headerRow.createCell(i);
             cell.setCellValue(headers[i]);
             cell.setCellStyle(headerStyle);
-            sheet.setColumnWidth(i, 4000);
         }
+        
+        // Set column widths
+        sheet.setColumnWidth(0, 2000);  // STT
+        sheet.setColumnWidth(1, 2500);  // ID
+        sheet.setColumnWidth(2, 6000);  // Khách hàng
+        sheet.setColumnWidth(3, 7000);  // Email
+        sheet.setColumnWidth(4, 4000);  // Tổng tiền
+        sheet.setColumnWidth(5, 4000);  // Trạng thái
+        sheet.setColumnWidth(6, 4000);  // Ngày tạo
         
         // Data - filter by LocalDate range
         LocalDate startLocalDate = startDate.toLocalDate();
@@ -371,57 +436,109 @@ public class AdminDashboardApiController {
                         o.getCreatedAt().isBefore(endLocalDate))
                 .collect(Collectors.toList());
         
-        int rowNum = 1;
+        int rowNum = 4;
+        int stt = 1;
+        double totalAmount = 0;
+        
         for (Order order : orders) {
             Row row = sheet.createRow(rowNum++);
             
             Cell cell0 = row.createCell(0);
-            cell0.setCellValue(order.getId());
+            cell0.setCellValue(stt++);
             cell0.setCellStyle(dataStyle);
             
             Cell cell1 = row.createCell(1);
-            cell1.setCellValue(order.getUser() != null && order.getUser().getFullName() != null ? 
-                    order.getUser().getFullName() : "");
+            cell1.setCellValue(order.getId());
             cell1.setCellStyle(dataStyle);
             
             Cell cell2 = row.createCell(2);
-            cell2.setCellValue(order.getUser() != null && order.getUser().getEmail() != null ? 
-                    order.getUser().getEmail() : "");
+            cell2.setCellValue(order.getUser() != null && order.getUser().getFullName() != null ? 
+                    order.getUser().getFullName() : "");
             cell2.setCellStyle(dataStyle);
             
             Cell cell3 = row.createCell(3);
-            cell3.setCellValue(String.format("%,d", order.getTotalAmount()) + "₫");
+            cell3.setCellValue(order.getUser() != null && order.getUser().getEmail() != null ? 
+                    order.getUser().getEmail() : "");
             cell3.setCellStyle(dataStyle);
             
             Cell cell4 = row.createCell(4);
-            String status = "";
-            if (order.getOrderStatus() == OrderStatus.PENDING_CONFIRM) status = "Chờ xác nhận";
-            else if (order.getOrderStatus() == OrderStatus.PENDING_PAYMENT) status = "Chờ thanh toán";
-            else if (order.getOrderStatus() == OrderStatus.PAID) status = "Đã thanh toán";
-            else if (order.getOrderStatus() == OrderStatus.CANCELED) status = "Đã hủy";
-            cell4.setCellValue(status);
+            cell4.setCellValue(String.format("%,d", Integer.valueOf(order.getTotalAmount())) + "₫");
             cell4.setCellStyle(dataStyle);
             
             Cell cell5 = row.createCell(5);
-            cell5.setCellValue(order.getCreatedAt() != null ? 
-                    order.getCreatedAt().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) : "");
+            String status = "";
+            if (order.getOrderStatus() == OrderStatus.PENDING_CONFIRM) status = "Chờ xác nhận";
+            else if (order.getOrderStatus() == OrderStatus.PENDING_PAYMENT) status = "Chờ thanh toán";
+            else if (order.getOrderStatus() == OrderStatus.PAID) {
+                status = "Đã thanh toán";
+                totalAmount += order.getTotalAmount();
+            }
+            else if (order.getOrderStatus() == OrderStatus.CANCELED) status = "Đã hủy";
+            cell5.setCellValue(status);
             cell5.setCellStyle(dataStyle);
+            
+            Cell cell6 = row.createCell(6);
+            cell6.setCellValue(order.getCreatedAt() != null ? 
+                    order.getCreatedAt().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) : "");
+            cell6.setCellStyle(dataStyle);
         }
+        
+        // Summary rows
+        Row summaryRow1 = sheet.createRow(rowNum + 1);
+        Cell summaryCell1 = summaryRow1.createCell(0);
+        summaryCell1.setCellValue("Tổng số đơn hàng: " + orders.size());
+        Font boldFont = workbook.createFont();
+        boldFont.setBold(true);
+        CellStyle boldStyle = workbook.createCellStyle();
+        boldStyle.setFont(boldFont);
+        summaryCell1.setCellStyle(boldStyle);
+        
+        Row summaryRow2 = sheet.createRow(rowNum + 2);
+        Cell summaryCell2 = summaryRow2.createCell(0);
+        summaryCell2.setCellValue("Tổng doanh thu (đơn đã thanh toán): " + String.format("%,d", (int) totalAmount) + "₫");
+        summaryCell2.setCellStyle(boldStyle);
     }
     
     private void createProductsSheet(Workbook workbook, CellStyle headerStyle, CellStyle dataStyle,
                                      LocalDateTime startDate, LocalDateTime endDate) {
         Sheet sheet = workbook.createSheet("Sản phẩm");
         
+        // Title with period
+        Row titleRow = sheet.createRow(0);
+        Cell titleCell = titleRow.createCell(0);
+        titleCell.setCellValue("DANH SÁCH SẢN PHẨM");
+        Font titleFont = workbook.createFont();
+        titleFont.setBold(true);
+        titleFont.setFontHeightInPoints((short) 14);
+        CellStyle titleStyle = workbook.createCellStyle();
+        titleStyle.setFont(titleFont);
+        titleCell.setCellStyle(titleStyle);
+        
+        Row periodRow = sheet.createRow(1);
+        Cell periodCell = periodRow.createCell(0);
+        periodCell.setCellValue("Từ ngày " + startDate.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + 
+                " đến " + endDate.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        
+        // Empty row
+        sheet.createRow(2);
+        
         // Header
-        Row headerRow = sheet.createRow(0);
-        String[] headers = {"ID", "Tên sản phẩm", "Giá", "Trạng thái", "Shop", "Ngày tạo"};
+        Row headerRow = sheet.createRow(3);
+        String[] headers = {"STT", "ID", "Tên sản phẩm", "Giá", "Trạng thái", "Shop", "Ngày tạo"};
         for (int i = 0; i < headers.length; i++) {
             Cell cell = headerRow.createCell(i);
             cell.setCellValue(headers[i]);
             cell.setCellStyle(headerStyle);
-            sheet.setColumnWidth(i, 5000);
         }
+        
+        // Set column widths
+        sheet.setColumnWidth(0, 2000);  // STT
+        sheet.setColumnWidth(1, 2500);  // ID
+        sheet.setColumnWidth(2, 8000);  // Tên sản phẩm
+        sheet.setColumnWidth(3, 4000);  // Giá
+        sheet.setColumnWidth(4, 4000);  // Trạng thái
+        sheet.setColumnWidth(5, 5000);  // Shop
+        sheet.setColumnWidth(6, 5000);  // Ngày tạo
         
         // Data - filter by LocalDateTime range
         List<Product> products = productRepository.findAll().stream()
@@ -430,37 +547,69 @@ public class AdminDashboardApiController {
                         p.getCreatedAt().isBefore(endDate))
                 .collect(Collectors.toList());
         
-        int rowNum = 1;
+        int rowNum = 4;
+        int stt = 1;
+        int activeCount = 0;
+        
         for (Product product : products) {
             Row row = sheet.createRow(rowNum++);
             
             Cell cell0 = row.createCell(0);
-            cell0.setCellValue(product.getId());
+            cell0.setCellValue(stt++);
             cell0.setCellStyle(dataStyle);
             
             Cell cell1 = row.createCell(1);
-            cell1.setCellValue(product.getName() != null ? product.getName() : "");
+            cell1.setCellValue(product.getId());
             cell1.setCellStyle(dataStyle);
             
             Cell cell2 = row.createCell(2);
-            cell2.setCellValue(String.format("%,d", product.getPrice()) + "₫");
+            cell2.setCellValue(product.getName() != null ? product.getName() : "");
             cell2.setCellStyle(dataStyle);
             
             Cell cell3 = row.createCell(3);
-            cell3.setCellValue(product.getStatus() != null ? 
-                    (product.getStatus().toString().equals("ACTIVE") ? "Hoạt động" : "Không hoạt động") : "");
+            if (product.getPrice() != null) {
+                cell3.setCellValue(String.format("%,.0f", product.getPrice()) + "₫");
+            } else {
+                cell3.setCellValue("0₫");
+            }
             cell3.setCellStyle(dataStyle);
             
             Cell cell4 = row.createCell(4);
-            cell4.setCellValue(product.getShop() != null && product.getShop().getDisplayName() != null ? 
-                    product.getShop().getDisplayName() : "");
+            String statusText = "";
+            if (product.getStatus() != null) {
+                statusText = product.getStatus().toString().equals("ACTIVE") ? "Hoạt động" : "Không hoạt động";
+                if (product.getStatus().toString().equals("ACTIVE")) {
+                    activeCount++;
+                }
+            }
+            cell4.setCellValue(statusText);
             cell4.setCellStyle(dataStyle);
             
             Cell cell5 = row.createCell(5);
-            cell5.setCellValue(product.getCreatedAt() != null ? 
-                    product.getCreatedAt().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")) : "");
+            cell5.setCellValue(product.getShop() != null && product.getShop().getDisplayName() != null ? 
+                    product.getShop().getDisplayName() : "");
             cell5.setCellStyle(dataStyle);
+            
+            Cell cell6 = row.createCell(6);
+            cell6.setCellValue(product.getCreatedAt() != null ? 
+                    product.getCreatedAt().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")) : "");
+            cell6.setCellStyle(dataStyle);
         }
+        
+        // Summary rows
+        Row summaryRow1 = sheet.createRow(rowNum + 1);
+        Cell summaryCell1 = summaryRow1.createCell(0);
+        summaryCell1.setCellValue("Tổng số sản phẩm: " + products.size());
+        Font boldFont = workbook.createFont();
+        boldFont.setBold(true);
+        CellStyle boldStyle = workbook.createCellStyle();
+        boldStyle.setFont(boldFont);
+        summaryCell1.setCellStyle(boldStyle);
+        
+        Row summaryRow2 = sheet.createRow(rowNum + 2);
+        Cell summaryCell2 = summaryRow2.createCell(0);
+        summaryCell2.setCellValue("Sản phẩm đang hoạt động: " + activeCount);
+        summaryCell2.setCellStyle(boldStyle);
     }
     
     private void createSummarySheet(Workbook workbook, CellStyle headerStyle, CellStyle dataStyle,
@@ -489,8 +638,6 @@ public class AdminDashboardApiController {
         
         // Statistics
         List<User> allUsers = userRepository.findAll();
-        // User không có createdAt nên lấy tất cả
-        List<User> newUsers = allUsers;
         
         List<Order> allOrders = orderRepo.findAll();
         LocalDate startLocalDate = startDate.toLocalDate();
@@ -507,7 +654,7 @@ public class AdminDashboardApiController {
                 .mapToDouble(Order::getTotalAmount)
                 .sum();
         
-        List<Product> newProducts = productRepository.findAll().stream()
+        List<Product> periodProducts = productRepository.findAll().stream()
                 .filter(p -> p.getCreatedAt() != null && 
                         !p.getCreatedAt().isBefore(startDate) &&
                         p.getCreatedAt().isBefore(endDate))
@@ -526,22 +673,29 @@ public class AdminDashboardApiController {
         
         // Data rows
         addSummaryRow(sheet, rowNum++, "Tổng số người dùng", String.valueOf(allUsers.size()), dataStyle);
-        addSummaryRow(sheet, rowNum++, "Người dùng mới", String.valueOf(newUsers.size()), dataStyle);
         addSummaryRow(sheet, rowNum++, "Người dùng hoạt động", 
                 String.valueOf(allUsers.stream().filter(User::isActive).count()), dataStyle);
         
         sheet.createRow(rowNum++); // Empty row
         
-        addSummaryRow(sheet, rowNum++, "Tổng số đơn hàng", String.valueOf(allOrders.size()), dataStyle);
+        addSummaryRow(sheet, rowNum++, "Tổng số đơn hàng (toàn hệ thống)", String.valueOf(allOrders.size()), dataStyle);
         addSummaryRow(sheet, rowNum++, "Đơn hàng trong kỳ", String.valueOf(periodOrders.size()), dataStyle);
-        addSummaryRow(sheet, rowNum++, "Đơn hàng đã thanh toán", 
+        addSummaryRow(sheet, rowNum++, "Đơn hàng đã thanh toán (trong kỳ)", 
                 String.valueOf(periodOrders.stream().filter(o -> o.getOrderStatus() == OrderStatus.PAID).count()), dataStyle);
+        addSummaryRow(sheet, rowNum++, "Đơn hàng chờ xử lý (trong kỳ)", 
+                String.valueOf(periodOrders.stream().filter(o -> o.getOrderStatus() == OrderStatus.PENDING_CONFIRM 
+                        || o.getOrderStatus() == OrderStatus.PENDING_PAYMENT).count()), dataStyle);
+        addSummaryRow(sheet, rowNum++, "Đơn hàng đã hủy (trong kỳ)", 
+                String.valueOf(periodOrders.stream().filter(o -> o.getOrderStatus() == OrderStatus.CANCELED).count()), dataStyle);
         addSummaryRow(sheet, rowNum++, "Doanh thu trong kỳ", String.format("%,.0f", totalRevenue) + "₫", dataStyle);
         
         sheet.createRow(rowNum++); // Empty row
         
-        addSummaryRow(sheet, rowNum++, "Tổng số sản phẩm", String.valueOf(productRepository.count()), dataStyle);
-        addSummaryRow(sheet, rowNum++, "Sản phẩm mới", String.valueOf(newProducts.size()), dataStyle);
+        addSummaryRow(sheet, rowNum++, "Tổng số sản phẩm (toàn hệ thống)", String.valueOf(productRepository.count()), dataStyle);
+        addSummaryRow(sheet, rowNum++, "Sản phẩm mới trong kỳ", String.valueOf(periodProducts.size()), dataStyle);
+        addSummaryRow(sheet, rowNum++, "Sản phẩm hoạt động trong kỳ", 
+                String.valueOf(periodProducts.stream().filter(p -> p.getStatus() != null 
+                        && p.getStatus().toString().equals("ACTIVE")).count()), dataStyle);
         
         // Set column width
         sheet.setColumnWidth(0, 8000);
