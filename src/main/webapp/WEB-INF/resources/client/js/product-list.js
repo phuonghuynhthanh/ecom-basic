@@ -39,24 +39,16 @@ function initQuickAddToCart() {
       window
         .safeAddToCart(this.action, new FormData(this))
         .then((response) => {
-          if (response.ok) {
-            showNotification("✓ Đã thêm vào giỏ hàng!", "success");
-            updateCartCount();
+          // Success! Either response.ok or we got redirected to cart/product page
+          showNotification("✓ Đã thêm vào giỏ hàng!", "success");
+          updateCartCount();
 
-            // Animate button
-            submitBtn.innerHTML = '<i class="fas fa-check"></i>';
-            setTimeout(() => {
-              submitBtn.innerHTML = originalText;
-              submitBtn.disabled = false;
-            }, 1500);
-          } else {
-            showNotification(
-              "Vui lòng đăng nhập trước khi thêm sản phẩm vào giở hàng!",
-              "warning"
-            );
+          // Animate button
+          submitBtn.innerHTML = '<i class="fas fa-check"></i>';
+          setTimeout(() => {
             submitBtn.innerHTML = originalText;
             submitBtn.disabled = false;
-          }
+          }, 1500);
         })
         .catch((error) => {
           console.error("Error:", error);
@@ -64,10 +56,7 @@ function initQuickAddToCart() {
           // If authentication required, auth-utils.js already handles redirect
           // For other errors, show notification and reset button
           if (error.message !== "AUTHENTICATION_REQUIRED") {
-            showNotification(
-              "Vui lòng đăng nhập trước khi thêm sản phẩm vào giở hàng!",
-              "warning"
-            );
+            showNotification("Có lỗi xảy ra. Vui lòng thử lại!", "error");
             submitBtn.innerHTML = originalText;
             submitBtn.disabled = false;
           }
