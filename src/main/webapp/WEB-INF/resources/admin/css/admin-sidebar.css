@@ -385,7 +385,44 @@
 /* ===== USER ACTIONS ===== */
 .user-actions {
   display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.home-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  background: linear-gradient(135deg, #5b9bd5 0%, #4a90e2 100%);
+  border: 1px solid rgba(74, 144, 226, 0.3);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--admin-transition);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  width: 100%;
   justify-content: center;
+  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.2);
+}
+
+.home-btn:hover {
+  background: linear-gradient(135deg, #4a90e2 0%, #3b7bc7 100%);
+  color: white;
+  border-color: rgba(74, 144, 226, 0.5);
+  transform: translateY(-1px);
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+}
+
+.home-btn i {
+  font-size: var(--font-size-sm);
+}
+
+.home-btn span {
+  font-weight: var(--font-weight-semibold);
 }
 
 .logout-btn {

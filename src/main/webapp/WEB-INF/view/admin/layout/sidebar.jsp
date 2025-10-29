@@ -85,11 +85,19 @@
                 <div class="user-profile">
                     <div class="user-avatar">
                         <c:choose>
-                            <c:when test="${not empty sessionScope.user}">
-                                ${sessionScope.user.firstName.substring(0,1).toUpperCase()}${sessionScope.user.lastName.substring(0,1).toUpperCase()}
+                            <c:when test="${not empty sessionScope.avatar}">
+                                <img src="<c:url value='/images/${sessionScope.avatar}' />" alt="Avatar"
+                                    style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
                             </c:when>
                             <c:otherwise>
-                                AD
+                                <c:choose>
+                                    <c:when test="${not empty sessionScope.fullName}">
+                                        ${sessionScope.fullName.substring(0,1).toUpperCase()}
+                                    </c:when>
+                                    <c:otherwise>
+                                        S
+                                    </c:otherwise>
+                                </c:choose>
                             </c:otherwise>
                         </c:choose>
                     </div>
@@ -114,6 +122,10 @@
 
                 <!-- User Actions -->
                 <div class="user-actions">
+                    <a href="<c:url value='/'/>" class="home-btn" title="Về trang chủ">
+                        <i class="fas fa-home"></i>
+                        <span>Trang chủ</span>
+                    </a>
                     <a href="<c:url value='/logout'/>" class="logout-btn" title="Đăng xuất">
                         <i class="fas fa-sign-out-alt"></i>
                         <span>Đăng xuất</span>
