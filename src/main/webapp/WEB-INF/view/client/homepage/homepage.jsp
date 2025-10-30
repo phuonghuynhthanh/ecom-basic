@@ -60,9 +60,9 @@
                                             <i class="fas fa-shopping-cart me-2"></i>
                                             Mua sắm ngay
                                         </a>
-                                        <a href="#categories" class="btn btn-outline-primary btn-lg">
+                                        <a href="#shopTop" class="btn btn-outline-primary btn-lg">
                                             <i class="fas fa-list me-2"></i>
-                                            Danh mục sản phẩm
+                                            Shop nổi bật
                                         </a>
                                     </div>
                                 </div>
@@ -118,7 +118,7 @@
                 </section>
 
                 <!-- Top Shops Section -->
-                <section class="top-shops-section">
+                <section id="shopTop" class="top-shops-section">
                     <div class="container">
                         <div class="section-header text-center">
                             <div class="shop-badge">
