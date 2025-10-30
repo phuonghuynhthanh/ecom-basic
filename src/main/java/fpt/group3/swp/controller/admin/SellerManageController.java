@@ -146,7 +146,45 @@ public class SellerManageController {
     @GetMapping("/admin/seller/requests")
     public String listPending(Model model) {
         List<Shop> pending = shopRepo.findAllByVerifyStatus(VerifyStatus.PENDING);
+        
+        // Tính số lượng yêu cầu
+        long totalPending = pending.size();
+        
+        // Tính thời gian chờ trung bình (từ createdAt đến hiện tại)
+        double avgWaitingDays = 0.0;
+        if (!pending.isEmpty()) {
+            long totalDays = 0;
+            java.time.LocalDate now = java.time.LocalDate.now();
+            for (Shop s : pending) {
+                if (s.getCreatedAt() != null) {
+                    totalDays += java.time.temporal.ChronoUnit.DAYS.between(s.getCreatedAt(), now);
+                }
+            }
+            avgWaitingDays = (double) totalDays / pending.size();
+        }
+        
+        // Đếm số shop đã duyệt hôm nay
+        java.time.LocalDate today = java.time.LocalDate.now();
+        java.time.LocalDateTime startOfDay = today.atStartOfDay();
+        
+        long approvedToday = shopRepo.findAll().stream()
+            .filter(s -> s.getVerifyStatus() == VerifyStatus.APPROVED 
+                      && s.getVerifiedAt() != null 
+                      && !s.getVerifiedAt().isBefore(startOfDay))
+            .count();
+        
+        // Đếm số shop đã từ chối hôm nay
+        long rejectedToday = shopRepo.findAll().stream()
+            .filter(s -> s.getVerifyStatus() == VerifyStatus.REJECTED 
+                      && s.getVerifiedAt() != null 
+                      && !s.getVerifiedAt().isBefore(startOfDay))
+            .count();
+        
         model.addAttribute("pending", pending);
+        model.addAttribute("totalPending", totalPending);
+        model.addAttribute("avgWaitingDays", String.format("%.1f", avgWaitingDays));
+        model.addAttribute("approvedToday", approvedToday);
+        model.addAttribute("rejectedToday", rejectedToday);
         model.addAttribute("pageTitle", "Duyệt yêu cầu Seller");
         model.addAttribute("pageDescription", "Quản lý và xét duyệt các yêu cầu đăng ký bán hàng");
         model.addAttribute("contentPage", "/WEB-INF/view/admin/seller/seller-requests-content.jsp");

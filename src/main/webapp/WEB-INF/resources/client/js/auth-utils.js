@@ -10,17 +10,15 @@
  * @returns {Promise} - Promise that resolves with response or rejects with auth error
  */
 window.authFetch = function (url, options = {}) {
-  // Set redirect to manual to catch redirects
-  options.redirect = "manual";
+  // Don't set redirect to manual - let it follow redirects
+  // We'll check the final URL to determine if it's a login redirect
 
   return fetch(url, options).then((response) => {
-    // Check if user is redirected to login (302 redirect)
-    if (response.type === "opaqueredirect" || response.status === 302) {
-      // Check if it's likely a login redirect
-      const locationHeader = response.headers.get("Location");
-      if (locationHeader && locationHeader.includes("/login")) {
-        throw new Error("AUTHENTICATION_REQUIRED");
-      }
+    // Check if we got redirected to login page
+    const finalUrl = response.url || window.location.href;
+
+    if (finalUrl.includes("/login")) {
+      throw new Error("AUTHENTICATION_REQUIRED");
     }
 
     return response;

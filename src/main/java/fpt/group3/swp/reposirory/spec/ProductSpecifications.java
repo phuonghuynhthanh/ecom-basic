@@ -61,29 +61,21 @@ public class ProductSpecifications {
         if (minRating == null || minRating <= 0)
             return null;
         return (root, query, cb) -> {
-            // average rating
-            Subquery<Double> avgSub = query.subquery(Double.class);
-            Root<ProductReview> pr1 = avgSub.from(ProductReview.class);
-            avgSub.select(cb.avg(pr1.get("rating")));
-            avgSub.where(
-                    cb.equal(pr1.get("product"), root),
-                    cb.isFalse(pr1.get("isDeleted")),
-                    cb.isTrue(pr1.get("isVisible"))
+            // Subquery để tính average rating
+            Subquery<Double> avgRatingSub = query.subquery(Double.class);
+            Root<ProductReview> avgRoot = avgRatingSub.from(ProductReview.class);
+            avgRatingSub.select(cb.avg(avgRoot.get("rating")));
+            avgRatingSub.where(
+                    cb.equal(avgRoot.get("product"), root),
+                    cb.isFalse(avgRoot.get("isDeleted")),
+                    cb.isTrue(avgRoot.get("isVisible"))
             );
 
-            // review count
-            Subquery<Long> cntSub = query.subquery(Long.class);
-            Root<ProductReview> pr2 = cntSub.from(ProductReview.class);
-            cntSub.select(cb.count(pr2));
-            cntSub.where(
-                    cb.equal(pr2.get("product"), root),
-                    cb.isFalse(pr2.get("isDeleted")),
-                    cb.isTrue(pr2.get("isVisible"))
-            );
-
-            return cb.or(
-                    cb.greaterThanOrEqualTo(avgSub, minRating.doubleValue()),
-                    includeUnrated ? cb.equal(cntSub, 0L) : cb.disjunction()
+            // Đơn giản: Lấy sản phẩm có average rating >= minRating
+            // COALESCE xử lý NULL: sản phẩm chưa có review sẽ có rating = 0
+            return cb.greaterThanOrEqualTo(
+                    cb.coalesce(avgRatingSub, 0.0), 
+                    minRating.doubleValue()
             );
         };
     }

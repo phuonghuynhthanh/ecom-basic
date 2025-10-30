@@ -268,24 +268,17 @@ function initAddToCart() {
           const loadingOverlay = document.querySelector(".loading-overlay");
           if (loadingOverlay) loadingOverlay.remove();
 
-          if (response.ok) {
-            // Show success notification
-            showNotification("✓ Đã thêm sản phẩm vào giỏ hàng!", "success");
+          // Success! Either response.ok or we got redirected to cart/product page
+          showNotification("✓ Đã thêm sản phẩm vào giỏ hàng!", "success");
 
-            // Add animation to button
-            this.style.transform = "scale(0.95)";
-            setTimeout(() => {
-              this.style.transform = "scale(1)";
-            }, 100);
+          // Add animation to button
+          addToCartBtn.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            addToCartBtn.style.transform = "scale(1)";
+          }, 100);
 
-            // Optional: Update cart count in header if exists
-            updateCartCount();
-          } else {
-            showNotification(
-              "Vui lòng đăng nhập trước khi thêm sản phẩm vào giỏ hàng!",
-              "warning"
-            );
-          }
+          // Optional: Update cart count in header if exists
+          updateCartCount();
         })
         .catch((error) => {
           const loadingOverlay = document.querySelector(".loading-overlay");
