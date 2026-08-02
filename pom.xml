@@ -8,11 +8,12 @@
         <version>3.5.5</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>fpt.group3</groupId>
-    <artifactId>SWP</artifactId>
+    <groupId>com.shopswp</groupId>
+    <artifactId>shopswp</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>SWP</name>
-    <description>SWP</description>
+    <packaging>war</packaging>
+    <name>ShopSWP</name>
+    <description>Multi-vendor e-commerce platform</description>
     <url/>
     <licenses>
         <license/>

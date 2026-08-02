@@ -9,7 +9,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="context-path" content="${pageContext.request.contextPath}">
-    <title>Thanh toán - SWP Shop</title>
+    <title>Thanh toán - ShopSWP</title>
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -314,7 +314,7 @@
 
                             <div style="margin-top: 16px; padding: 12px; background: var(--shopee-orange-light); border-radius: 6px; font-size: 13px; color: var(--text-secondary);">
                                 <i class="fas fa-shield-alt" style="color: var(--shopee-primary);"></i>
-                                Đơn hàng của bạn được bảo vệ bởi SWP Shop
+                                Đơn hàng của bạn được bảo vệ bởi ShopSWP
                             </div>
                         </div>
                     </div>

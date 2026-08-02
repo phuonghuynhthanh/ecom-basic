@@ -8,7 +8,7 @@
             <head>
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>Chi tiết đơn hàng #${order.id} - SWP Shop</title>
+                <title>Chi tiết đơn hàng #${order.id} - ShopSWP</title>
 
                 <!-- Font Awesome -->
                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -35,7 +35,7 @@
                                 <i class="fas fa-check-circle"></i>
                             </div>
                             <h2 class="success-banner-title">Đặt hàng thành công!</h2>
-                            <p class="success-banner-subtitle">Cảm ơn bạn đã tin tưởng mua sắm tại SWP Shop</p>
+                            <p class="success-banner-subtitle">Cảm ơn bạn đã tin tưởng mua sắm tại ShopSWP</p>
                         </div>
 
                         <!-- Main Layout -->
@@ -254,7 +254,7 @@
                                             <div class="security-text">
                                                 <i class="fas fa-shield-alt"></i>
                                                 <strong>Thanh toán an toàn</strong>
-                                                Được bảo vệ bởi SWP Shop
+                                                Được bảo vệ bởi ShopSWP
                                             </div>
                                         </div>
                                     </div>

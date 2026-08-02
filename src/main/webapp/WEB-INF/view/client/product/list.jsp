@@ -8,7 +8,7 @@
                 <head>
                     <meta charset="UTF-8">
                     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                    <title>Danh sách sản phẩm - SWP Shop</title>
+                    <title>Danh sách sản phẩm - ShopSWP</title>
 
                     <!-- Font Awesome -->
                     <link rel="stylesheet"

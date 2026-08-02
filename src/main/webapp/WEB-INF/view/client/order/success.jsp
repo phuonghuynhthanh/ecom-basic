@@ -7,7 +7,7 @@
             <head>
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>Đặt hàng thành công - SWP Shop</title>
+                <title>Đặt hàng thành công - ShopSWP</title>
 
                 <!-- Font Awesome -->
                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -35,7 +35,7 @@
 
                         <!-- Message -->
                         <p class="result-message">
-                            Cảm ơn bạn đã tin tưởng và mua sắm tại SWP Shop.<br>
+                            Cảm ơn bạn đã tin tưởng và mua sắm tại ShopSWP.<br>
                             Đơn hàng của bạn đã được ghi nhận và đang được xử lý.
                         </p>
 
