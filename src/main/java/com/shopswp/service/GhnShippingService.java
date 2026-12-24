@@ -31,6 +31,7 @@ public class GhnShippingService {
     private final CartDetailRepo cartDetailRepo;
     private final ProductRepository productRepo;
     private final ShopRepository shopRepo;
+    private final ShippingService shippingService;
 
     @Value("${shipping.fixed.weightGram:500}")   private int fixedWeight;   // gram
     @Value("${shipping.fixed.lengthCm:20}")      private int fixedLength;   // cm
@@ -75,7 +76,8 @@ public class GhnShippingService {
         Map<Long, Shop> shops = shopRepo.findAllById(shopIds).stream()
                 .collect(Collectors.toMap(Shop::getId, s -> s));
 
-        Integer serviceId = pickFirstAvailableService(props.getFixedFromDistrictId(), req.getToDistrictId());
+        boolean live = props.isConfigured();
+        Integer serviceId = live ? pickFirstAvailableService(props.getFixedFromDistrictId(), req.getToDistrictId()) : Integer.valueOf(0);
         if (serviceId == null) {
             log.warn("[GHN] Không có service từ {} -> {}", props.getFixedFromDistrictId(), req.getToDistrictId());
             FeeCalcResponse r = new FeeCalcResponse();
@@ -87,7 +89,7 @@ public class GhnShippingService {
         for (Long shopId : shopIds) {
             int insuranceValue = useInsurance ? insuranceValueDefault : 0;
 
-            int fee = requestGhnFee(
+            int fee = !live ? shippingService.calcShopShippingFee(1) : requestGhnFee(
                     serviceId,
                     props.getFixedFromDistrictId(),
                     req.getToDistrictId(),
