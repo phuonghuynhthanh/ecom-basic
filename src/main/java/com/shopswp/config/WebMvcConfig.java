@@ -1,5 +1,8 @@
 package com.shopswp.config;
 
+import java.nio.file.Path;
+
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.ViewResolver;
@@ -17,6 +20,8 @@ import org.springframework.web.servlet.view.JstlView;
 @RequiredArgsConstructor
 public class WebMvcConfig implements WebMvcConfigurer {
     
+    @Value("${app.upload-dir:uploads}")
+    private String uploadDir;
     private final AdminInterceptor adminInterceptor;
     private final CartCountInterceptor cartCountInterceptor;
 
@@ -48,6 +53,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
         registry.addResourceHandler("/css/**").addResourceLocations("/resources/css/");
         registry.addResourceHandler("/js/**").addResourceLocations("/resources/js/");
         registry.addResourceHandler("/resources/**").addResourceLocations("/WEB-INF/resources/");
-        registry.addResourceHandler("/images/**").addResourceLocations("/resources/images/");
+        registry.addResourceHandler("/images/**")
+                .addResourceLocations("file:" + Path.of(uploadDir).toAbsolutePath() + "/", "/resources/images/");
     }
 }

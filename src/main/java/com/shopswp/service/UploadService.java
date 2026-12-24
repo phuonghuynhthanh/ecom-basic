@@ -6,14 +6,15 @@ import java.nio.file.*;
 import java.util.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import jakarta.servlet.ServletContext;
+import org.springframework.beans.factory.annotation.Value;
 
 @Service
 public class UploadService {
-    private final ServletContext servletContext;
+    private final Path root;
 
-    public UploadService(ServletContext servletContext) {
-        this.servletContext = servletContext;
+    /** Lưu ngoài WAR để ảnh vẫn đọc được khi chạy bằng java -jar. */
+    public UploadService(@Value("${app.upload-dir:uploads}") String uploadDir) {
+        this.root = Path.of(uploadDir);
     }
 
     // Giữ nguyên để tương thích (single)
@@ -27,8 +28,7 @@ public class UploadService {
         List<String> saved = new ArrayList<>();
         if (files == null || files.length == 0) return saved;
 
-        String rootPath = this.servletContext.getRealPath("/resources/images");
-        Path dir = Paths.get(rootPath, targetFolder);
+        Path dir = root.resolve(targetFolder);
         try {
             Files.createDirectories(dir);
         } catch (IOException e) {
