@@ -772,16 +772,6 @@
   overflow: hidden;
 }
 
-.variant-group::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 4px;
-  height: 100%;
-  background: var(--seller-primary);
-}
-
 .variant-group:hover {
   border-color: var(--seller-primary);
   box-shadow: none;
@@ -1856,16 +1846,6 @@
   overflow: hidden;
 }
 
-.variant-section::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: #1f3fd1;
-}
-
 .info-card {
   display: flex;
   align-items: flex-start;
@@ -1878,16 +1858,6 @@
   position: relative;
   overflow: hidden;
   box-shadow: none;
-}
-
-.info-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 4px;
-  height: 100%;
-  background: #1f3fd1;
 }
 
 .info-card i {
@@ -1927,16 +1897,6 @@
   box-shadow: none;
   border: 2px solid #eaeefc;
   position: relative;
-}
-
-.variant-table-container::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: #1f3fd1;
 }
 
 .variant-table {

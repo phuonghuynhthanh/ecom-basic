@@ -1009,3 +1009,9 @@ a {
 .btn-outline-secondary {
   color: #4c5470;
 }
+
+/* Font Awesome miễn phí chỉ có đủ biểu tượng ở nét 900; quy tắc font-weight của menu từng làm vỡ thành ô vuông. */
+.fas,
+.fa-solid {
+  font-weight: 900 !important;
+}

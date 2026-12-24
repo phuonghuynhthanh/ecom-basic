@@ -642,8 +642,8 @@
 
 /* Primary Badge - Orange theme for active status */
 .badge.bg-success {
-  background: var(--shopee-primary) !important;
-  color: white !important;
+  background: #dcf2e6 !important;
+  color: #0f6b47 !important;
   border: none;
 }
 

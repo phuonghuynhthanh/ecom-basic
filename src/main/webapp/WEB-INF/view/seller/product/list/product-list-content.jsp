@@ -284,7 +284,7 @@
                             <td>
                                 <div class="d-flex gap-1">
                                     <a href="${pageContext.request.contextPath}/seller/products/${p.id}/edit"
-                                        class="btn btn-sm btn-outline-primary">
+                                        aria-label="Sửa sản phẩm ${p.id}" title="Sửa" class="btn btn-sm btn-outline-primary">
                                         <i class="fas fa-edit"></i>
                                     </a>
 
@@ -296,7 +296,7 @@
                                         </c:if>
                                         <input type="hidden" name="shopId" value="${shopId}" />
                                         <input type="hidden" name="showDeleted" value="${showDeleted}" />
-                                        <button type="submit" class="btn btn-sm btn-outline-warning">
+                                        <button aria-label="${p.status == 'ACTIVE' ? 'Tắt bán' : 'Mở bán'} sản phẩm ${p.id}" title="${p.status == 'ACTIVE' ? 'Tắt bán' : 'Mở bán'}" type="submit" class="btn btn-sm btn-outline-warning">
                                             <i class="fas fa-${p.status == 'ACTIVE' ? 'pause' : 'play'}"></i>
                                         </button>
                                     </form>
