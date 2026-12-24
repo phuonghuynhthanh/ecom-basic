@@ -96,7 +96,7 @@ function validatePriceInput(input, errorElement) {
 function showError(element, message) {
   element.textContent = message;
   element.style.display = "block";
-  element.style.color = "#dc3545";
+  element.style.color = "#b3261e";
 }
 
 function setupImageUpload() {

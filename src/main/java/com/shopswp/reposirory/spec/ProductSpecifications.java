@@ -23,7 +23,8 @@ public class ProductSpecifications {
         String likeRaw = "%" + q.trim() + "%";
         return (root, query, cb) -> cb.or(
                 cb.like(cb.coalesce(root.get("name"), ""), likeRaw),
-                cb.like(cb.coalesce(root.get("description"), ""), likeRaw));
+                cb.like(cb.coalesce(root.get("description"), ""), likeRaw),
+                cb.like(root.get("shop").get("displayName"), likeRaw));
     }
 
     public static Specification<Product> inCategories(List<Long> categoryIds) {

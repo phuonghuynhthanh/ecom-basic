@@ -19,7 +19,7 @@
 
             <body>
                 <!-- Confirmation Wrapper -->
-                <div class="confirmation-wrapper">
+                <div role="main" class="confirmation-wrapper">
                     <div class="confirmation-container">
                         <!-- Error Alert -->
                         <c:if test="${not empty error}">

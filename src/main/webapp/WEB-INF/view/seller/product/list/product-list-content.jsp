@@ -1,3 +1,4 @@
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@page contentType="text/html" pageEncoding="UTF-8" %>
     <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
@@ -55,13 +56,9 @@
                     <!-- View Toggle -->
                     <div class="view-toggle">
                         <button type="button" class="toggle-btn active" onclick="toggleView('grid')" id="gridViewBtn">
-                            <i class="fas fa-th-large"></i>
-                            Grid
-                        </button>
+                            <i class="fas fa-th-large"></i>Lưới</button>
                         <button type="button" class="toggle-btn" onclick="toggleView('table')" id="tableViewBtn">
-                            <i class="fas fa-list"></i>
-                            Table
-                        </button>
+                            <i class="fas fa-list"></i>Bảng</button>
                     </div>
                 </div>
             </div>
@@ -74,7 +71,7 @@
                         <div class="empty-icon">
                             <i class="fas fa-box-open"></i>
                         </div>
-                        <h3 class="empty-title">Chưa có sản phẩm nào</h3>
+                        <h2 class="h3 empty-title">Chưa có sản phẩm nào</h2>
                         <p class="empty-description">
                             Bắt đầu bán hàng bằng cách thêm sản phẩm đầu tiên của bạn
                         </p>
@@ -104,15 +101,15 @@
 
                                 <!-- Product Info -->
                                 <div class="product-info">
-                                    <h5 class="product-name">${p.name}</h5>
+                                    <h2 class="h5 product-name">${p.name}</h2>
 
                                     <div class="product-price">
                                         <c:choose>
                                             <c:when test="${p.hasVariants}">
-                                                ${p.priceMin}₫ - ${p.priceMax}₫
+                                                <fmt:formatNumber value="${p.priceMin}" pattern="#,##0"/>₫<c:if test="${p.priceMax > p.priceMin}"> - <fmt:formatNumber value="${p.priceMax}" pattern="#,##0"/>₫</c:if>
                                             </c:when>
                                             <c:otherwise>
-                                                ${p.price}₫
+                                                <fmt:formatNumber value="${p.price}" pattern="#,##0"/>₫
                                             </c:otherwise>
                                         </c:choose>
                                     </div>
@@ -219,7 +216,7 @@
 
         <!-- Table View -->
         <div class="product-table d-none" id="tableView">
-            <table class="table table-hover">
+            <div class="table-responsive" tabindex="0"><table class="table table-hover">
                 <thead>
                     <tr>
                         <th>ID</th>
@@ -258,10 +255,10 @@
                             <td>
                                 <c:choose>
                                     <c:when test="${p.hasVariants}">
-                                        <span class="text-primary fw-bold">${p.priceMin}₫ - ${p.priceMax}₫</span>
+                                        <span class="text-primary fw-bold"><fmt:formatNumber value="${p.priceMin}" pattern="#,##0"/>₫<c:if test="${p.priceMax > p.priceMin}"> - <fmt:formatNumber value="${p.priceMax}" pattern="#,##0"/>₫</c:if></span>
                                     </c:when>
                                     <c:otherwise>
-                                        <span class="text-primary fw-bold">${p.price}₫</span>
+                                        <span class="text-primary fw-bold"><fmt:formatNumber value="${p.price}" pattern="#,##0"/>₫</span>
                                     </c:otherwise>
                                 </c:choose>
                             </td>
@@ -308,7 +305,7 @@
                         </tr>
                     </c:forEach>
                 </tbody>
-            </table>
+            </table></div>
         </div>
         </c:otherwise>
         </c:choose>

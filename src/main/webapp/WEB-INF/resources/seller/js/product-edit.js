@@ -204,7 +204,7 @@ function initImagePreview() {
               img.style.maxWidth = "100px";
               img.style.maxHeight = "100px";
               img.style.margin = "5px";
-              img.style.border = "1px solid #ddd";
+              img.style.border = "1px solid #dfe3ee";
               img.style.borderRadius = "4px";
               previewContainer.appendChild(img);
             };
@@ -230,12 +230,12 @@ function showNotification(message, type = "info") {
         right: 20px;
         background: ${
           type === "success"
-            ? "#52c41a"
+            ? "#0f6b47"
             : type === "error"
-            ? "#ff4d4f"
+            ? "#b3261e"
             : type === "warning"
-            ? "#faad14"
-            : "#1890ff"
+            ? "#8a5a00"
+            : "#1f3fd1"
         };
         color: white;
         padding: 12px 20px;
@@ -294,7 +294,7 @@ function showTooltip(element, text) {
   tooltip.textContent = text;
   tooltip.style.cssText = `
         position: absolute;
-        background: #333;
+        background: #161b33;
         color: white;
         padding: 6px 10px;
         border-radius: 4px;
@@ -364,7 +364,7 @@ style.textContent = `
     }
     
     .new-variant-badge {
-        background: #52c41a;
+        background: #0f6b47;
         color: white;
         padding: 2px 8px;
         border-radius: 12px;

@@ -27,7 +27,7 @@
             </div>
             <div class="col-6 col-md-3">
                 <label class="form-label">Trạng thái duyệt</label>
-                <select class="form-select" name="verify">
+                <select class="form-select" name="verify" aria-label="Trạng thái duyệt">
                     <option value="">Tất cả</option>
                     <c:forEach var="vs" items="${verifyStatuses}">
                         <option value="${vs}" ${filterVerify == vs ? 'selected' : ''}>${vs}</option>
@@ -36,7 +36,7 @@
             </div>
             <div class="col-6 col-md-3">
                 <label class="form-label">Tài khoản</label>
-                <select class="form-select" name="userStatus">
+                <select class="form-select" name="userStatus" aria-label="Trạng thái tài khoản">
                     <option value="">Tất cả</option>
                     <c:forEach var="us" items="${userStatuses}">
                         <option value="${us}" ${filterUserStatus == us ? 'selected' : ''}>${us}</option>
@@ -45,7 +45,7 @@
             </div>
             <div class="col-6 col-md-2">
                 <label class="form-label">Kích thước trang</label>
-                <select class="form-select" name="size">
+                <select class="form-select" name="size" aria-label="Số dòng mỗi trang">
                     <option value="10" ${pageSize == 10 ? 'selected' : ''}>10</option>
                     <option value="20" ${pageSize == 20 ? 'selected' : ''}>20</option>
                     <option value="30" ${pageSize == 30 ? 'selected' : ''}>30</option>
@@ -67,7 +67,7 @@
     <div class="card-header bg-white py-3">
         <div class="row align-items-center">
             <div class="col">
-                <h5 class="mb-0">Danh sách Shop</h5>
+                <h2 class="h5 mb-0">Danh sách gian hàng</h2>
             </div>
         </div>
     </div>
@@ -76,7 +76,7 @@
             <table class="table table-hover mb-0">
                 <thead class="bg-light">
                     <tr>
-                        <th style="width: 80px;" class="py-3">Shop ID</th>
+                        <th style="width: 80px;" class="py-3">Mã</th>
                         <th style="width: 200px;" class="py-3">Shop</th>
                         <th class="py-3">Chủ shop (email)</th>
                         <th class="py-3">Trạng thái</th>
@@ -157,7 +157,7 @@
                                     <div class="text-muted mb-3">
                                         <i class="fas fa-inbox fa-3x"></i>
                                     </div>
-                                    <h6 class="fw-medium mb-1">Không có shop nào</h6>
+                                    <h2 class="h6 fw-medium mb-1">Không có shop nào</h2>
                                     <p class="text-muted small mb-0">Hệ thống chưa có dữ liệu shop.</p>
                                 </div>
                             </td>
@@ -182,14 +182,14 @@
                         <li class="page-item ${currentPage <= 1 ? 'disabled' : ''}">
                             <a class="page-link"
                                href="<c:url value='/admin/seller/list'><c:param name='page' value='${prevPage}'/><c:param name='size' value='${pageSize}'/><c:param name='q' value='${q}'/><c:param name='verify' value='${filterVerify}'/><c:param name='userStatus' value='${filterUserStatus}'/></c:url>">
-                                <i class="fas fa-chevron-left"></i>
+                                <i class="fas fa-chevron-left" aria-hidden="true"></i><span class="visually-hidden">Trang trước</span>
                             </a>
                         </li>
-                        <li class="page-item disabled"><a class="page-link" href="#">${currentPage}</a></li>
+                        <li class="page-item disabled"><span class="page-link" aria-current="page">${currentPage}</span></li>
                         <li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}">
                             <a class="page-link"
                                href="<c:url value='/admin/seller/list'><c:param name='page' value='${nextPage}'/><c:param name='size' value='${pageSize}'/><c:param name='q' value='${q}'/><c:param name='verify' value='${filterVerify}'/><c:param name='userStatus' value='${filterUserStatus}'/></c:url>">
-                                <i class="fas fa-chevron-right"></i>
+                                <i class="fas fa-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Trang sau</span>
                             </a>
                         </li>
                     </ul>

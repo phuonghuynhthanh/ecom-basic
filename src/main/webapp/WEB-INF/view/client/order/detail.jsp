@@ -17,7 +17,7 @@
             <body>
                 <jsp:include page="../layout/header.jsp" />
 
-                <div class="order-detail-container">
+                <div role="main" class="order-detail-container">
                     <div class="order-detail-header">
                         <div class="left">
                             <h1 class="title"><i class="fas fa-receipt"></i> Đơn hàng #${order.id}</h1>

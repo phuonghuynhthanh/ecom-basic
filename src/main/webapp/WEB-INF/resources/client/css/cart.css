@@ -3,18 +3,18 @@
    ======================================== */
 
 :root {
-  --shopee-primary: #5b9bd5;
-  --shopee-primary-hover: #4a7ba7;
+  --shopee-primary: #1f3fd1;
+  --shopee-primary-hover: #162c94;
   --shopee-orange-light: #f0f7fc;
-  --shopee-orange-bg: #e3f2fd;
-  --text-primary: #333;
-  --text-secondary: #757575;
-  --text-disabled: #999;
-  --border-color: #e5e5e5;
-  --bg-gray: #f5f5f5;
+  --shopee-orange-bg: #eaeefc;
+  --text-primary: #161b33;
+  --text-secondary: #565d78;
+  --text-disabled: #565d78;
+  --border-color: #dfe3ee;
+  --bg-gray: #f6f7fb;
   --white: #fff;
   --success: #00c48c;
-  --error: #ff424f;
+  --error: #b3261e;
 }
 
 * {
@@ -24,7 +24,7 @@
 }
 
 body {
-  font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI",
+  font-family: "Be Vietnam Pro", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
   background: var(--bg-gray);
   color: var(--text-primary);
@@ -50,7 +50,7 @@ body {
   border-radius: 8px;
   padding: 20px 24px;
   margin-bottom: 16px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: none;
 }
 
 .cart-page-title {
@@ -132,7 +132,7 @@ body {
   gap: 12px;
   padding: 16px 24px;
   border-bottom: 1px solid var(--border-color);
-  background: linear-gradient(to right, #fff, #fffaf8);
+  background: #fff;
 }
 
 .shop-checkbox {
@@ -196,7 +196,7 @@ body {
 }
 
 .cart-item:hover {
-  background: #fafafa;
+  background: #f6f7fb;
 }
 
 .cart-item.disabled {
@@ -281,7 +281,7 @@ body {
 .variant-panel {
   margin-top: 8px;
   padding: 12px;
-  background: #f8f8f8;
+  background: #f6f7fb;
   border-radius: 6px;
   display: none;
 }
@@ -415,7 +415,7 @@ body {
   gap: 12px;
   padding: 16px 24px;
   border-top: 1px solid var(--border-color);
-  background: #fafafa;
+  background: #f6f7fb;
 }
 
 .shop-total-label {
@@ -441,7 +441,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: none;
   position: sticky;
   bottom: 0;
   z-index: 10;
@@ -524,17 +524,17 @@ body {
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.3s;
-  box-shadow: 0 2px 4px rgba(91, 155, 213, 0.3);
+  box-shadow: none;
 }
 
 .checkout-btn:hover {
   background: var(--shopee-primary-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(91, 155, 213, 0.4);
+  transform: none;
+  box-shadow: none;
 }
 
 .checkout-btn:disabled {
-  background: #ccc;
+  background: #dfe3ee;
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
@@ -554,7 +554,7 @@ body {
 
 .empty-cart-icon {
   font-size: 80px;
-  color: #ddd;
+  color: #dfe3ee;
   margin-bottom: 20px;
 }
 
@@ -586,8 +586,8 @@ body {
 
 .back-to-shop-btn:hover {
   background: var(--shopee-primary-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(91, 155, 213, 0.4);
+  transform: none;
+  box-shadow: none;
 }
 
 /* ========================================
@@ -714,7 +714,7 @@ body {
   background: white;
   padding: 16px 20px;
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: none;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -724,11 +724,11 @@ body {
 }
 
 .toast.success {
-  border-left: 4px solid var(--success);
+  border-left: 0;
 }
 
 .toast.error {
-  border-left: 4px solid var(--error);
+  border-left: 0;
 }
 
 .toast-icon {

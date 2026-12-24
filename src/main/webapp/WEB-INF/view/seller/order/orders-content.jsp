@@ -8,10 +8,10 @@
         <!-- Orders Table -->
         <div class="orders-table-card">
             <div class="orders-table-header">
-                <h2 class="orders-table-title">
+                <h1 class="orders-table-title">
                     <i class="fas fa-receipt"></i>
                     Danh sách đơn hàng
-                </h2>
+                </h1>
                 <div class="orders-search-box">
                     <input type="text" class="orders-search-input" placeholder="Tìm kiếm đơn hàng..." id="searchInput">
                     <i class="fas fa-search orders-search-icon"></i>
@@ -24,12 +24,12 @@
                         <div class="empty-state-icon">
                             <i class="fas fa-shopping-bag"></i>
                         </div>
-                        <h3 class="empty-state-title">Chưa có đơn hàng nào</h3>
+                        <h2 class="h3 empty-state-title">Chưa có đơn hàng nào</h2>
                         <p class="empty-state-text">Các đơn hàng từ khách hàng sẽ xuất hiện ở đây</p>
                     </div>
                 </c:when>
                 <c:otherwise>
-                    <table class="orders-table">
+                    <div class="table-responsive" tabindex="0"><table class="orders-table">
                         <thead>
                             <tr>
                                 <th>STT</th>
@@ -118,7 +118,7 @@
                                 </tr>
                             </c:forEach>
                         </tbody>
-                    </table>
+                    </table></div>
 
                     <!-- Pagination -->
                     <c:if test="${totalPages > 1}">

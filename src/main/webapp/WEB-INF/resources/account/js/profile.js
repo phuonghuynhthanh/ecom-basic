@@ -402,17 +402,17 @@ const additionalStyles = document.createElement("style");
 additionalStyles.textContent = `
     .drag-highlight {
         border-color: var(--shopee-orange) !important;
-        background-color: rgba(238, 77, 45, 0.05) !important;
+        background-color: rgba(31, 63, 209, 0.05) !important;
         transform: scale(1.02);
     }
 
     .form-input.is-valid {
-        border-color: #28a745;
+        border-color: #0f6b47;
         box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.1);
     }
 
     .form-input.is-invalid {
-        border-color: #dc3545;
+        border-color: #b3261e;
         box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.1);
     }
 
@@ -421,7 +421,7 @@ additionalStyles.textContent = `
         width: 100%;
         margin-top: 0.25rem;
         font-size: 0.875em;
-        color: #dc3545;
+        color: #b3261e;
     }
 
     .avatar-image {

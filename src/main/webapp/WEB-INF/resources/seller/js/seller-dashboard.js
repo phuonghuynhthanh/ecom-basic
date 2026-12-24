@@ -96,7 +96,7 @@ function renderSalesChart(data) {
           label: "Doanh thu (₫)",
           data: data.revenueData,
           borderColor: "rgb(13, 110, 253)",
-          backgroundColor: "rgba(13, 110, 253, 0.1)",
+          backgroundColor: "rgba(31, 63, 209, 0.1)",
           yAxisID: "y",
           tension: 0.4,
           fill: true,

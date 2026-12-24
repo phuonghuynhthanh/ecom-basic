@@ -29,7 +29,7 @@
     <jsp:include page="../layout/header.jsp" />
 
     <!-- Checkout Container -->
-    <div class="checkout-container">
+    <div role="main" class="checkout-container">
         <!-- Header -->
         <div class="checkout-header">
             <h1 class="checkout-title">
@@ -41,12 +41,12 @@
                     <i class="fas fa-check-circle"></i>
                     <span>Giỏ hàng</span>
                 </div>
-                <i class="fas fa-chevron-right" style="color: #ddd;"></i>
+                <i class="fas fa-chevron-right" style="color: #dfe3ee;"></i>
                 <div class="step active">
                     <i class="fas fa-credit-card"></i>
                     <span>Thanh toán</span>
                 </div>
-                <i class="fas fa-chevron-right" style="color: #ddd;"></i>
+                <i class="fas fa-chevron-right" style="color: #dfe3ee;"></i>
                 <div class="step">
                     <i class="fas fa-check-double"></i>
                     <span>Hoàn thành</span>
@@ -164,9 +164,7 @@
                                         <i class="fas fa-store"></i>
                                         ${g.shop.displayName}
                                     </span>
-                                    <span class="shop-badge">OFFICIAL</span>
                                 </div>
-                                <span class="shop-id">ID: ${g.shop.id}</span>
                             </div>
 
                             <!-- Products Table -->
@@ -311,11 +309,6 @@
                                 <i class="fas fa-check-circle"></i>
                                 Đặt hàng ngay
                             </button>
-
-                            <div style="margin-top: 16px; padding: 12px; background: var(--shopee-orange-light); border-radius: 6px; font-size: 13px; color: var(--text-secondary);">
-                                <i class="fas fa-shield-alt" style="color: var(--shopee-primary);"></i>
-                                Đơn hàng của bạn được bảo vệ bởi ShopSWP
-                            </div>
                         </div>
                     </div>
                 </div>

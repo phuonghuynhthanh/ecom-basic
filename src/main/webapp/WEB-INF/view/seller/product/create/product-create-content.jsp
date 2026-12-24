@@ -1,3 +1,4 @@
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ page contentType="text/html; charset=UTF-8" %>
     <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
@@ -123,7 +124,7 @@
                             <div class="upload-area" id="uploadArea">
                                 <div class="upload-content">
                                     <i class="fas fa-cloud-upload-alt"></i>
-                                    <h3>Thêm hình ảnh sản phẩm</h3>
+                                    <h2 class="h3">Thêm hình ảnh sản phẩm</h2>
                                     <p>Kéo thả hoặc nhấp để chọn nhiều ảnh</p>
                                 </div>
                             </div>
@@ -160,7 +161,7 @@
                                     Giá sản phẩm
                                 </label>
                                 <div class="input-group">
-                                    <input type="number" step="1000" min="0" name="price" value="${form.price}"
+                                    <input type="number" step="1000" min="0" name="price" value="<fmt:formatNumber value='${form.price}' pattern='0'/>"
                                         class="form-input price-input" placeholder="Nhập giá sản phẩm..." />
                                     <span class="input-suffix">VNĐ</span>
                                 </div>
@@ -185,7 +186,7 @@
                             </div>
 
                             <div class="variant-table-container">
-                                <table class="variant-table">
+                                <div class="table-responsive" tabindex="0"><table class="variant-table">
                                     <thead>
                                         <tr>
                                             <th style="width: 40%;">
@@ -209,7 +210,7 @@
                                     <tbody id="variantTbody">
                                         <!-- Variant rows will be added dynamically -->
                                     </tbody>
-                                </table>
+                                </table></div>
                             </div>
 
                             <div class="variant-actions">

@@ -1,3 +1,4 @@
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ page contentType="text/html; charset=UTF-8" %>
     <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
@@ -63,7 +64,7 @@
                             <div id="noVariantBlock" class="form-group">
                                 <c:if test="${!p.hasVariants}">
                                     <label class="form-label required">Giá sản phẩm (VNĐ)</label>
-                                    <input type="number" step="0.01" name="price" value="${p.price}"
+                                    <input type="number" step="0.01" name="price" value="<fmt:formatNumber value='${p.price}' pattern='0'/>"
                                         class="form-control" placeholder="0" min="0" />
                                     <div class="help-text">Giá khi sản phẩm không có biến thể</div>
                                 </c:if>
@@ -72,7 +73,7 @@
                             <div id="basePriceBlock" class="form-group" style="display:none;">
                                 <c:if test="${p.hasVariants}">
                                     <label class="form-label">Giá cơ bản (VNĐ)</label>
-                                    <input type="number" step="0.01" name="price" value="${p.price}"
+                                    <input type="number" step="0.01" name="price" value="<fmt:formatNumber value='${p.price}' pattern='0'/>"
                                         class="form-control" placeholder="0" min="0" />
                                     <div class="help-text">Giá mặc định cho các biến thể không có giá riêng</div>
                                 </c:if>
@@ -81,21 +82,21 @@
                     </div>
 
                     <div class="form-section">
-                        <h3 class="section-title">Quản lý hình ảnh</h3>
+                        <h2 class="h3 section-title">Quản lý hình ảnh</h2>
 
 
 
                         <div class="image-gallery">
-                            <h4><strong>Thư viện ảnh hiện tại:</strong></h4>
+                            <h2 class="h4"><strong>Thư viện ảnh hiện tại:</strong></h2>
                             <c:if test="${empty p.imageUrls}">
                                 <div
-                                    style="text-align: center; padding: 40px; color: #8c8c8c; background: #f8f9fa; border-radius: 8px;">
+                                    style="text-align: center; padding: 40px; color: #8c8c8c; background: #f6f7fb; border-radius: 8px;">
                                     <p style="font-size: 16px; margin: 0;">Chưa có ảnh nào trong thư viện</p>
                                     <p style="font-size: 14px; margin: 8px 0 0 0;">Thêm ảnh để thu hút khách hàng</p>
                                 </div>
                             </c:if>
                             <c:if test="${not empty p.imageUrls}">
-                                <table class="gallery-table">
+                                <div class="table-responsive" tabindex="0"><table class="gallery-table">
                                     <thead>
                                         <tr>
                                             <th style="width: 40%;">Hình ảnh</th>
@@ -111,7 +112,7 @@
                                                         <img src="${pageContext.request.contextPath}/images/${img}"
                                                             width="80" height="80" style="object-fit: cover;" />
                                                         <span
-                                                            style="font-size: 12px; color: #666; font-family: monospace;">${img}</span>
+                                                            style="font-size: 12px; color: #565d78; font-family: monospace;">${img}</span>
                                                     </div>
                                                 </td>
                                                 <td style="text-align:center;">
@@ -128,14 +129,14 @@
                             </tr>
                             </c:forEach>
                             </tbody>
-                            </table>
+                            </table></div>
                             </c:if>
                         </div>
 
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="file-input-group">
-                                    <h4>Thêm ảnh vào thư viện</h4>
+                                    <h2 class="h4">Thêm ảnh vào thư viện</h2>
                                     <input type="file" name="addImages" multiple accept="image/*"
                                         class="form-control" />
                                     <div class="help-text">
@@ -146,7 +147,7 @@
 
                             <div class="col-md-6">
                                 <div class="file-input-group">
-                                    <h4>Tải ảnh đại diện mới</h4>
+                                    <h2 class="h4">Tải ảnh đại diện mới</h2>
                                     <input type="file" name="coverUpload" accept="image/*" class="form-control" />
                                     <div class="help-text">
                                         Ảnh này sẽ tự động trở thành ảnh đại diện và được thêm vào thư viện
@@ -172,7 +173,7 @@
                     </h2>
 
                     <div class="price-range">
-                        Khoảng giá hiện tại: <strong>${p.priceMin} - ${p.priceMax} VNĐ</strong>
+                        Khoảng giá hiện tại: <strong><fmt:formatNumber value="${p.priceMin}" pattern="#,##0"/><c:if test="${p.priceMax > p.priceMin}"> - <fmt:formatNumber value="${p.priceMax}" pattern="#,##0"/></c:if> VNĐ</strong>
                     </div>
 
                     <form method="post" enctype="multipart/form-data"
@@ -181,7 +182,7 @@
                             <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
                         </c:if>
 
-                        <table class="variant-table">
+                        <div class="table-responsive" tabindex="0"><table class="variant-table">
                             <thead>
                                 <tr>
                                     <th style="width:8%;">ID</th>
@@ -197,7 +198,7 @@
                                 <c:forEach items="${variants}" var="v" varStatus="st">
                                     <tr>
                                         <td>
-                                            <span style="font-weight: 500; color: #666;">${v.id}</span>
+                                            <span style="font-weight: 500; color: #565d78;">${v.id}</span>
                                             <input type="hidden" name="variantId" value="${v.id}" />
                                         </td>
                                         <td>
@@ -206,7 +207,7 @@
                                         </td>
                                         <td>
                                             <input type="number" step="0.01" name="variantPrice"
-                                                value="<c:out value='${v.price}'/>"
+                                                value="<fmt:formatNumber value='${v.price}' pattern='0'/>"
                                                 placeholder="Để trống = dùng giá cơ bản" min="0" />
                                         </td>
                                         <td>
@@ -216,11 +217,11 @@
                                                         <img src="${pageContext.request.contextPath}/images/${v.imageUrl}"
                                                             width="60" height="60"
                                                             style="object-fit: cover; border-radius: 4px;" />
-                                                        <br><small style="color: #666;">${v.imageUrl}</small>
+                                                        <br><small style="color: #565d78;">${v.imageUrl}</small>
                                                     </div>
                                                 </c:when>
                                                 <c:otherwise>
-                                                    <div style="text-align: center; color: #ccc;">
+                                                    <div style="text-align: center; color: #dfe3ee;">
                                                         <span style="font-size: 24px;">📷</span><br><small>Chưa có
                                                             ảnh</small>
                                                     </div>
@@ -228,7 +229,7 @@
                                             </c:choose>
                                         </td>
                                         <td>
-                                            <select name="variantImageFromGallery">
+                                            <select name="variantImageFromGallery" aria-label="Ảnh của biến thể">
                                                 <option value="">-- giữ nguyên --</option>
                                                 <c:forEach items="${p.imageUrls}" var="img">
                                                     <option value="${img}">${img}</option>
@@ -240,12 +241,12 @@
                                         </td>
                                         <td style="text-align:center;">
                                             <input type="checkbox" name="deleteVariant" value="${v.id}" />
-                                            <br><small style="color: #ee4d2d; font-weight: 500;">Xóa</small>
+                                            <br><small style="color: #1f3fd1; font-weight: 500;">Xóa</small>
                                         </td>
                                     </tr>
                                 </c:forEach>
                             </tbody>
-                        </table>
+                        </table></div>
 
                         <div style="text-align: center; margin: 20px 0;">
                             <button type="button" onclick="addVariantRow()" class="btn btn-add">
@@ -264,4 +265,3 @@
         </div>
 
         <!-- Link to external JavaScript file -->
-        <script src="${pageContext.request.contextPath}/resources/seller/js/product-edit.js"></script>

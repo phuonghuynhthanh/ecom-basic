@@ -20,7 +20,7 @@
             <jsp:include page="../layout/header.jsp" />
 
             <!-- Result Container -->
-            <div class="result-container">
+            <div role="main" class="result-container">
                 <div class="result-card">
                     <!-- Failed Icon -->
                     <div class="result-icon failed">
@@ -48,7 +48,7 @@
                     <!-- Error Details (if available) -->
                     <c:if test="${not empty errorDetails}">
                         <div
-                            style="margin: 24px 0; padding: 16px; background: #fff3cd; border-left: 4px solid var(--warning); border-radius: 6px; text-align: left;">
+                            style="margin: 24px 0; padding: 16px; background: #fff0cc; border-left: 4px solid var(--warning); border-radius: 6px; text-align: left;">
                             <div style="font-size: 14px; font-weight: 600; color: #996800; margin-bottom: 8px;">
                                 <i class="fas fa-exclamation-triangle"></i> Chi tiết lỗi:
                             </div>

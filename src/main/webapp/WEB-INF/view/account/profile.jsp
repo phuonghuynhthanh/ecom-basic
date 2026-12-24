@@ -23,7 +23,7 @@
         </head>
 
         <body>
-            <div class="profile-wrapper">
+            <div role="main" class="profile-wrapper">
                 <div class="container">
                     <!-- Header -->
                     <div class="profile-header">

@@ -5,7 +5,7 @@
             <html>
 
             <head>
-                <title>Đăng ký trở thành người bán | Fashion Shop</title>
+                <title>Đăng ký trở thành người bán - ShopSWP</title>
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
                 <!-- Global CSS -->
@@ -20,6 +20,7 @@
                 <link rel="stylesheet" href="/resources/seller/css/home-button.css">
                 <!-- Font Awesome -->
                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+                <link rel="stylesheet" href="<c:url value='/resources/shared/shop.css'/>">
             </head>
 
             <body>
@@ -36,26 +37,25 @@
                             </div>
 
                             <div class="banner-content">
-                                <h1 class="banner-title">Bắt đầu hành trình bán hàng của bạn</h1>
-                                <p class="banner-description">Tham gia cộng đồng người bán của Fashion Shop và mở rộng
-                                    kinh doanh của bạn</p>
+                                <h1 class="banner-title">Mở gian hàng trên ShopSWP</h1>
+                                <p class="banner-description">Điền thông tin gian hàng, nơi lấy hàng và tài khoản nhận tiền. Quản trị viên duyệt xong là bán được.</p>
 
                                 <ul class="benefits-list">
                                     <li class="benefit-item">
                                         <i class="fas fa-check"></i>
-                                        <span>Tiếp cận hàng triệu khách hàng tiềm năng</span>
+                                        <span>Đăng sản phẩm với nhiều phân loại</span>
                                     </li>
                                     <li class="benefit-item">
                                         <i class="fas fa-check"></i>
-                                        <span>Công cụ quản lý bán hàng hiện đại</span>
+                                        <span>Xem đơn hàng và doanh thu của gian mình</span>
                                     </li>
                                     <li class="benefit-item">
                                         <i class="fas fa-check"></i>
-                                        <span>Hỗ trợ vận chuyển toàn quốc</span>
+                                        <span>Phí giao hàng tự tính theo địa chỉ</span>
                                     </li>
                                     <li class="benefit-item">
                                         <i class="fas fa-check"></i>
-                                        <span>Thanh toán an toàn và bảo mật</span>
+                                        <span>Khách trả khi nhận hàng hoặc qua VNPay</span>
                                     </li>
                                 </ul>
                             </div>
@@ -98,7 +98,7 @@
                                         </c:choose>
                                     </div>
                                     <div class="status-content">
-                                        <h3 class="status-title">Trạng thái đăng ký</h3>
+                                        <h2 class="h3 status-title">Trạng thái đăng ký</h2>
                                         <p class="status-text">
                                             <c:choose>
                                                 <c:when test="${currentStatus eq 'REJECTED'}">

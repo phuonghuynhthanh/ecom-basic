@@ -9,14 +9,14 @@
 .orders-table-card {
   background: white;
   border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: none;
   overflow: hidden;
 }
 
 .orders-table-header {
   padding: 20px 24px;
-  background: linear-gradient(135deg, #f8f9fa, #ffffff);
-  border-bottom: 2px solid #f0f0f0;
+  background: #f6f7fb;
+  border-bottom: 2px solid #dfe3ee;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -25,7 +25,7 @@
 .orders-table-title {
   font-size: 20px;
   font-weight: 700;
-  color: #333;
+  color: #161b33;
   margin: 0;
   display: flex;
   align-items: center;
@@ -40,7 +40,7 @@
 .orders-search-input {
   width: 100%;
   padding: 10px 40px 10px 16px;
-  border: 2px solid #e5e5e5;
+  border: 2px solid #dfe3ee;
   border-radius: 8px;
   font-size: 14px;
   transition: all 0.3s ease;
@@ -48,8 +48,8 @@
 
 .orders-search-input:focus {
   outline: none;
-  border-color: #5b9bd5;
-  box-shadow: 0 0 0 4px rgba(91, 155, 213, 0.1);
+  border-color: #1f3fd1;
+  box-shadow: 0 0 0 4px rgba(31, 63, 209, 0.1);
 }
 
 .orders-search-icon {
@@ -57,7 +57,7 @@
   right: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: #999;
+  color: #565d78;
   pointer-events: none;
 }
 
@@ -70,7 +70,7 @@
 }
 
 .orders-table thead {
-  background: #fafafa;
+  background: #f6f7fb;
 }
 
 .orders-table th {
@@ -78,32 +78,30 @@
   text-align: left;
   font-size: 13px;
   font-weight: 700;
-  color: #666;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border-bottom: 2px solid #e5e5e5;
+  color: #565d78;
+  border-bottom: 2px solid #dfe3ee;
 }
 
 .orders-table tbody tr {
   transition: all 0.2s ease;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid #dfe3ee;
 }
 
 .orders-table tbody tr:hover {
-  background: #f0f7ff;
+  background: #eaeefc;
 }
 
 .orders-table td {
   padding: 20px;
   vertical-align: middle;
   font-size: 14px;
-  color: #333;
+  color: #161b33;
 }
 
 /* Order Number */
 .order-number {
   font-weight: 700;
-  color: #5b9bd5;
+  color: #1f3fd1;
   font-size: 15px;
 }
 
@@ -113,7 +111,7 @@
   height: 32px;
   line-height: 32px;
   text-align: center;
-  background: linear-gradient(135deg, #5b9bd5, #7bb3e8);
+  background: #1f3fd1;
   color: white;
   border-radius: 8px;
   font-weight: 700;
@@ -131,7 +129,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #5b9bd5, #7bb3e8);
+  background: #1f3fd1;
   color: white;
   display: flex;
   align-items: center;
@@ -143,18 +141,18 @@
 
 .customer-name {
   font-weight: 600;
-  color: #333;
+  color: #161b33;
   font-size: 14px;
 }
 
 /* Date */
 .order-date {
-  color: #666;
+  color: #565d78;
   font-size: 13px;
 }
 
 .order-date i {
-  color: #999;
+  color: #565d78;
   margin-right: 6px;
 }
 
@@ -175,32 +173,32 @@
 }
 
 .order-status-badge.status-pending {
-  background: linear-gradient(135deg, #fff3cd, #fff5e1);
-  color: #f39c12;
-  border: 2px solid #ffeaa7;
+  background: #fff0cc;
+  color: #8a5a00;
+  border: 2px solid #fff0cc;
 }
 
 .order-status-badge.status-processing {
-  background: linear-gradient(135deg, #d1ecf1, #e3f2fd);
-  color: #0984e3;
-  border: 2px solid #74b9ff;
+  background: #d1ecf1;
+  color: #1f3fd1;
+  border: 2px solid #1f3fd1;
 }
 
 .order-status-badge.status-shipped {
-  background: linear-gradient(135deg, #e8daff, #f0e6ff);
-  color: #6c5ce7;
-  border: 2px solid #a29bfe;
+  background: #e8daff;
+  color: #1f3fd1;
+  border: 2px solid #1f3fd1;
 }
 
 .order-status-badge.status-completed {
-  background: linear-gradient(135deg, #d4edda, #e8f8f0);
-  color: #00b894;
-  border: 2px solid #55efc4;
+  background: #dcf2e6;
+  color: #0f6b47;
+  border: 2px solid #0f6b47;
 }
 
 .order-status-badge.status-cancelled {
-  background: linear-gradient(135deg, #f8d7da, #ffe0e3);
-  color: #d63031;
+  background: #fbe9e7;
+  color: #b3261e;
   border: 2px solid #ff7675;
 }
 
@@ -213,7 +211,7 @@
 
 .btn-view-order {
   padding: 8px 16px;
-  background: linear-gradient(135deg, #5b9bd5, #7bb3e8);
+  background: #1f3fd1;
   color: white;
   border: none;
   border-radius: 8px;
@@ -228,9 +226,9 @@
 }
 
 .btn-view-order:hover {
-  background: linear-gradient(135deg, #4a7ba7, #5b9bd5);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(91, 155, 213, 0.3);
+  background: #162c94;
+  transform: none;
+  box-shadow: none;
   color: white;
 }
 
@@ -250,7 +248,7 @@
   width: 120px;
   height: 120px;
   margin: 0 auto 24px;
-  background: linear-gradient(135deg, #e3f2fd, #d1e9ff);
+  background: #eaeefc;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -259,19 +257,19 @@
 
 .empty-state-icon i {
   font-size: 60px;
-  color: #5b9bd5;
+  color: #1f3fd1;
 }
 
 .empty-state-title {
   font-size: 22px;
   font-weight: 700;
-  color: #333;
+  color: #161b33;
   margin-bottom: 8px;
 }
 
 .empty-state-text {
   font-size: 15px;
-  color: #999;
+  color: #565d78;
   margin-bottom: 0;
 }
 
@@ -280,8 +278,8 @@
    ============================================ */
 .orders-pagination-wrapper {
   padding: 24px;
-  background: #fafafa;
-  border-top: 1px solid #e5e5e5;
+  background: #f6f7fb;
+  border-top: 1px solid #dfe3ee;
 }
 
 .orders-pagination {
@@ -307,8 +305,8 @@
   padding: 0 12px;
   border-radius: 8px;
   background: white;
-  border: 2px solid #e5e5e5;
-  color: #666;
+  border: 2px solid #dfe3ee;
+  color: #565d78;
   font-weight: 600;
   font-size: 14px;
   text-decoration: none;
@@ -316,22 +314,22 @@
 }
 
 .pagination-link:hover {
-  background: #f0f7ff;
-  border-color: #5b9bd5;
-  color: #5b9bd5;
+  background: #eaeefc;
+  border-color: #1f3fd1;
+  color: #1f3fd1;
 }
 
 .pagination-item.active .pagination-link {
-  background: linear-gradient(135deg, #5b9bd5, #7bb3e8);
-  border-color: #5b9bd5;
+  background: #1f3fd1;
+  border-color: #1f3fd1;
   color: white;
-  box-shadow: 0 4px 12px rgba(91, 155, 213, 0.3);
+  box-shadow: none;
 }
 
 .pagination-item.disabled .pagination-link {
-  background: #f5f5f5;
-  border-color: #e5e5e5;
-  color: #ccc;
+  background: #f6f7fb;
+  border-color: #dfe3ee;
+  color: #dfe3ee;
   cursor: not-allowed;
   pointer-events: none;
 }

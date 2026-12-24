@@ -15,12 +15,12 @@ body {
 }
 
 .page-header {
-  background: linear-gradient(135deg, #ff6600 0%, #ff4500 100%);
+  background: #1f3fd1;
   color: white;
   padding: 24px 30px;
   border-radius: 8px;
   margin-bottom: 20px;
-  box-shadow: 0 2px 8px rgba(255, 102, 0, 0.2);
+  box-shadow: none;
 }
 
 .page-title {
@@ -41,13 +41,13 @@ body {
   border-radius: 4px;
   margin: 16px 0;
   font-size: 14px;
-  border-left: 4px solid #52c41a;
+  border-left: 0;
 }
 
 .alert-success {
-  background-color: #f6ffed;
-  border-color: #52c41a;
-  color: #389e0d;
+  background-color: #dcf2e6;
+  border-color: #0f6b47;
+  color: #0f6b47;
 }
 
 .form-section {
@@ -55,16 +55,16 @@ body {
   border-radius: 8px;
   padding: 24px;
   margin-bottom: 16px;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
-  border: 1px solid #e8e8e8;
+  box-shadow: none;
+  border: 1px solid #dfe3ee;
 }
 
 .section-title {
   font-size: 18px;
-  color: #333;
+  color: #161b33;
   margin: 0 0 20px 0;
   padding-bottom: 12px;
-  border-bottom: 2px solid #ff6600;
+  border-bottom: 2px solid #1f3fd1;
   font-weight: 500;
   display: flex;
   align-items: center;
@@ -83,19 +83,19 @@ body {
   display: block;
   margin-bottom: 6px;
   font-weight: 500;
-  color: #333;
+  color: #161b33;
   font-size: 14px;
 }
 
 .form-label.required::after {
   content: " *";
-  color: #ff4d4f;
+  color: #b3261e;
 }
 
 .form-control {
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid #d9d9d9;
+  border: 1px solid #dfe3ee;
   border-radius: 4px;
   font-size: 14px;
   transition: all 0.3s;
@@ -105,12 +105,12 @@ body {
 
 .form-control:focus {
   outline: none;
-  border-color: #ff6600;
-  box-shadow: 0 0 0 2px rgba(255, 102, 0, 0.1);
+  border-color: #1f3fd1;
+  box-shadow: 0 0 0 2px rgba(31, 63, 209, 0.1);
 }
 
 .form-control:hover {
-  border-color: #ff6600;
+  border-color: #1f3fd1;
 }
 
 .form-control.textarea {
@@ -132,24 +132,24 @@ body {
   background: white;
   padding: 6px 12px;
   border-radius: 4px;
-  border: 1px solid #ff6600;
+  border: 1px solid #1f3fd1;
   transition: all 0.2s;
   cursor: pointer;
   font-size: 14px;
 }
 
 .checkbox-item:hover {
-  background: #fff2e8;
-  border-color: #ff6600;
+  background: #eaeefc;
+  border-color: #1f3fd1;
 }
 
 .checkbox-item input[type="checkbox"] {
   margin-right: 6px;
-  accent-color: #ff6600;
+  accent-color: #1f3fd1;
 }
 
 .checkbox-item input[type="checkbox"]:checked + span {
-  color: #ff6600;
+  color: #1f3fd1;
   font-weight: 500;
 }
 
@@ -168,35 +168,35 @@ body {
 }
 
 .btn-primary {
-  background-color: #ff6600;
+  background-color: #1f3fd1;
   color: white;
-  border: 1px solid #ff6600;
+  border: 1px solid #1f3fd1;
 }
 
 .btn-primary:hover {
-  background-color: #e55a00;
-  border-color: #e55a00;
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(255, 102, 0, 0.3);
+  background-color: #162c94;
+  border-color: #162c94;
+  transform: none;
+  box-shadow: none;
 }
 
 .btn-success {
-  background-color: #52c41a;
+  background-color: #0f6b47;
   color: white;
-  border: 1px solid #52c41a;
+  border: 1px solid #0f6b47;
 }
 
 .btn-success:hover {
   background-color: #47a617;
   border-color: #47a617;
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(82, 196, 26, 0.3);
+  transform: none;
+  box-shadow: none;
 }
 
 .btn-secondary {
-  background-color: #d9d9d9;
-  color: #666;
-  border: 1px solid #d9d9d9;
+  background-color: #dfe3ee;
+  color: #565d78;
+  border: 1px solid #dfe3ee;
 }
 
 .btn-secondary:hover {
@@ -205,9 +205,9 @@ body {
 }
 
 .btn-danger {
-  background-color: #ff4d4f;
+  background-color: #b3261e;
   color: white;
-  border: 1px solid #ff4d4f;
+  border: 1px solid #b3261e;
   padding: 4px 8px;
   font-size: 12px;
   min-width: auto;
@@ -220,28 +220,28 @@ body {
 
 .btn-add {
   background-color: transparent;
-  color: #ff6600;
-  border: 1px dashed #ff6600;
+  color: #1f3fd1;
+  border: 1px dashed #1f3fd1;
 }
 
 .btn-add:hover {
-  background-color: #fff2e8;
-  border-color: #ff6600;
+  background-color: #eaeefc;
+  border-color: #1f3fd1;
 }
 
 .file-input-group {
-  background: #fafafa;
+  background: #f6f7fb;
   padding: 16px;
   border-radius: 4px;
-  border: 1px dashed #d9d9d9;
+  border: 1px dashed #dfe3ee;
   text-align: center;
   margin: 12px 0;
   transition: all 0.2s;
 }
 
 .file-input-group:hover {
-  border-color: #ff6600;
-  background: #fff2e8;
+  border-color: #1f3fd1;
+  background: #eaeefc;
 }
 
 .file-input-group input[type="file"] {
@@ -258,23 +258,23 @@ body {
   background: white;
   border-radius: 4px;
   overflow: hidden;
-  border: 1px solid #e8e8e8;
+  border: 1px solid #dfe3ee;
 }
 
 .gallery-table th {
-  background: #fafafa;
-  color: #333;
+  background: #f6f7fb;
+  color: #161b33;
   padding: 12px 8px;
   font-weight: 500;
   text-align: center;
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid #dfe3ee;
   font-size: 14px;
 }
 
 .gallery-table td {
   padding: 12px 8px;
   text-align: center;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid #dfe3ee;
   vertical-align: middle;
 }
 
@@ -283,22 +283,22 @@ body {
 }
 
 .gallery-table tr:hover {
-  background-color: #fafafa;
+  background-color: #f6f7fb;
 }
 
 .gallery-table img {
   border-radius: 4px;
-  border: 1px solid #e8e8e8;
+  border: 1px solid #dfe3ee;
   max-width: 100%;
   height: auto;
 }
 
 .variant-section {
-  background: #fafafa;
+  background: #f6f7fb;
   border-radius: 8px;
   padding: 20px;
   margin-top: 16px;
-  border: 1px solid #e8e8e8;
+  border: 1px solid #dfe3ee;
 }
 
 .variant-table {
@@ -307,23 +307,23 @@ body {
   background: white;
   border-radius: 4px;
   overflow: hidden;
-  border: 1px solid #e8e8e8;
+  border: 1px solid #dfe3ee;
   margin: 16px 0;
 }
 
 .variant-table th {
-  background: #fafafa;
-  color: #333;
+  background: #f6f7fb;
+  color: #161b33;
   padding: 12px 6px;
   font-weight: 500;
   font-size: 13px;
   text-align: center;
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid #dfe3ee;
 }
 
 .variant-table td {
   padding: 8px 6px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid #dfe3ee;
   vertical-align: middle;
   font-size: 13px;
 }
@@ -333,14 +333,14 @@ body {
 }
 
 .variant-table tr:hover {
-  background-color: #fafafa;
+  background-color: #f6f7fb;
 }
 
 .variant-table input,
 .variant-table select {
   width: 100%;
   padding: 4px 6px;
-  border: 1px solid #d9d9d9;
+  border: 1px solid #dfe3ee;
   border-radius: 4px;
   font-size: 12px;
   box-sizing: border-box;
@@ -349,18 +349,18 @@ body {
 .variant-table input:focus,
 .variant-table select:focus {
   outline: none;
-  border-color: #ff6600;
+  border-color: #1f3fd1;
 }
 
 .price-range {
-  background: #f6ffed;
+  background: #dcf2e6;
   padding: 12px 16px;
   border-radius: 4px;
   margin: 12px 0;
   text-align: center;
   font-weight: 500;
-  color: #389e0d;
-  border: 1px solid #b7eb8f;
+  color: #0f6b47;
+  border: 1px solid #dcf2e6;
   font-size: 14px;
 }
 
@@ -372,7 +372,7 @@ body {
 }
 
 .toggle-section {
-  background: #fff7e6;
+  background: #fff0cc;
   padding: 12px 16px;
   border-radius: 4px;
   margin: 12px 0;
@@ -399,16 +399,16 @@ body {
 }
 
 .current-image-info {
-  background: #f0f0f0;
+  background: #dfe3ee;
   padding: 12px;
   border-radius: 4px;
   margin: 8px 0;
   font-size: 13px;
-  color: #666;
+  color: #565d78;
 }
 
 .current-image-info strong {
-  color: #333;
+  color: #161b33;
 }
 
 .image-preview {
@@ -417,8 +417,8 @@ body {
 
 /* Radio button styling for cover image selection */
 input[type="radio"] {
-  accent-color: #ff6600;
-  transform: scale(1.2);
+  accent-color: #1f3fd1;
+  transform: none;
 }
 
 /* Responsive Design */
@@ -465,7 +465,7 @@ input[type="radio"] {
     transform: scale(1);
   }
   50% {
-    transform: scale(1.05);
+    transform: none;
   }
   100% {
     transform: scale(1);
@@ -478,21 +478,21 @@ input[type="radio"] {
 
 /* Form validation styles */
 .form-control.error {
-  border-color: #ff4d4f;
+  border-color: #b3261e;
   box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.1);
 }
 
 .error-message {
-  color: #ff4d4f;
+  color: #b3261e;
   font-size: 12px;
   margin-top: 4px;
 }
 
 /* Hover effects for better UX */
 .gallery-table tr:hover td {
-  background-color: #fff2e8;
+  background-color: #eaeefc;
 }
 
 .variant-table tr:hover td {
-  background-color: #fff2e8;
+  background-color: #eaeefc;
 }

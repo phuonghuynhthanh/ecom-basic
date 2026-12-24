@@ -8,14 +8,13 @@
             <head>
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>Đăng Ký - Marketplace</title>
+                <title>Đăng Ký - ShopSWP</title>
                 <!-- Bootstrap CSS -->
                 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
                 <!-- Font Awesome -->
                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
                 <!-- Google Fonts - Inter -->
-                <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-                    rel="stylesheet">
+                
                 <!-- Global CSS với biến chung -->
                 <link rel="stylesheet" href="<c:url value='/resources/client/css/global.css' />">
                 <!-- Header CSS -->
@@ -29,17 +28,17 @@
                 <jsp:include page="../layout/header.jsp" />
 
                 <!-- Main Content -->
-                <div class="register-container">
+                <div role="main" class="register-container">
                     <div class="container">
                         <div class="row justify-content-center">
                             <div class="col-lg-6 col-md-8 col-sm-10">
                                 <div class="register-card">
                                     <!-- Header Card -->
                                     <div class="register-header">
-                                        <h2 class="register-title">
+                                        <h1 class="register-title">
                                             <i class="fas fa-user-plus me-2"></i>
                                             Đăng Ký Tài Khoản
-                                        </h2>
+                                        </h1>
                                         <p class="register-subtitle">
                                             Tạo tài khoản mới để bắt đầu mua sắm
                                         </p>

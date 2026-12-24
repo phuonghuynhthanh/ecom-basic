@@ -7,13 +7,12 @@
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Đặt lại mật khẩu - ShopMart</title>
+            <title>Đặt lại mật khẩu - ShopSWP</title>
 
             <!-- Bootstrap 5 & Font Awesome -->
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-            <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-                rel="stylesheet">
+            
 
             <!-- Global CSS -->
             <link rel="stylesheet" href="<c:url value='/resources/client/css/global.css' />">
@@ -23,7 +22,7 @@
                     min-height: 100vh;
                     display: flex;
                     align-items: center;
-                    background: #f8f9fa;
+                    background: #f6f7fb;
                     padding: 2rem 0;
                 }
 
@@ -31,7 +30,7 @@
                     background: white;
                     padding: 2rem;
                     border-radius: 1rem;
-                    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+                    box-shadow: none;
                 }
 
                 .reset-header {
@@ -64,21 +63,21 @@
                     height: 4px;
                     margin-top: 0.5rem;
                     border-radius: 2px;
-                    background-color: #e9ecef;
+                    background-color: #dfe3ee;
                 }
 
                 .password-strength.weak {
-                    background-color: #dc3545;
+                    background-color: #b3261e;
                     width: 33%;
                 }
 
                 .password-strength.medium {
-                    background-color: #ffc107;
+                    background-color: #8a5a00;
                     width: 66%;
                 }
 
                 .password-strength.strong {
-                    background-color: #28a745;
+                    background-color: #0f6b47;
                     width: 100%;
                 }
             </style>
@@ -86,7 +85,7 @@
 
         <body>
             <!-- Main Content -->
-            <div class="reset-password-container">
+            <div role="main" class="reset-password-container">
                 <div class="container">
                     <div class="row justify-content-center">
                         <div class="col-lg-5 col-md-7 col-sm-9">

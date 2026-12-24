@@ -3,12 +3,7 @@
   top: 0;
   z-index: 100;
   margin-bottom: 2rem;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 1) 0%,
-    rgba(255, 255, 255, 0.9) 80%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  background: transparent;
 }
 
 .status-message {
@@ -19,26 +14,22 @@
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: none;
   transition: all 0.3s ease;
   border: 1px solid rgba(var(--seller-primary-rgb), 0.1);
   animation: slideDown 0.5s ease-out;
 }
 
 .status-message:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+  transform: none;
+  box-shadow: none;
 }
 
 .status-icon {
   flex-shrink: 0;
   width: 48px;
   height: 48px;
-  background: linear-gradient(
-    135deg,
-    var(--seller-primary) 0%,
-    var(--seller-accent) 100%
-  );
+  background: var(--seller-primary);
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -54,12 +45,7 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: linear-gradient(
-    to bottom right,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.1) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  background: transparent;
   animation: shine 2s linear infinite;
 }
 
@@ -75,8 +61,6 @@
 .status-label {
   font-size: 0.9rem;
   color: var(--seller-text-light);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
   margin-bottom: 0.3rem;
   display: flex;
   align-items: center;
@@ -101,15 +85,15 @@
 }
 
 .toast-message.error {
-  background-color: #fef2f2;
-  border: 1px solid #fee2e2;
-  color: #dc2626;
+  background-color: #fbe9e7;
+  border: 1px solid #fbe9e7;
+  color: #b3261e;
 }
 
 .toast-message.success {
-  background-color: #f0fdf4;
-  border: 1px solid #dcfce7;
-  color: #16a34a;
+  background-color: #dcf2e6;
+  border: 1px solid #dcf2e6;
+  color: #0f6b47;
 }
 
 .toast-message i {
@@ -146,6 +130,6 @@
 
 /* Smooth hide animation */
 .status-message.hiding {
-  transform: translateY(-10px);
+  transform: none;
   opacity: 0;
 }

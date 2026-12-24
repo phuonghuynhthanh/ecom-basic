@@ -1,13 +1,13 @@
 /* Global styles for seller dashboard */
 :root {
   /* Color Scheme - Light Blue Theme */
-  --seller-primary: #5b9bd5; /* Light Blue */
-  --seller-secondary: #4a7ba7; /* Darker Blue */
-  --seller-accent: #7bb3e8; /* Lighter Blue */
+  --seller-primary: #1f3fd1; /* Light Blue */
+  --seller-secondary: #162c94; /* Darker Blue */
+  --seller-accent: #1f3fd1; /* Lighter Blue */
   --seller-bg: #f6f6f6;
   --seller-sidebar-bg: #ffffff;
-  --seller-text: #222222;
-  --seller-text-light: #757575;
+  --seller-text: #161b33;
+  --seller-text-light: #565d78;
   --seller-border: #ececec;
   --seller-hover: #e8f3fc; /* Light Blue Background */
   --seller-active: #c5e0f5; /* Pale Blue Active State */
@@ -42,7 +42,7 @@
 .seller-body {
   background-color: var(--seller-bg);
   color: var(--seller-text);
-  font-family: "Inter", sans-serif;
+  font-family: "Be Vietnam Pro", sans-serif;
   min-height: 100vh;
   margin: 0;
   padding: 0;
@@ -69,7 +69,7 @@
   background: #ffffff;
   border-radius: var(--seller-border-radius);
   padding: var(--seller-spacing-lg);
-  box-shadow: var(--seller-shadow);
+  box-shadow: none;
   position: relative;
   z-index: 1; /* Đảm bảo content nằm trên cùng */
 }
@@ -79,9 +79,9 @@
   background: #ffffff;
   padding: var(--seller-spacing-lg);
   border-radius: var(--seller-border-radius);
-  box-shadow: var(--seller-shadow);
+  box-shadow: none;
   margin-bottom: var(--seller-spacing-lg);
-  border-left: 4px solid var(--seller-primary);
+  border-left: 0;
 }
 
 .seller-page-header-content {
@@ -124,8 +124,8 @@
 
 .seller-page-actions .seller-btn-primary:hover {
   background: var(--seller-secondary);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 6px rgba(91, 155, 213, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .seller-page-actions .seller-btn-secondary {
@@ -144,7 +144,7 @@
 
 .seller-page-actions .seller-btn-secondary:hover {
   background: var(--seller-hover);
-  transform: translateY(-1px);
+  transform: none;
 }
 
 /* Typography */
@@ -167,7 +167,7 @@
   border-radius: var(--seller-border-radius);
   padding: var(--seller-spacing-lg);
   margin-bottom: var(--seller-spacing-lg);
-  box-shadow: var(--seller-shadow);
+  box-shadow: none;
 }
 
 .seller-btn {

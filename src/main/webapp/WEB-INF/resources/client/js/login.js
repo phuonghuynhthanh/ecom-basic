@@ -223,21 +223,6 @@ document.addEventListener("DOMContentLoaded", function () {
     rememberMeCheckbox.addEventListener("change", handleRememberMe);
   }
 
-  // Enter key để submit form
-  document.addEventListener("keypress", function (event) {
-    if (
-      event.key === "Enter" &&
-      document.activeElement &&
-      (document.activeElement === emailInput ||
-        document.activeElement === passwordInput)
-    ) {
-      event.preventDefault();
-      if (isFormValid) {
-        loginForm.dispatchEvent(new Event("submit"));
-      }
-    }
-  });
-
   // Khôi phục email đã lưu khi trang load
   restoreSavedEmail();
 
@@ -278,7 +263,7 @@ window.LoginPage = {
     if (rememberCheckbox) rememberCheckbox.checked = remember;
 
     if (loginForm) {
-      loginForm.dispatchEvent(new Event("submit"));
+      loginForm.requestSubmit();
     }
   },
 

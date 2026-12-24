@@ -7,9 +7,9 @@
             <div class="dashboard-header mb-4">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <h2 class="dashboard-title mb-1">
-                            <i class="fas fa-chart-line me-2"></i>Dashboard
-                        </h2>
+                        <h1 class="dashboard-title mb-1">
+                            Tổng quan
+                        </h1>
                         <p class="dashboard-subtitle mb-0">Tổng quan hoạt động kinh doanh của shop</p>
                     </div>
                     <div class="dashboard-date">
@@ -29,7 +29,7 @@
                                 <i class="fas fa-box"></i>
                             </div>
                             <div class="ms-3">
-                                <h3 class="stats-value mb-1">${totalProductsCount != null ? totalProductsCount : 0}</h3>
+                                <p class="stats-value mb-1">${totalProductsCount != null ? totalProductsCount : 0}</p>
                                 <p class="stats-label mb-0">Tổng sản phẩm</p>
                             </div>
                         </div>
@@ -44,14 +44,14 @@
                                 <i class="fas fa-dollar-sign"></i>
                             </div>
                             <div class="ms-3">
-                                <h3 class="stats-value mb-1">
+                                <p class="stats-value mb-1">
                                     <c:choose>
                                         <c:when test="${totalRevenue != null}">
                                             ${String.format("%,.0f", totalRevenue)}₫
                                         </c:when>
                                         <c:otherwise>0₫</c:otherwise>
                                     </c:choose>
-                                </h3>
+                                </p>
                                 <p class="stats-label mb-0">Doanh thu</p>
                             </div>
                         </div>
@@ -62,7 +62,7 @@
             <!-- Sales Chart -->
             <div class="seller-card mb-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="card-title mb-0">Doanh thu & Đơn hàng</h5>
+                    <h2 class="h5 card-title mb-0">Doanh thu & Đơn hàng</h2>
                     <div class="btn-group btn-group-sm" role="group">
                         <button type="button" class="btn btn-outline-primary"
                             onclick="loadSalesChart('week', event)">Tuần</button>
@@ -110,7 +110,7 @@
 
             <!-- Quick Actions -->
             <div class="seller-card mb-4">
-                <h5 class="card-title mb-3">Thao tác nhanh</h5>
+                <h2 class="h5 card-title mb-3">Thao tác nhanh</h2>
                 <div class="row g-3">
                     <div class="col-6 col-md-6">
                         <a href="<c:url value='/seller/products/create'/>" class="quick-action-card">
@@ -130,7 +130,7 @@
             <!-- Recent Orders -->
             <div class="seller-card">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="card-title mb-0">Đơn hàng gần đây</h5>
+                    <h2 class="h5 card-title mb-0">Đơn hàng gần đây</h2>
                     <a href="<c:url value='/seller/orders'/>" class="seller-btn-text">
                         Xem tất cả <i class="fas fa-arrow-right ms-1"></i>
                     </a>
@@ -217,7 +217,7 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="exportReportModalLabel">Xuất báo cáo Excel</h5>
+                        <h2 class="h5 modal-title" id="exportReportModalLabel">Xuất báo cáo Excel</h2>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
@@ -226,7 +226,7 @@
                             <div class="mb-3">
                                 <label for="reportType" class="form-label">Loại báo cáo</label>
                                 <select class="form-select" id="reportType" name="reportType"
-                                    onchange="updateReportTypeDescription()">
+                                    onchange="updateReportTypeDescription()" aria-label="Loại báo cáo">
                                     <option value="summary">Tổng quan</option>
                                     <option value="orders">Đơn hàng</option>
                                     <option value="products">Sản phẩm</option>

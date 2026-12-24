@@ -9,8 +9,8 @@
                     <div class="card-body">
                         <div class="d-flex align-items-center justify-content-between">
                             <div>
-                                <h6 class="card-title mb-1">Tổng yêu cầu</h6>
-                                <h3 class="mb-0 fw-bold">${totalPending}</h3>
+                                <h2 class="h6 card-title mb-1">Tổng yêu cầu</h2>
+                                <h2 class="h3 mb-0 fw-bold">${totalPending}</h2>
                             </div>
                             <div class="rounded-3 p-3 bg-primary bg-opacity-10">
                                 <i class="fas fa-store text-primary fs-4"></i>
@@ -26,8 +26,8 @@
                     <div class="card-body">
                         <div class="d-flex align-items-center justify-content-between">
                             <div>
-                                <h6 class="card-title mb-1">Thời gian chờ TB</h6>
-                                <h3 class="mb-0 fw-bold">
+                                <h2 class="h6 card-title mb-1">Thời gian chờ TB</h2>
+                                <h2 class="h3 mb-0 fw-bold">
                                     <c:choose>
                                         <c:when test="${totalPending > 0}">
                                             ${avgWaitingDays} ngày
@@ -36,7 +36,7 @@
                                             0 ngày
                                         </c:otherwise>
                                     </c:choose>
-                                </h3>
+                                </h2>
                             </div>
                             <div class="rounded-3 p-3 bg-warning bg-opacity-10">
                                 <i class="fas fa-clock text-warning fs-4"></i>
@@ -52,8 +52,8 @@
                     <div class="card-body">
                         <div class="d-flex align-items-center justify-content-between">
                             <div>
-                                <h6 class="card-title mb-1">Đã duyệt hôm nay</h6>
-                                <h3 class="mb-0 fw-bold">${approvedToday}</h3>
+                                <h2 class="h6 card-title mb-1">Đã duyệt hôm nay</h2>
+                                <h2 class="h3 mb-0 fw-bold">${approvedToday}</h2>
                             </div>
                             <div class="rounded-3 p-3 bg-success bg-opacity-10">
                                 <i class="fas fa-check-circle text-success fs-4"></i>
@@ -69,8 +69,8 @@
                     <div class="card-body">
                         <div class="d-flex align-items-center justify-content-between">
                             <div>
-                                <h6 class="card-title mb-1">Đã từ chối hôm nay</h6>
-                                <h3 class="mb-0 fw-bold">${rejectedToday}</h3>
+                                <h2 class="h6 card-title mb-1">Đã từ chối hôm nay</h2>
+                                <h2 class="h3 mb-0 fw-bold">${rejectedToday}</h2>
                             </div>
                             <div class="rounded-3 p-3 bg-danger bg-opacity-10">
                                 <i class="fas fa-times-circle text-danger fs-4"></i>
@@ -102,7 +102,7 @@
             <div class="card-header bg-white py-3">
                 <div class="row align-items-center">
                     <div class="col">
-                        <h5 class="mb-0">Danh sách yêu cầu đang chờ duyệt</h5>
+                        <h2 class="h5 mb-0">Danh sách yêu cầu đang chờ duyệt</h2>
                     </div>
                     <div class="col-auto">
                         <div class="dropdown">
@@ -127,8 +127,8 @@
                     <table class="table table-hover mb-0">
                         <thead class="bg-light">
                             <tr>
-                                <th class="py-3" style="width: 80px;">Shop ID</th>
-                                <th class="py-3" style="width: 80px;">User ID</th>
+                                <th class="py-3" style="width: 80px;">Mã</th>
+                                <th class="py-3" style="width: 80px;">Mã người dùng</th>
                                 <th class="py-3" style="width: 200px;">Thông tin Shop</th>
                                 <th class="py-3">Thông tin liên hệ</th>
                                 <th class="py-3" style="width: 200px;">Thông tin thanh toán</th>
@@ -156,9 +156,9 @@
                                                 <i class="fas fa-store"></i>
                                             </div>
                                             <div>
-                                                <h6 class="mb-1">
+                                                <h2 class="h6 mb-1">
                                                     <c:out value="${s.displayName}" />
-                                                </h6>
+                                                </h2>
                                                 <p class="small text-muted mb-0">
                                                     <c:out value="${s.description}" />
                                                 </p>
@@ -242,7 +242,7 @@
                                             <div class="text-muted mb-3">
                                                 <i class="fas fa-inbox fa-3x"></i>
                                             </div>
-                                            <h6 class="fw-medium mb-1">Không có yêu cầu nào</h6>
+                                            <h2 class="h6 fw-medium mb-1">Không có yêu cầu nào</h2>
                                             <p class="text-muted small mb-0">Tất cả yêu cầu đã được xử lý</p>
                                         </div>
                                     </td>
@@ -264,11 +264,11 @@
                         <nav aria-label="Page navigation">
                             <ul class="pagination pagination-sm mb-0">
                                 <li class="page-item disabled">
-                                    <a class="page-link" href="#"><i class="fas fa-chevron-left"></i></a>
+                                    <span class="page-link" aria-hidden="true"><i class="fas fa-chevron-left"></i></span>
                                 </li>
-                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item active"><span class="page-link" aria-current="page">1</span></li>
                                 <li class="page-item disabled">
-                                    <a class="page-link" href="#"><i class="fas fa-chevron-right"></i></a>
+                                    <span class="page-link" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
                                 </li>
                             </ul>
                         </nav>

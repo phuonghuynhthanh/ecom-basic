@@ -467,10 +467,10 @@ function showLoading() {
         align-items: center;
         gap: 12px;
         z-index: 10000;
-        transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         max-width: 320px;
         min-width: 280px;
-        border-left: 4px solid;
+
     }
 
     .notification-toast.show {
@@ -485,14 +485,14 @@ function showLoading() {
     .notification-toast span {
         font-size: 15px;
         font-weight: 500;
-        color: #333;
+        color: #161b33;
         flex: 1;
     }
 
     .toast-close {
         background: none;
         border: none;
-        color: #999;
+        color: #565d78;
         cursor: pointer;
         padding: 4px;
         display: flex;
@@ -507,7 +507,7 @@ function showLoading() {
 
     .toast-close:hover {
         background: rgba(0, 0, 0, 0.05);
-        color: #333;
+        color: #161b33;
     }
 
     .toast-close i {
@@ -524,21 +524,21 @@ function showLoading() {
     }
 
     .notification-warning {
-        border-left-color: #ff9800;
+        border-left-color: #8a5a00;
         background: linear-gradient(135deg, #ffffff 0%, #fff8f0 100%);
     }
 
     .notification-warning i {
-        color: #ff9800;
+        color: #8a5a00;
     }
 
     .notification-info {
-        border-left-color: #2196f3;
-        background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+        border-left-color: #1f3fd1;
+        background: linear-gradient(135deg, #ffffff 0%, #eaeefc 100%);
     }
 
     .notification-info i {
-        color: #2196f3;
+        color: #1f3fd1;
     }
 
     @keyframes shake {

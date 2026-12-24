@@ -11,7 +11,7 @@
             </div>
             <div class="col-6 col-md-3">
                 <label class="form-label">Trạng thái</label>
-                <select class="form-select" name="status">
+                <select class="form-select" name="status" aria-label="Trạng thái">
                     <option value="" ${filterStatus == null ? 'selected' : ''}>Tất cả</option>
                     <option value="ACTIVE" ${filterStatus == 'ACTIVE' ? 'selected' : ''}>Đang hoạt động</option>
                     <option value="INACTIVE" ${filterStatus == 'INACTIVE' ? 'selected' : ''}>Đã khóa</option>
@@ -19,7 +19,7 @@
             </div>
             <div class="col-6 col-md-3">
                 <label class="form-label">Vai trò</label>
-                <select class="form-select" name="role">
+                <select class="form-select" name="role" aria-label="Vai trò">
                     <option value="" ${empty filterRole ? 'selected' : ''}>Tất cả</option>
                     <c:forEach var="r" items="${roles}">
                         <option value="${r.name}" ${filterRole == r.name ? 'selected' : ''}>${r.name}</option>
@@ -28,7 +28,7 @@
             </div>
             <div class="col-6 col-md-2">
                 <label class="form-label">Kích thước trang</label>
-                <select class="form-select" name="size">
+                <select class="form-select" name="size" aria-label="Số dòng mỗi trang">
                     <c:set var="ps" value="${pageSize != null ? pageSize : 10}"/>
                     <option value="10" ${ps == 10 ? 'selected' : ''}>10</option>
                     <option value="20" ${ps == 20 ? 'selected' : ''}>20</option>
@@ -50,19 +50,19 @@
     <div class="card-header bg-white py-3">
         <div class="row align-items-center">
             <div class="col">
-                <h5 class="mb-0">Danh sách người dùng</h5>
+                <h2 class="h5 mb-0">Danh sách người dùng</h2>
             </div>
             <div class="col-auto d-none">
                 <form method="get" action="${pageContext.request.contextPath}/admin/user" class="d-flex gap-2">
                     <input type="hidden" name="page" value="1"/>
                     <input type="hidden" name="size" value="${pageSize != null ? pageSize : 10}"/>
                     <input type="text" name="q" value="${q}" class="form-control form-control-sm" placeholder="Tìm tên, email hoặc SĐT"/>
-                    <select name="status" class="form-select form-select-sm">
+                    <select name="status" class="form-select form-select-sm" aria-label="Trạng thái">
                         <option value="" ${filterStatus == null ? 'selected' : ''}>Tất cả trạng thái</option>
                         <option value="ACTIVE" ${filterStatus == 'ACTIVE' ? 'selected' : ''}>Đang hoạt động</option>
                         <option value="INACTIVE" ${filterStatus == 'INACTIVE' ? 'selected' : ''}>Đã khóa</option>
                     </select>
-                    <select name="role" class="form-select form-select-sm">
+                    <select name="role" class="form-select form-select-sm" aria-label="Vai trò">
                         <option value="" ${empty filterRole ? 'selected' : ''}>Tất cả vai trò</option>
                         <c:forEach var="r" items="${roles}">
                             <option value="${r.name}" ${filterRole == r.name ? 'selected' : ''}>${r.name}</option>
@@ -145,7 +145,7 @@
                                 <div class="modal-dialog">
                                     <div class="modal-content">
                                         <div class="modal-header">
-                                            <h5 class="modal-title">Khóa tài khoản #${u.id}</h5>
+                                            <h2 class="h5 modal-title">Khóa tài khoản #${u.id}</h2>
                                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                         </div>
                                         <form method="post" action="${pageContext.request.contextPath}/admin/user/${u.id}/deactivate">
@@ -176,7 +176,7 @@
                                 <div class="text-muted mb-3">
                                     <i class="fas fa-users fa-3x"></i>
                                 </div>
-                                <h6 class="fw-medium mb-1">Chưa có người dùng nào</h6>
+                                <h2 class="h6 fw-medium mb-1">Chưa có người dùng nào</h2>
                                 <p class="text-muted small mb-0">Hệ thống chưa ghi nhận người dùng</p>
                             </div>
                         </td>
@@ -197,11 +197,11 @@
                         <c:set var="prevPage" value="${currentPage - 1}" />
                         <c:set var="nextPage" value="${currentPage + 1}" />
                         <li class="page-item ${currentPage <= 1 ? 'disabled' : ''}">
-                            <a class="page-link" href="<c:url value='/admin/user'><c:param name='page' value='${prevPage}'/><c:param name='size' value='${pageSize}'/><c:param name='q' value='${q}'/><c:param name='status' value='${filterStatus}'/><c:param name='role' value='${filterRole}'/></c:url>"><i class="fas fa-chevron-left"></i></a>
+                            <a class="page-link" href="<c:url value='/admin/user'><c:param name='page' value='${prevPage}'/><c:param name='size' value='${pageSize}'/><c:param name='q' value='${q}'/><c:param name='status' value='${filterStatus}'/><c:param name='role' value='${filterRole}'/></c:url>"><i class="fas fa-chevron-left" aria-hidden="true"></i><span class="visually-hidden">Trang trước</span></a>
                         </li>
-                        <li class="page-item disabled"><a class="page-link" href="#">${currentPage}</a></li>
+                        <li class="page-item disabled"><span class="page-link" aria-current="page">${currentPage}</span></li>
                         <li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}">
-                            <a class="page-link" href="<c:url value='/admin/user'><c:param name='page' value='${nextPage}'/><c:param name='size' value='${pageSize}'/><c:param name='q' value='${q}'/><c:param name='status' value='${filterStatus}'/><c:param name='role' value='${filterRole}'/></c:url>"><i class="fas fa-chevron-right"></i></a>
+                            <a class="page-link" href="<c:url value='/admin/user'><c:param name='page' value='${nextPage}'/><c:param name='size' value='${pageSize}'/><c:param name='q' value='${q}'/><c:param name='status' value='${filterStatus}'/><c:param name='role' value='${filterRole}'/></c:url>"><i class="fas fa-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Trang sau</span></a>
                         </li>
                     </ul>
                 </nav>

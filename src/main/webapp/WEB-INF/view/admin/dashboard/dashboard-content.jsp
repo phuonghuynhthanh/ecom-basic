@@ -5,7 +5,7 @@
         <div class="admin-dashboard">
             <!-- Title and Export Button -->
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h1 class="h3 mb-0 text-gray-800">Bảng điều khiển</h1>
+                <h2 class="h5 mb-0">Số liệu toàn sàn</h2>
                 <div class="d-flex gap-2">
                     <button class="btn btn-success btn-sm" onclick="openExportModal()">
                         <i class="fas fa-file-excel me-1"></i>Xuất báo cáo Excel
@@ -23,7 +23,7 @@
                                 <i class="fas fa-users"></i>
                             </div>
                             <div class="stats-info">
-                                <h3 class="stats-number">${totalUsers}</h3>
+                                <h2 class="h3 stats-number">${totalUsers}</h2>
                                 <p class="stats-label">Tổng người dùng</p>
                                 <span class="stats-change positive">
                                     <i class="fas fa-users"></i> Hệ thống
@@ -41,7 +41,7 @@
                                 <i class="fas fa-user-check"></i>
                             </div>
                             <div class="stats-info">
-                                <h3 class="stats-number">${activeUsers}</h3>
+                                <h2 class="h3 stats-number">${activeUsers}</h2>
                                 <p class="stats-label">Người dùng hoạt động</p>
                                 <span class="stats-change positive">
                                     <i class="fas fa-arrow-up"></i> ${activeUserPercentage}%
@@ -59,7 +59,7 @@
                                 <i class="fas fa-shopping-cart"></i>
                             </div>
                             <div class="stats-info">
-                                <h3 class="stats-number">${totalOrders}</h3>
+                                <h2 class="h3 stats-number">${totalOrders}</h2>
                                 <p class="stats-label">Tổng đơn hàng</p>
                                 <span class="stats-change positive">
                                     <i class="fas fa-check-circle"></i> Hệ thống
@@ -77,7 +77,7 @@
                                 <i class="fas fa-box"></i>
                             </div>
                             <div class="stats-info">
-                                <h3 class="stats-number">${totalProducts}</h3>
+                                <h2 class="h3 stats-number">${totalProducts}</h2>
                                 <p class="stats-label">Tổng sản phẩm</p>
                                 <span class="stats-change positive">
                                     <i class="fas fa-check-circle"></i> Hệ thống
@@ -93,13 +93,13 @@
                 <div class="col-12">
                     <div class="dashboard-card">
                         <div class="card-header d-flex justify-content-between align-items-center">
-                            <h5 class="card-title mb-0">
+                            <h2 class="h5 card-title mb-0">
                                 <i class="fas fa-chart-line me-2"></i>
                                 Biểu đồ đơn hàng theo thời gian
-                            </h5>
+                            </h2>
                             <div class="card-tools">
                                 <select class="form-select form-select-sm" id="activityPeriod"
-                                    onchange="loadChartData()">
+                                    onchange="loadChartData()" aria-label="Khoảng thời gian">
                                     <option value="today">Hôm nay</option>
                                     <option value="week">Tuần này</option>
                                     <option value="month" selected>Tháng này</option>
@@ -116,7 +116,7 @@
                                             <i class="fas fa-shopping-cart" style="color: rgb(75, 192, 192);"></i>
                                         </div>
                                         <div class="stat-content">
-                                            <h4 id="summaryTotalOrders">0</h4>
+                                            <h2 class="h4" id="summaryTotalOrders">0</h2>
                                             <p>Tổng đơn hàng</p>
                                         </div>
                                     </div>
@@ -127,18 +127,18 @@
                                             <i class="fas fa-clock" style="color: rgb(255, 205, 86);"></i>
                                         </div>
                                         <div class="stat-content">
-                                            <h4 id="summaryPending">0</h4>
+                                            <h2 class="h4" id="summaryPending">0</h2>
                                             <p>Chờ xử lý</p>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-md-3">
                                     <div class="summary-stat">
-                                        <div class="stat-icon" style="background: rgba(54, 162, 235, 0.1);">
+                                        <div class="stat-icon" style="background: rgba(31, 63, 209, 0.1);">
                                             <i class="fas fa-check-circle" style="color: rgb(54, 162, 235);"></i>
                                         </div>
                                         <div class="stat-content">
-                                            <h4 id="summaryPaid">0</h4>
+                                            <h2 class="h4" id="summaryPaid">0</h2>
                                             <p>Đã thanh toán</p>
                                             <small class="text-success" id="successRate"></small>
                                         </div>
@@ -150,7 +150,7 @@
                                             <i class="fas fa-times-circle" style="color: rgb(255, 99, 132);"></i>
                                         </div>
                                         <div class="stat-content">
-                                            <h4 id="summaryCanceled">0</h4>
+                                            <h2 class="h4" id="summaryCanceled">0</h2>
                                             <p>Đã hủy</p>
                                             <small class="text-danger" id="cancelRate"></small>
                                         </div>
@@ -173,9 +173,9 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title">
+                        <h2 class="h5 modal-title">
                             <i class="fas fa-file-excel me-2"></i>Xuất báo cáo Excel
-                        </h5>
+                        </h2>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
                     <div class="modal-body">
@@ -184,7 +184,7 @@
                                 <label class="form-label fw-bold">
                                     <i class="fas fa-file-alt me-1"></i>Loại báo cáo
                                 </label>
-                                <select class="form-select" id="reportType" name="reportType">
+                                <select class="form-select" id="reportType" name="reportType" aria-label="Loại báo cáo">
                                     <option value="summary">Tổng quan (Thống kê tổng hợp)</option>
                                     <option value="users">Người dùng (Toàn hệ thống - không theo thời gian)</option>
                                     <option value="orders">Đơn hàng (Theo thời gian)</option>
@@ -310,7 +310,7 @@
                                 label: 'Đơn đã thanh toán',
                                 data: data.paidOrders,
                                 borderColor: 'rgb(54, 162, 235)',
-                                backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                                backgroundColor: 'rgba(31, 63, 209, 0.1)',
                                 borderWidth: 2,
                                 tension: 0.4,
                                 fill: true,
@@ -454,13 +454,13 @@
             .dashboard-card {
                 background: white;
                 border-radius: 8px;
-                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+                box-shadow: none;
                 margin-bottom: 20px;
             }
 
             .dashboard-card .card-header {
                 padding: 15px 20px;
-                border-bottom: 1px solid #e3e6f0;
+                border-bottom: 1px solid #dfe3ee;
                 background: transparent;
             }
 
@@ -468,7 +468,7 @@
                 margin: 0;
                 font-size: 1.1rem;
                 font-weight: 600;
-                color: #5a5c69;
+                color: #161b33;
             }
 
             .dashboard-card .card-body {
@@ -485,7 +485,7 @@
 
             #chartSummary {
                 padding: 15px 0;
-                border-bottom: 1px solid #e3e6f0;
+                border-bottom: 1px solid #dfe3ee;
                 margin-bottom: 20px;
             }
 
@@ -494,7 +494,7 @@
                 align-items: center;
                 gap: 15px;
                 padding: 15px;
-                background: #f8f9fc;
+                background: #f6f7fb;
                 border-radius: 8px;
                 height: 100%;
             }
@@ -517,13 +517,13 @@
                 margin: 0;
                 font-size: 24px;
                 font-weight: 700;
-                color: #2c3e50;
+                color: #161b33;
             }
 
             .summary-stat .stat-content p {
                 margin: 0;
                 font-size: 13px;
-                color: #7f8c8d;
+                color: #565d78;
             }
 
             .summary-stat .stat-content small {
@@ -535,8 +535,8 @@
             #reportTypeHelp {
                 margin-top: 8px;
                 padding: 8px 12px;
-                background: #f0f8ff;
-                border-left: 3px solid #0dcaf0;
+                background: #eaeefc;
+                border-left: 0;
                 border-radius: 4px;
                 font-size: 13px;
                 color: #055160;
@@ -547,12 +547,12 @@
             }
 
             .form-label.fw-bold {
-                color: #2c3e50;
+                color: #161b33;
                 margin-bottom: 8px;
             }
 
             .form-label.fw-bold i {
-                color: #3498db;
+                color: #1f3fd1;
             }
 
             .alert-info ul {

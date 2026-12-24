@@ -21,7 +21,7 @@
                         background: #fff;
                         border-radius: 12px;
                         padding: 20px;
-                        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+                        box-shadow: none;
                     }
 
                     .order-row {
@@ -45,8 +45,8 @@
                     }
 
                     .status-PENDING_CONFIRM {
-                        background: #fff3cd;
-                        color: #856404;
+                        background: #fff0cc;
+                        color: #8a5a00;
                     }
 
                     .status-PENDING_PAYMENT {
@@ -60,7 +60,7 @@
                     }
 
                     .status-CANCELED {
-                        background: #f8d7da;
+                        background: #fbe9e7;
                         color: #842029;
                     }
                 </style>
@@ -70,11 +70,11 @@
             </head>
 
             <body>
-                <div class="orders-container">
+                <div role="main" class="orders-container">
                     <div class="orders-card">
                         <div class="d-flex justify-content-between align-items-center mb-3"
-                            style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
-                            <h4 class="mb-0"><i class="fas fa-box me-2"></i>Đơn hàng của tôi</h4>
+                            style="flex-wrap:wrap; gap:12px;">
+                            <h1 class="mb-0"><i class="fas fa-box me-2"></i>Đơn hàng của tôi</h1>
                             <div style="display:flex; gap:10px;">
                                 <a href="${pageContext.request.contextPath}/orders/reviews"
                                     class="btn btn-sm btn-primary"
@@ -89,7 +89,7 @@
                         <c:choose>
                             <c:when test="${empty orders}">
                                 <div class="text-center py-5 text-muted">
-                                    <i class="fas fa-box-open" style="font-size:48px; color:#ddd"></i>
+                                    <i class="fas fa-box-open" style="font-size:48px; color:#dfe3ee"></i>
                                     <p class="mt-3">Bạn chưa có đơn hàng nào.</p>
                                 </div>
                             </c:when>

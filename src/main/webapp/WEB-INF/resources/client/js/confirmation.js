@@ -162,10 +162,10 @@
       right: "24px",
       background:
         type === "success"
-          ? "#52c41a"
+          ? "#0f6b47"
           : type === "error"
-          ? "#ff4d4f"
-          : "#1890ff",
+          ? "#b3261e"
+          : "#1f3fd1",
       color: "white",
       padding: "16px 24px",
       borderRadius: "8px",

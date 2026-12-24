@@ -19,7 +19,7 @@ public interface ShopRepository extends JpaRepository<Shop, Long>, JpaSpecificat
     Optional<Shop> findByDisplayName(String exampleShop);
     
     // Lấy top shops đã verify, rating >= 4 sao, sắp xếp theo rating
-    @Query("SELECT s FROM Shop s WHERE s.verifyStatus = 'VERIFIED' AND s.ratingAvg >= 4.0 ORDER BY s.ratingAvg DESC, s.id DESC")
+    @Query("SELECT s FROM Shop s WHERE s.verifyStatus = 'APPROVED' AND s.ratingAvg >= 4.0 ORDER BY s.ratingAvg DESC, s.id DESC")
     List<Shop> findTopShops(Pageable pageable);
     
     // Lấy tất cả shops có rating >= 4 sao (để test)

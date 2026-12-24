@@ -8,7 +8,7 @@
             <head>
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>Đăng Nhập - Marketplace</title>
+                <title>Đăng Nhập - ShopSWP</title>
 
                 <!-- Bootstrap 5 CSS -->
                 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -17,15 +17,12 @@
                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
                 <!-- Google Fonts - Inter -->
-                <link rel="preconnect" href="https://fonts.googleapis.com">
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-                <link
-                    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-                    rel="stylesheet">
+                
+                
+                
 
                 <!-- Global CSS -->
                 <link rel="stylesheet" href="<c:url value='/resources/client/css/global.css'/>">
-                <link rel="stylesheet" href="<c:url value='/resources/client/css/header.css'/>">
 
                 <!-- CSS riêng cho trang đăng nhập -->
                 <link rel="stylesheet" href="<c:url value='/resources/client/css/login.css'/>">
@@ -36,7 +33,7 @@
                 <jsp:include page="../layout/header.jsp" />
 
                 <!-- Main Content -->
-                <div class="login-container">
+                <div role="main" class="login-container">
                     <div class="container">
                         <div class="row justify-content-center">
                             <div class="col-lg-4 col-md-6 col-sm-8">

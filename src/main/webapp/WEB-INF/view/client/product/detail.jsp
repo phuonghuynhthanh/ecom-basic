@@ -22,7 +22,7 @@
                 <jsp:include page="../layout/header.jsp" />
 
                 <!-- Product Container -->
-                <div class="product-container">
+                <div role="main" class="product-container">
                     <!-- Breadcrumb -->
                     <nav class="breadcrumb-nav">
                         <a href="<c:url value='/'/>">
@@ -83,7 +83,7 @@
 
                                         <!-- Variant Images -->
                                         <c:forEach var="v" items="${variants}">
-                                            <c:if test="${not empty v.imageUrl}">
+                                            <c:if test="${not empty v.imageUrl && v.imageUrl != product.imageUrl}">
                                                 <div class="carousel-slide">
                                                     <img src="<c:url value='/images/${v.imageUrl}'/>" alt="${v.name}">
                                                 </div>
@@ -93,10 +93,10 @@
                                 </div>
 
                                 <!-- Navigation Buttons -->
-                                <button class="carousel-nav prev" type="button" aria-label="Previous">
+                                <button class="carousel-nav prev" type="button" aria-label="Ảnh trước">
                                     <i class="fas fa-chevron-left"></i>
                                 </button>
-                                <button class="carousel-nav next" type="button" aria-label="Next">
+                                <button class="carousel-nav next" type="button" aria-label="Ảnh sau">
                                     <i class="fas fa-chevron-right"></i>
                                 </button>
 
@@ -111,14 +111,14 @@
                                 <c:choose>
                                     <c:when test="${not empty product.imageUrl}">
                                         <!-- Thumbnail ảnh đại diện luôn đầu tiên và active -->
-                                        <button type="button" class="thumbnail active">
+                                        <button type="button" aria-label="Xem ảnh này" class="thumbnail active">
                                             <img src="<c:url value='/images/${product.imageUrl}'/>" alt="">
                                         </button>
 
                                         <!-- Thumbnails ảnh phụ (bỏ qua ảnh trùng với ảnh đại diện) -->
                                         <c:forEach var="img" items="${product.imageUrls}">
                                             <c:if test="${img != product.imageUrl}">
-                                                <button type="button" class="thumbnail">
+                                                <button type="button" aria-label="Xem ảnh này" class="thumbnail">
                                                     <img src="<c:url value='/images/${img}'/>" alt="">
                                                 </button>
                                             </c:if>
@@ -129,14 +129,14 @@
                                         <c:choose>
                                             <c:when test="${not empty product.imageUrls}">
                                                 <c:forEach var="img" items="${product.imageUrls}" varStatus="status">
-                                                    <button type="button"
+                                                    <button type="button" aria-label="Xem ảnh này"
                                                         class="thumbnail ${status.index == 0 ? 'active' : ''}">
                                                         <img src="<c:url value='/images/${img}'/>" alt="">
                                                     </button>
                                                 </c:forEach>
                                             </c:when>
                                             <c:otherwise>
-                                                <button type="button" class="thumbnail active">
+                                                <button type="button" aria-label="Xem ảnh này" class="thumbnail active">
                                                     <img src="https://via.placeholder.com/100x100?text=No+Image" alt="">
                                                 </button>
                                             </c:otherwise>
@@ -146,8 +146,8 @@
 
                                 <!-- Variant Thumbnails -->
                                 <c:forEach var="v" items="${variants}">
-                                    <c:if test="${not empty v.imageUrl}">
-                                        <button type="button" class="thumbnail">
+                                    <c:if test="${not empty v.imageUrl && v.imageUrl != product.imageUrl}">
+                                        <button type="button" aria-label="Xem ảnh này" class="thumbnail">
                                             <img src="<c:url value='/images/${v.imageUrl}'/>" alt="${v.name}">
                                         </button>
                                     </c:if>
@@ -167,13 +167,7 @@
                                         <fmt:formatNumber value="${avgRating != null ? avgRating : 0}"
                                             maxFractionDigits="1" />
                                     </span>
-                                    <div class="stars" title="Đánh giá trung bình">
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                        <i class="fas fa-star"></i>
-                                    </div>
+                                    <div class="stars"><i class="fas fa-star" aria-hidden="true"></i></div>
                                     <span class="rating-count">(${reviewCount}) đánh giá</span>
                                 </div>
                                 <span class="divider"></span>
@@ -194,17 +188,12 @@
                             <!-- Price Section -->
                             <div class="price-section">
                                 <div class="price-wrapper">
-                                    <c:if test="${product.price > 0}">
-                                        <span class="original-price">
-                                            <fmt:formatNumber value="${product.price * 1.2}" type="number"
-                                                maxFractionDigits="0" />₫
-                                        </span>
-                                    </c:if>
+                                    
                                     <span class="current-price">
                                         <fmt:formatNumber value="${product.price}" type="number"
                                             maxFractionDigits="0" />₫
                                     </span>
-                                    <span class="discount-badge">-20%</span>
+                                    
                                 </div>
                             </div>
 
@@ -229,7 +218,7 @@
                                                                 alt="${v.name}" class="variant-image">
                                                         </c:if>
                                                         <span>${v.name}</span>
-                                                        <c:if test="${v.price != null && v.price > 0}">
+                                                        <c:if test="${v.price != null && v.price > product.price}">
                                                             <span class="variant-price-display">
                                                                 +
                                                                 <fmt:formatNumber value="${v.price - product.price}"
@@ -248,12 +237,12 @@
                                     <div class="quantity-label">Số lượng</div>
                                     <div style="display: flex; align-items: center; gap: 16px;">
                                         <div class="quantity-control">
-                                            <button type="button" class="quantity-btn" id="qtyMinus">
+                                            <button type="button" class="quantity-btn" id="qtyMinus" aria-label="Giảm số lượng">
                                                 <i class="fas fa-minus"></i>
                                             </button>
-                                            <input type="number" name="quantity" id="quantity" class="quantity-input"
+                                            <input type="number" name="quantity" id="quantity" aria-label="Số lượng" class="quantity-input"
                                                 value="1" min="1" max="999">
-                                            <button type="button" class="quantity-btn" id="qtyPlus">
+                                            <button type="button" class="quantity-btn" id="qtyPlus" aria-label="Tăng số lượng">
                                                 <i class="fas fa-plus"></i>
                                             </button>
                                         </div>
@@ -285,22 +274,7 @@
                             </form>
 
                             <!-- Additional Info -->
-                            <div style="padding: 16px; background: #f5f5f5; border-radius: 8px; margin-top: 16px;">
-                                <div style="display: flex; gap: 24px; flex-wrap: wrap;">
-                                    <div style="display: flex; align-items: center; gap: 8px;">
-                                        <i class="fas fa-shield-alt" style="color: #ee4d2d;"></i>
-                                        <span style="font-size: 14px;">Đảm bảo chính hãng</span>
-                                    </div>
-                                    <div style="display: flex; align-items: center; gap: 8px;">
-                                        <i class="fas fa-truck" style="color: #ee4d2d;"></i>
-                                        <span style="font-size: 14px;">Miễn phí vận chuyển</span>
-                                    </div>
-                                    <div style="display: flex; align-items: center; gap: 8px;">
-                                        <i class="fas fa-undo" style="color: #ee4d2d;"></i>
-                                        <span style="font-size: 14px;">Đổi trả trong 7 ngày</span>
-                                    </div>
-                                </div>
-                            </div>
+                            <p class="sold-by">Bán bởi <a href="<c:url value='/products'><c:param name='q' value='${product.shop.displayName}'/></c:url>"><c:out value="${product.shop.displayName}"/></a>. Phí giao hàng được tính ở bước thanh toán.</p>
                         </div>
                     </div>
 
@@ -308,16 +282,12 @@
                     <div class="description-section">
                         <div class="description-header">
                             <div class="description-title-wrapper">
-                                <i class="fas fa-file-alt"></i>
                                 <h2 class="description-title">Chi tiết sản phẩm</h2>
                             </div>
                         </div>
-                        <div class="description-content">
-                            <c:choose>
+                        <div class="description-content"><c:choose>
                                 <c:when test="${not empty product.description}">
-                                    <div class="description-text">
-                                        ${product.description}
-                                    </div>
+                                    <p class="description-text"><c:out value="${product.description}"/></p>
                                 </c:when>
                                 <c:otherwise>
                                     <div class="no-description">
@@ -333,27 +303,26 @@
                     <div class="description-section" id="reviews" style="margin-top: 32px;">
                         <div class="description-header">
                             <div class="description-title-wrapper">
-                                <i class="fas fa-comments"></i>
                                 <h2 class="description-title">Đánh giá sản phẩm</h2>
                             </div>
                         </div>
 
                         <c:if test="${not empty sessionScope.id}">
                             <div
-                                style="background:#f0f9ff; border:1px solid #bae6fd; color:#0c4a6e; padding:12px 16px; border-radius:8px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                                style="background:#eaeefc; border:1px solid #eaeefc; color:#0c4a6e; padding:12px 16px; border-radius:8px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
                                 <div style="display:flex; align-items:center; gap:8px;">
                                     <i class="fas fa-info-circle"></i>
                                     <span>Hãy vào trang <strong>Đánh giá sản phẩm đã mua</strong> để gửi nhận xét của
                                         bạn.</span>
                                 </div>
-                                <!-- <a href="${pageContext.request.contextPath}/orders/reviews" class="btn-review" style="background:#0ea5e9; padding:8px 14px; border-radius:8px; text-decoration:none; color:#fff;">
+                                <!-- <a href="${pageContext.request.contextPath}/orders/reviews" class="btn-review" style="background:#1f3fd1; padding:8px 14px; border-radius:8px; text-decoration:none; color:#fff;">
                     <i class="fas fa-star"></i> Đánh giá ngay
                 </a> -->
                             </div>
                         </c:if>
                         <c:if test="${empty sessionScope.id}">
                             <div
-                                style="background:#fffbe6; border:1px solid #ffe58f; color:#ad6800; padding:12px 16px; border-radius:8px; margin-bottom:16px;">
+                                style="background:#fff0cc; border:1px solid #fff0cc; color:#8a5a00; padding:12px 16px; border-radius:8px; margin-bottom:16px;">
                                 Vui lòng đăng nhập và hoàn tất mua hàng để đánh giá sản phẩm này.
                             </div>
                         </c:if>
@@ -362,29 +331,29 @@
                             <c:choose>
                                 <c:when test="${reviewCount == 0}">
                                     <div
-                                        style="color:#666; background:#fafafa; border:1px dashed #ddd; padding:16px; border-radius:8px;">
+                                        style="color:#565d78; background:#f6f7fb; border:1px dashed #dfe3ee; padding:16px; border-radius:8px;">
                                         Chưa có đánh giá nào. Hãy là người đầu tiên chia sẻ cảm nhận!
                                     </div>
                                 </c:when>
                                 <c:otherwise>
                                     <c:if test="${empty reviews}">
                                         <div
-                                            style="color:#666; background:#fffbe6; border:1px solid #ffe58f; padding:16px; border-radius:8px;">
+                                            style="color:#565d78; background:#fff0cc; border:1px solid #fff0cc; padding:16px; border-radius:8px;">
                                             Không có đánh giá nào ở trang này. Vui lòng chọn trang khác.
                                         </div>
                                     </c:if>
                                     <c:forEach var="rv" items="${reviews}">
                                         <div
-                                            style="background:#fff; border:1px solid #eee; border-radius:8px; padding:12px 16px;">
+                                            style="background:#fff; border:1px solid #dfe3ee; border-radius:8px; padding:12px 16px;">
                                             <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
                                                 <strong>${rv.user.fullName}</strong>
-                                                <span style="color:#999;">• ${rv.createdAt}</span>
+                                                <span style="color:#565d78;">• ${rv.createdAt}</span>
                                             </div>
-                                            <div style="color:#f59e0b; margin-bottom:6px;">${rv.rating} ⭐</div>
+                                            <div style="color:#8a5a00; margin-bottom:6px;"><i class="fas fa-star" aria-hidden="true"></i> ${rv.rating}/5</div>
                                             <c:if test="${not empty rv.title}">
-                                                <div style="font-weight:600; margin-bottom:4px;">${rv.title}</div>
+                                                <div style="font-weight:600; margin-bottom:4px;"><c:out value="${rv.title}"/></div>
                                             </c:if>
-                                            <div style="white-space:pre-wrap;">${rv.comment}</div>
+                                            <div style="white-space:pre-wrap;"><c:out value="${rv.comment}"/></div>
                                         </div>
                                     </c:forEach>
                                     <c:if test="${reviewTotalPages >= 1}">
@@ -399,7 +368,7 @@
                                                     </c:if>
                                                 </c:url>
                                                 <a href="${prevReviewUrl}#reviews"
-                                                    style="padding:8px 12px; border:1px solid #ddd; border-radius:6px; text-decoration:none; color:#0f172a; background:#fff;">«</a>
+                                                    style="padding:8px 12px; border:1px solid #dfe3ee; border-radius:6px; text-decoration:none; color:#161b33; background:#fff;">«</a>
                                             </c:if>
                                             <c:forEach var="i" begin="1" end="${reviewTotalPages}">
                                                 <c:url var="reviewPageUrl" value='/product/${product.id}'>
@@ -412,11 +381,11 @@
                                                 <c:choose>
                                                     <c:when test="${i == reviewCurrentPage}">
                                                         <span
-                                                            style="padding:8px 12px; border-radius:6px; background:#0ea5e9; color:#fff; font-weight:600;">${i}</span>
+                                                            style="padding:8px 12px; border-radius:6px; background:#1f3fd1; color:#fff; font-weight:600;">${i}</span>
                                                     </c:when>
                                                     <c:otherwise>
                                                         <a href="${reviewPageUrl}#reviews"
-                                                            style="padding:8px 12px; border:1px solid #ddd; border-radius:6px; text-decoration:none; color:#0f172a;">${i}</a>
+                                                            style="padding:8px 12px; border:1px solid #dfe3ee; border-radius:6px; text-decoration:none; color:#161b33;">${i}</a>
                                                     </c:otherwise>
                                                 </c:choose>
                                             </c:forEach>
@@ -429,7 +398,7 @@
                                                     </c:if>
                                                 </c:url>
                                                 <a href="${nextReviewUrl}#reviews"
-                                                    style="padding:8px 12px; border:1px solid #ddd; border-radius:6px; text-decoration:none; color:#0f172a; background:#fff;">»</a>
+                                                    style="padding:8px 12px; border:1px solid #dfe3ee; border-radius:6px; text-decoration:none; color:#161b33; background:#fff;">»</a>
                                             </c:if>
                                         </div>
                                     </c:if>
@@ -442,20 +411,7 @@
                 <jsp:include page="../layout/footer.jsp" />
 
                 <!-- Inline Debug Script -->
-                <script>
-                    console.log("=== INLINE SCRIPT IN DETAIL.JSP ===");
-                    console.log("Page URL:", window.location.href);
-                    console.log("Document readyState:", document.readyState);
-
-                    setTimeout(() => {
-                        console.log("--- Element Check (after 100ms) ---");
-                        console.log("qtyMinus:", document.getElementById("qtyMinus"));
-                        console.log("qtyPlus:", document.getElementById("qtyPlus"));
-                        console.log("quantity input:", document.getElementById("quantity"));
-                        console.log("addToCartBtn:", document.getElementById("addToCartBtn"));
-                        console.log("buyNowBtn:", document.getElementById("buyNowBtn"));
-                    }, 100);
-                </script>
+                
 
                 <!-- Product Detail JavaScript -->
                 <script

@@ -7,7 +7,7 @@
             <div class="seller-sidebar-header">
                 <a href="<c:url value='/seller'/>" class="seller-sidebar-brand">
                     <i class="fas fa-store"></i>
-                    <span class="seller-sidebar-logo-text">ShopMart Seller</span>
+                    <span class="seller-sidebar-logo-text">Người bán</span>
                 </a>
             </div>
 
@@ -21,7 +21,7 @@
                             <a href="<c:url value='/seller'/>"
                                 class="nav-link ${(pageContext.request.servletPath.equals('/seller') || pageContext.request.servletPath.contains('/dashboard/')) && !pageContext.request.servletPath.contains('/products') ? 'active' : ''}">
                                 <i class="fas fa-chart-line"></i>
-                                <span class="nav-link-text">Dashboard</span>
+                                <span class="nav-link-text">Tổng quan</span>
                             </a>
                         </li>
                     </ul>
@@ -32,7 +32,7 @@
                     <div class="nav-section-title">Quản lý cửa hàng</div>
                     <ul class="nav-menu">
                         <li class="nav-item has-submenu">
-                            <a href="#"
+                            <a href="#" role="button"
                                 class="nav-link submenu-toggle ${pageContext.request.servletPath.contains('/products') ? 'active' : ''}">
                                 <i class="fas fa-box"></i>
                                 <span class="nav-link-text">Sản phẩm</span>
@@ -91,7 +91,7 @@
                     </div>
                     <div class="user-info">
                         <div class="user-name">
-                            ${not empty sessionScope.fullName ? sessionScope.fullName : 'Seller'}
+                            ${not empty sessionScope.fullName ? sessionScope.fullName : 'Người bán'}
                         </div>
                         <div class="user-role">Người bán</div>
                     </div>
@@ -110,6 +110,3 @@
                 </div>
             </div>
         </aside>
-
-        <!-- Mobile Menu Overlay -->
-        <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>

@@ -7,13 +7,12 @@
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Quên mật khẩu - ShopMart</title>
+            <title>Quên mật khẩu - ShopSWP</title>
 
             <!-- Bootstrap 5 & Font Awesome -->
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-            <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-                rel="stylesheet">
+            
 
             <!-- Global CSS và CSS riêng -->
             <link rel="stylesheet" href="<c:url value='/resources/client/css/global.css' />">
@@ -21,7 +20,7 @@
         </head>
 
         <body class="forgot-password-page">
-            <div class="forgot-password-container">
+            <div role="main" class="forgot-password-container">
                 <div class="container-fluid">
                     <div class="row min-vh-100">
                         <!-- Left Side - Branding -->
@@ -29,7 +28,7 @@
                             <div class="branding-content">
                                 <div class="brand-logo">
                                     <i class="fas fa-shopping-bag"></i>
-                                    <span>ShopMart</span>
+                                    <span>ShopSWP</span>
                                 </div>
                                 <h2 class="branding-title">Khôi phục tài khoản</h2>
                                 <p class="branding-subtitle">

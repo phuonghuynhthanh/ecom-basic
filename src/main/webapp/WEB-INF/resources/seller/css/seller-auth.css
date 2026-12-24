@@ -1,7 +1,7 @@
 /* Seller Register Page */
 
 .register-container {
-  background: linear-gradient(135deg, var(--seller-hover) 0%, #fff 100%);
+  background: var(--seller-hover);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -12,7 +12,7 @@
   max-width: 1200px;
   background: #fff;
   border-radius: 20px;
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
   display: flex;
   overflow: hidden;
   margin: 20px 0;
@@ -21,11 +21,7 @@
 /* Left Section - Banner */
 .register-banner {
   flex: 0 0 50%;
-  background: linear-gradient(
-    135deg,
-    var(--seller-primary) 0%,
-    var(--seller-accent) 100%
-  );
+  background: var(--seller-primary);
   padding: 3rem;
   color: #fff;
   position: relative;
@@ -38,7 +34,6 @@
   right: 0;
   bottom: 0;
   left: 0;
-  background: url("/resources/seller/images/pattern-light.svg");
   opacity: 0.1;
 }
 
@@ -106,15 +101,15 @@
   border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 2rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  border-left: 4px solid var(--seller-primary);
+  box-shadow: none;
+  border-left: 0;
   display: flex;
   align-items: flex-start;
   transition: transform 0.3s ease;
 }
 
 .status-card:hover {
-  transform: translateY(-2px);
+  transform: none;
 }
 
 .status-icon {
@@ -271,11 +266,11 @@
 }
 
 .form-control.error {
-  border-color: #dc2626;
+  border-color: #b3261e;
 }
 
 .error-message {
-  color: #dc2626;
+  color: #b3261e;
   font-size: 0.875rem;
   margin-top: 0.3rem;
   display: flex;
@@ -305,8 +300,8 @@
 
 .submit-button:hover {
   background: var(--seller-secondary);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(238, 77, 45, 0.2);
+  transform: none;
+  box-shadow: none;
 }
 
 .submit-button i {
@@ -329,15 +324,15 @@
 }
 
 .toast-message.success {
-  background: #ecfdf5;
-  color: #059669;
-  border: 1px solid #a7f3d0;
+  background: #dcf2e6;
+  color: #0f6b47;
+  border: 1px solid #dcf2e6;
 }
 
 .toast-message.error {
-  background: #fef2f2;
-  color: #dc2626;
-  border: 1px solid #fecaca;
+  background: #fbe9e7;
+  color: #b3261e;
+  border: 1px solid #fbe9e7;
 }
 
 /* Responsive Design */

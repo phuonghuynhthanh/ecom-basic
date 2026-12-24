@@ -52,9 +52,9 @@ function checkPasswordStrength(password) {
   strengthFill.style.width = percentage + "%";
 
   if (strength === 0) {
-    strengthFill.style.background = "#e2e8f0";
+    strengthFill.style.background = "#dfe3ee";
     strengthText.textContent = "Độ mạnh mật khẩu";
-    strengthText.style.color = "#718096";
+    strengthText.style.color = "#565d78";
   } else if (strength === 1) {
     strengthFill.style.background = "#e53e3e";
     strengthText.textContent = "Yếu";
