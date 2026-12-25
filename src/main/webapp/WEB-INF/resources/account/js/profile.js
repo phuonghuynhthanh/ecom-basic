@@ -369,7 +369,7 @@ class ProfileManager {
             right: 20px;
             z-index: 1050;
             min-width: 300px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            box-shadow: none;
         `;
 
     const iconMap = {
@@ -382,7 +382,7 @@ class ProfileManager {
     notification.innerHTML = `
             <i class="${iconMap[type] || iconMap.info}"></i>
             <span class="ms-2">${message}</span>
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
         `;
 
     document.body.appendChild(notification);
@@ -402,18 +402,18 @@ const additionalStyles = document.createElement("style");
 additionalStyles.textContent = `
     .drag-highlight {
         border-color: var(--shopee-orange) !important;
-        background-color: rgba(238, 77, 45, 0.05) !important;
+        background-color: var(--tint) !important;
         transform: scale(1.02);
     }
 
     .form-input.is-valid {
-        border-color: #28a745;
-        box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.1);
+        border-color: var(--success);
+        box-shadow: none;
     }
 
     .form-input.is-invalid {
-        border-color: #dc3545;
-        box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.1);
+        border-color: var(--error);
+        box-shadow: none;
     }
 
     .invalid-feedback {
@@ -421,7 +421,7 @@ additionalStyles.textContent = `
         width: 100%;
         margin-top: 0.25rem;
         font-size: 0.875em;
-        color: #dc3545;
+        color: var(--error);
     }
 
     .avatar-image {

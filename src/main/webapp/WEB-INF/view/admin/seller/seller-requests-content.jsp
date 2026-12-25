@@ -1,99 +1,47 @@
 <%@ page contentType="text/html; charset=UTF-8" %>
     <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
-        <!-- Stats Overview -->
-        <div class="row g-4 mb-4">
-            <!-- Total Requests Card -->
-            <div class="col-12 col-sm-6 col-xl-3">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div>
-                                <h6 class="card-title mb-1">Tổng yêu cầu</h6>
-                                <h3 class="mb-0 fw-bold">${totalPending}</h3>
-                            </div>
-                            <div class="rounded-3 p-3 bg-primary bg-opacity-10">
-                                <i class="fas fa-store text-primary fs-4"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <dl class="market-totals">
+            <div>
+                <dt>Chờ duyệt</dt>
+                <dd>${totalPending}</dd>
             </div>
-
-            <!-- Pending Time Card -->
-            <div class="col-12 col-sm-6 col-xl-3">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div>
-                                <h6 class="card-title mb-1">Thời gian chờ TB</h6>
-                                <h3 class="mb-0 fw-bold">
-                                    <c:choose>
-                                        <c:when test="${totalPending > 0}">
-                                            ${avgWaitingDays} ngày
-                                        </c:when>
-                                        <c:otherwise>
-                                            0 ngày
-                                        </c:otherwise>
-                                    </c:choose>
-                                </h3>
-                            </div>
-                            <div class="rounded-3 p-3 bg-warning bg-opacity-10">
-                                <i class="fas fa-clock text-warning fs-4"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div>
+                <dt>Thời gian chờ trung bình</dt>
+                <dd>
+                    <c:choose>
+                        <c:when test="${totalPending > 0}">
+                            ${avgWaitingDays} ngày
+                        </c:when>
+                        <c:otherwise>
+                            0 ngày
+                        </c:otherwise>
+                    </c:choose>
+                </dd>
             </div>
-
-            <!-- Approved Today Card -->
-            <div class="col-12 col-sm-6 col-xl-3">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div>
-                                <h6 class="card-title mb-1">Đã duyệt hôm nay</h6>
-                                <h3 class="mb-0 fw-bold">${approvedToday}</h3>
-                            </div>
-                            <div class="rounded-3 p-3 bg-success bg-opacity-10">
-                                <i class="fas fa-check-circle text-success fs-4"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div>
+                <dt>Đã duyệt hôm nay</dt>
+                <dd>${approvedToday}</dd>
             </div>
-
-            <!-- Rejected Today Card -->
-            <div class="col-12 col-sm-6 col-xl-3">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body">
-                        <div class="d-flex align-items-center justify-content-between">
-                            <div>
-                                <h6 class="card-title mb-1">Đã từ chối hôm nay</h6>
-                                <h3 class="mb-0 fw-bold">${rejectedToday}</h3>
-                            </div>
-                            <div class="rounded-3 p-3 bg-danger bg-opacity-10">
-                                <i class="fas fa-times-circle text-danger fs-4"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div>
+                <dt>Đã từ chối hôm nay</dt>
+                <dd>${rejectedToday}</dd>
             </div>
-        </div>
+        </dl>
 
         <!-- Alert Messages -->
         <c:if test="${not empty success}">
             <div class="alert alert-success alert-dismissible fade show" role="alert">
                 <i class="fas fa-check-circle me-2"></i>
                 ${success}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
             </div>
         </c:if>
         <c:if test="${not empty error}">
             <div class="alert alert-danger alert-dismissible fade show" role="alert">
                 <i class="fas fa-exclamation-circle me-2"></i>
                 ${error}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
             </div>
         </c:if>
 
@@ -102,7 +50,7 @@
             <div class="card-header bg-white py-3">
                 <div class="row align-items-center">
                     <div class="col">
-                        <h5 class="mb-0">Danh sách yêu cầu đang chờ duyệt</h5>
+                        <h2 class="h5 mb-0">Danh sách yêu cầu đang chờ duyệt</h2>
                     </div>
                     <div class="col-auto">
                         <div class="dropdown">
@@ -123,13 +71,13 @@
                 </div>
             </div>
             <div class="card-body p-0">
-                <div class="table-responsive">
+                <div class="table-responsive" tabindex="0">
                     <table class="table table-hover mb-0">
                         <thead class="bg-light">
                             <tr>
-                                <th class="py-3" style="width: 80px;">Shop ID</th>
-                                <th class="py-3" style="width: 80px;">User ID</th>
-                                <th class="py-3" style="width: 200px;">Thông tin Shop</th>
+                                <th class="py-3" style="width: 80px;">Mã</th>
+                                <th class="py-3" style="width: 80px;">Mã người dùng</th>
+                                <th class="py-3" style="width: 200px;">Gian hàng</th>
                                 <th class="py-3">Thông tin liên hệ</th>
                                 <th class="py-3" style="width: 200px;">Thông tin thanh toán</th>
                                 <th class="py-3" style="width: 180px;">Thời gian</th>
@@ -151,14 +99,11 @@
                                     </td>
                                     <td class="align-middle">
                                         <div class="d-flex align-items-center">
-                                            <div
-                                                class="shop-avatar rounded-3 bg-secondary bg-opacity-10 text-secondary p-2 me-3">
-                                                <i class="fas fa-store"></i>
-                                            </div>
+                                            <span class="shop-avatar stall-label" data-stall="${s.id mod 6}" aria-hidden="true"></span>
                                             <div>
-                                                <h6 class="mb-1">
+                                                <h2 class="h6 mb-1">
                                                     <c:out value="${s.displayName}" />
-                                                </h6>
+                                                </h2>
                                                 <p class="small text-muted mb-0">
                                                     <c:out value="${s.description}" />
                                                 </p>
@@ -242,7 +187,7 @@
                                             <div class="text-muted mb-3">
                                                 <i class="fas fa-inbox fa-3x"></i>
                                             </div>
-                                            <h6 class="fw-medium mb-1">Không có yêu cầu nào</h6>
+                                            <h2 class="h6 fw-medium mb-1">Không có yêu cầu nào</h2>
                                             <p class="text-muted small mb-0">Tất cả yêu cầu đã được xử lý</p>
                                         </div>
                                     </td>
@@ -257,18 +202,17 @@
             <div class="card-footer bg-white py-3">
                 <div class="row align-items-center">
                     <div class="col">
-                        <small class="text-muted">Hiển thị 1-${pending.size()} trong tổng số ${pending.size()} yêu
-                            cầu</small>
+                        <small class="text-muted">${pending.size()} yêu cầu</small>
                     </div>
                     <div class="col-auto">
-                        <nav aria-label="Page navigation">
+                        <nav aria-label="Phân trang">
                             <ul class="pagination pagination-sm mb-0">
                                 <li class="page-item disabled">
-                                    <a class="page-link" href="#"><i class="fas fa-chevron-left"></i></a>
+                                    <span class="page-link" aria-hidden="true"><i class="fas fa-chevron-left"></i></span>
                                 </li>
-                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item active"><span class="page-link" aria-current="page">1</span></li>
                                 <li class="page-item disabled">
-                                    <a class="page-link" href="#"><i class="fas fa-chevron-right"></i></a>
+                                    <span class="page-link" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
                                 </li>
                             </ul>
                         </nav>

@@ -15,11 +15,12 @@
 
                 <!-- Confirmation CSS -->
                 <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/client/css/confirmation.css">
-            </head>
+                <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/shared/shop.css">
+        </head>
 
             <body>
                 <!-- Confirmation Wrapper -->
-                <div class="confirmation-wrapper">
+                <div role="main" class="confirmation-wrapper">
                     <div class="confirmation-container">
                         <!-- Error Alert -->
                         <c:if test="${not empty error}">

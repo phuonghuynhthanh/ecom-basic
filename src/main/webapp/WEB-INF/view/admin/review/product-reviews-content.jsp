@@ -4,14 +4,14 @@
 <!-- Filter + Search (aligned with Shop list) -->
 <div class="card border-0 shadow-sm mb-3">
     <div class="card-body">
-        <form method="get" action="${pageContext.request.contextPath}/admin/reviews/products" class="row g-2 align-items-end">
+        <form method="get" action="${pageContext.request.contextPath}/admin/reviews/products" class="row g-2 align-items-end table-filters">
             <div class="col-12 col-md-3">
-                <label class="form-label">Product ID</label>
-                <input type="number" class="form-control" name="productId" value="${productId}" min="1" placeholder="VD: 123" />
+                <label class="form-label">Mã sản phẩm</label>
+                <input type="number" class="form-control" aria-label="Mã sản phẩm" name="productId" value="${productId}" min="1" placeholder="VD: 123" />
             </div>
             <div class="col-6 col-md-3">
                 <label class="form-label">Trạng thái hiển thị</label>
-                <select name="visible" class="form-select">
+                <select name="visible" class="form-select" aria-label="Trạng thái hiển thị">
                     <option value="" ${visible == null ? 'selected' : ''}>Tất cả</option>
                     <option value="true" ${visible == true ? 'selected' : ''}>Hiển thị</option>
                     <option value="false" ${visible == false ? 'selected' : ''}>Đã ẩn</option>
@@ -19,11 +19,11 @@
             </div>
             <div class="col-12 col-md-4">
                 <label class="form-label">Tìm kiếm</label>
-                <input type="text" class="form-control" name="q" value="${q}" placeholder="Sản phẩm, người dùng, tiêu đề, nội dung"/>
+                <input type="text" class="form-control" aria-label="Tìm kiếm" name="q" value="${q}" placeholder="Sản phẩm, người dùng, tiêu đề, nội dung"/>
             </div>
             <div class="col-6 col-md-2">
-                <label class="form-label">Kích thước trang</label>
-                <select name="size" class="form-select">
+                <label class="form-label">Số dòng mỗi trang</label>
+                <select name="size" class="form-select" aria-label="Số dòng mỗi trang">
                     <c:set var="_size" value="${empty size ? 10 : size}"/>
                     <option value="10" ${_size == 10 ? 'selected' : ''}>10</option>
                     <option value="20" ${_size == 20 ? 'selected' : ''}>20</option>
@@ -34,28 +34,28 @@
                 <button class="btn btn-primary" type="submit">
                     <i class="fas fa-filter me-1"></i> Lọc
                 </button>
-                <a class="btn btn-outline-secondary" href="${pageContext.request.contextPath}/admin/reviews/products">Xóa lọc</a>
+                <a class="btn btn-outline-secondary" href="${pageContext.request.contextPath}/admin/reviews/products"><i class="fas fa-filter-circle-xmark" aria-hidden="true"></i> Xóa lọc</a>
             </div>
         </form>
     </div>
 </div>
 
 <div class="card border-0 shadow-sm">
-    <div class="card-header bg-white py-3">
+    <div class="visually-hidden">
         <div class="row align-items-center">
             <div class="col">
-                <h5 class="mb-0">Đánh giá sản phẩm</h5>
+                <h2 class="h5 mb-0">Đánh giá sản phẩm</h2>
             </div>
             <div class="col-auto d-none">
                 <form method="get" action="${pageContext.request.contextPath}/admin/reviews/products" class="d-flex gap-2">
                     <input type="number" class="form-control form-control-sm" name="productId" value="${productId}" placeholder="Product ID" min="1"/>
-                    <select name="visible" class="form-select form-select-sm">
+                    <select name="visible" class="form-select form-select-sm" aria-label="Trạng thái hiển thị">
                         <option value="" ${visible == null ? 'selected' : ''}>Tất cả</option>
                         <option value="true" ${visible == true ? 'selected' : ''}>Hiển thị</option>
                         <option value="false" ${visible == false ? 'selected' : ''}>Đã ẩn</option>
                     </select>
                     <input type="text" class="form-control form-control-sm" name="q" value="${q}" placeholder="Tìm sản phẩm, người dùng, tiêu đề, nội dung"/>
-                    <select name="size" class="form-select form-select-sm">
+                    <select name="size" class="form-select form-select-sm" aria-label="Số dòng mỗi trang">
                         <c:set var="_size" value="${empty size ? 10 : size}"/>
                         <option value="10" ${_size == 10 ? 'selected' : ''}>10</option>
                         <option value="20" ${_size == 20 ? 'selected' : ''}>20</option>
@@ -70,7 +70,7 @@
         </div>
     </div>
     <div class="card-body">
-        <div class="table-responsive">
+        <div class="table-responsive" tabindex="0">
             <table class="table align-middle">
                 <thead>
                 <tr>
@@ -168,7 +168,7 @@
                                 <div class="text-muted mb-3">
                                     <i class="fas fa-inbox fa-3x"></i>
                                 </div>
-                                <h6 class="fw-medium mb-1">Không có đánh giá nào</h6>
+                                <h2 class="h6 fw-medium mb-1">Không có đánh giá nào</h2>
                                 <p class="text-muted small mb-0">Hệ thống chưa ghi nhận đánh giá phù hợp bộ lọc</p>
                             </div>
                         </td>
@@ -185,14 +185,14 @@
                 <small class="text-muted">Trang ${currentPage}/${totalPages} • Tổng ${totalElements} đánh giá</small>
             </div>
             <div class="col-auto">
-                <nav aria-label="Page navigation">
+                <nav aria-label="Phân trang">
                     <ul class="pagination pagination-sm mb-0">
                         <li class="page-item ${currentPage <= 1 ? 'disabled' : ''}">
-                            <a class="page-link" href="${pageContext.request.contextPath}/admin/reviews/products?productId=${productId}&visible=${visible}&q=${q}&size=${size}&page=${currentPage - 1}"><i class="fas fa-chevron-left"></i></a>
+                            <a aria-label="Trang trước" class="page-link" href="${pageContext.request.contextPath}/admin/reviews/products?productId=${productId}&visible=${visible}&q=${q}&size=${size}&page=${currentPage - 1}"><i class="fas fa-chevron-left" aria-hidden="true"></i><span class="visually-hidden">Trang trước</span></a>
                         </li>
-                        <li class="page-item disabled"><a class="page-link" href="#">${currentPage}</a></li>
+                        <li class="page-item disabled"><span class="page-link" aria-current="page">${currentPage}</span></li>
                         <li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}">
-                            <a class="page-link" href="${pageContext.request.contextPath}/admin/reviews/products?productId=${productId}&visible=${visible}&q=${q}&size=${size}&page=${currentPage + 1}"><i class="fas fa-chevron-right"></i></a>
+                            <a aria-label="Trang sau" class="page-link" href="${pageContext.request.contextPath}/admin/reviews/products?productId=${productId}&visible=${visible}&q=${q}&size=${size}&page=${currentPage + 1}"><i class="fas fa-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Trang sau</span></a>
                         </li>
                     </ul>
                 </nav>

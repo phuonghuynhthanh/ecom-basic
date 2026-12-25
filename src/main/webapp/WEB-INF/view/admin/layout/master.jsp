@@ -7,19 +7,17 @@
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <title>
-                <c:if test="${not empty pageTitle}">${pageTitle} - </c:if>ShopMart Admin
+                <c:if test="${not empty pageTitle}">${pageTitle} - </c:if>ShopSWP Quản trị
             </title>
 
             <!-- Favicon -->
-            <link rel="icon" type="image/x-icon" href="<c:url value='/resources/admin/images/favicon.ico'/>">
+            <link rel="icon" href="<c:url value='/resources/shared/logo.svg'/>">
 
             <!-- Bootstrap 5 & Font Awesome -->
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-            <!-- Google Fonts -->
-            <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-                rel="stylesheet">
+            
 
             <!-- Admin CSS Files -->
             <link rel="stylesheet" href="<c:url value='/resources/admin/css/admin-global.css'/>">
@@ -33,11 +31,9 @@
             </c:if>
 
             <!-- Meta Tags for SEO -->
-            <meta name="description" content="ShopMart Admin Panel - Quản lý hệ thống bán hàng trực tuyến">
-            <meta name="keywords" content="admin, quản lý, bán hàng, e-commerce">
-            <meta name="author" content="ShopMart Team">
-            <meta name="robots" content="noindex, nofollow">
-        </head>
+                                                <meta name="robots" content="noindex, nofollow">
+            <link rel="stylesheet" href="<c:url value='/resources/shared/shop.css'/>">
+</head>
 
         <body class="admin-body">
             <!-- Admin Layout Container -->
@@ -51,11 +47,11 @@
                     <div class="admin-content">
                         <!-- Breadcrumb Navigation (Optional) -->
                         <c:if test="${not empty breadcrumb}">
-                            <nav aria-label="breadcrumb" class="mb-4">
+                            <nav aria-label="Vị trí hiện tại" class="mb-4">
                                 <ol class="breadcrumb">
                                     <li class="breadcrumb-item">
                                         <a href="<c:url value='/admin'/>">
-                                            <i class="fas fa-home"></i> Dashboard
+                                            <i class="fas fa-home"></i> Tổng quan
                                         </a>
                                     </li>
                                     <c:forEach var="item" items="${breadcrumb}" varStatus="status">
@@ -98,7 +94,7 @@
                             <div class="alert alert-success alert-dismissible fade show" role="alert">
                                 <i class="fas fa-check-circle me-2"></i>
                                 ${successMessage}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
                             </div>
                         </c:if>
 
@@ -106,7 +102,7 @@
                             <div class="alert alert-danger alert-dismissible fade show" role="alert">
                                 <i class="fas fa-exclamation-circle me-2"></i>
                                 ${errorMessage}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
                             </div>
                         </c:if>
 
@@ -114,7 +110,7 @@
                             <div class="alert alert-warning alert-dismissible fade show" role="alert">
                                 <i class="fas fa-exclamation-triangle me-2"></i>
                                 ${warningMessage}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
                             </div>
                         </c:if>
 
@@ -122,7 +118,7 @@
                             <div class="alert alert-info alert-dismissible fade show" role="alert">
                                 <i class="fas fa-info-circle me-2"></i>
                                 ${infoMessage}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
                             </div>
                         </c:if>
 
@@ -155,12 +151,6 @@
             <!-- Admin JavaScript -->
             <script src="<c:url value='/resources/admin/js/admin-layout.js'/>"></script>
 
-            <!-- Page Specific JavaScript -->
-            <c:if test="${not empty additionalJS}">
-                <c:forEach var="js" items="${additionalJS}">
-                    <script src="<c:url value='${js}'/>"></script>
-                </c:forEach>
-            </c:if>
 
             <!-- Inline JavaScript -->
             <c:if test="${not empty inlineJS}">

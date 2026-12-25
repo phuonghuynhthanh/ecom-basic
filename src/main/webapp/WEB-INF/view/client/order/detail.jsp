@@ -17,7 +17,7 @@
             <body>
                 <jsp:include page="../layout/header.jsp" />
 
-                <div class="order-detail-container">
+                <div role="main" class="order-detail-container">
                     <div class="order-detail-header">
                         <div class="left">
                             <h1 class="title"><i class="fas fa-receipt"></i> Đơn hàng #${order.id}</h1>
@@ -101,8 +101,8 @@
                                                 <div class="info">
                                                     <div class="name">${it.product != null ? it.product.name : 'Sản
                                                         phẩm'}</div>
-                                                    <div class="shop"><i class="fas fa-store"></i> ${it.shop != null ?
-                                                        it.shop.displayName : 'Shop'}</div>
+                                                    <div class="shop stall-label" data-stall="${it.shop.id mod 6}"><i class="fas fa-store"></i> ${it.shop != null ?
+                                                        it.shop.displayName : 'Gian hàng'}</div>
                                                 </div>
                                             </div>
                                             <div class="item-mid">x${it.quantity}</div>

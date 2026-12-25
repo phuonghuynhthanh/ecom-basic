@@ -204,7 +204,7 @@ function initImagePreview() {
               img.style.maxWidth = "100px";
               img.style.maxHeight = "100px";
               img.style.margin = "5px";
-              img.style.border = "1px solid #ddd";
+              img.style.border = "1px solid var(--line)";
               img.style.borderRadius = "4px";
               previewContainer.appendChild(img);
             };
@@ -230,17 +230,17 @@ function showNotification(message, type = "info") {
         right: 20px;
         background: ${
           type === "success"
-            ? "#52c41a"
+            ? "var(--success)"
             : type === "error"
-            ? "#ff4d4f"
+            ? "var(--error)"
             : type === "warning"
-            ? "#faad14"
-            : "#1890ff"
+            ? "var(--warning)"
+            : "var(--action)"
         };
-        color: white;
+        color: var(--paper);
         padding: 12px 20px;
         border-radius: 4px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        box-shadow: none;
         z-index: 9999;
         font-size: 14px;
         font-weight: 500;
@@ -294,14 +294,14 @@ function showTooltip(element, text) {
   tooltip.textContent = text;
   tooltip.style.cssText = `
         position: absolute;
-        background: #333;
-        color: white;
+        background: var(--awning-slate);
+        color: var(--paper);
         padding: 6px 10px;
         border-radius: 4px;
         font-size: 12px;
         z-index: 10000;
         white-space: nowrap;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        box-shadow: none;
     `;
 
   document.body.appendChild(tooltip);
@@ -364,11 +364,11 @@ style.textContent = `
     }
     
     .new-variant-badge {
-        background: #52c41a;
-        color: white;
+        background: var(--success);
+        color: var(--paper);
         padding: 2px 8px;
-        border-radius: 12px;
-        font-size: 11px;
+        border-radius: 8px;
+        font-size: 12px;
         font-weight: 500;
     }
 `;

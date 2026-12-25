@@ -1,7 +1,7 @@
 /* Seller Register Page */
 
 .register-container {
-  background: linear-gradient(135deg, var(--seller-hover) 0%, #fff 100%);
+  background: var(--paper);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -10,9 +10,9 @@
 .register-wrapper {
   width: 100%;
   max-width: 1200px;
-  background: #fff;
-  border-radius: 20px;
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+  background: var(--paper);
+  border-radius: 8px;
+  box-shadow: none;
   display: flex;
   overflow: hidden;
   margin: 20px 0;
@@ -20,14 +20,10 @@
 
 /* Left Section - Banner */
 .register-banner {
-  flex: 0 0 50%;
-  background: linear-gradient(
-    135deg,
-    var(--seller-primary) 0%,
-    var(--seller-accent) 100%
-  );
+  flex: 0 0 40%;
+  background: var(--canopy);
   padding: 3rem;
-  color: #fff;
+  color: var(--ink);
   position: relative;
 }
 
@@ -38,7 +34,6 @@
   right: 0;
   bottom: 0;
   left: 0;
-  background: url("/resources/seller/images/pattern-light.svg");
   opacity: 0.1;
 }
 
@@ -84,7 +79,7 @@
 .benefit-item i {
   width: 32px;
   height: 32px;
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--tint);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -102,26 +97,26 @@
 
 /* Status Message Card */
 .status-card {
-  background: #fff;
-  border-radius: 12px;
+  background: var(--paper);
+  border-radius: 8px;
   padding: 1.5rem;
   margin-bottom: 2rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  border-left: 4px solid var(--seller-primary);
+  box-shadow: none;
+  border-left: 0;
   display: flex;
   align-items: flex-start;
   transition: transform 0.3s ease;
 }
 
 .status-card:hover {
-  transform: translateY(-2px);
+  transform: none;
 }
 
 .status-icon {
   width: 48px;
   height: 48px;
   background: var(--seller-primary);
-  border-radius: 12px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -129,7 +124,7 @@
 }
 
 .status-icon i {
-  color: #fff;
+  color: var(--paper);
   font-size: 1.5rem;
 }
 
@@ -145,7 +140,7 @@
 }
 
 .status-text {
-  color: #4a5568;
+  color: var(--soft);
   font-size: 1rem;
   margin: 0;
   line-height: 1.5;
@@ -173,14 +168,14 @@
 .step {
   position: relative;
   z-index: 2;
-  background: #fff;
+  background: var(--paper);
 }
 
 .step-circle {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--paper);
   border: 2px solid var(--seller-border);
   display: flex;
   align-items: center;
@@ -194,7 +189,7 @@
 .step.active .step-circle {
   background: var(--seller-primary);
   border-color: var(--seller-primary);
-  color: #fff;
+  color: var(--paper);
 }
 
 .step-label {
@@ -211,7 +206,7 @@
 /* Form Sections */
 .form-section {
   background: var(--seller-bg);
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
 }
@@ -228,7 +223,7 @@
   width: 40px;
   height: 40px;
   background: var(--seller-hover);
-  border-radius: 10px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -271,11 +266,11 @@
 }
 
 .form-control.error {
-  border-color: #dc2626;
+  border-color: var(--error);
 }
 
 .error-message {
-  color: #dc2626;
+  color: var(--error);
   font-size: 0.875rem;
   margin-top: 0.3rem;
   display: flex;
@@ -291,7 +286,7 @@
   width: 100%;
   padding: 1rem;
   background: var(--seller-primary);
-  color: #fff;
+  color: var(--paper);
   border: none;
   border-radius: 8px;
   font-size: 1.1rem;
@@ -305,8 +300,8 @@
 
 .submit-button:hover {
   background: var(--seller-secondary);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(238, 77, 45, 0.2);
+  transform: none;
+  box-shadow: none;
 }
 
 .submit-button i {
@@ -329,15 +324,15 @@
 }
 
 .toast-message.success {
-  background: #ecfdf5;
-  color: #059669;
-  border: 1px solid #a7f3d0;
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid var(--success-bg);
 }
 
 .toast-message.error {
-  background: #fef2f2;
-  color: #dc2626;
-  border: 1px solid #fecaca;
+  background: var(--error-bg);
+  color: var(--error);
+  border: 1px solid var(--error-bg);
 }
 
 /* Responsive Design */

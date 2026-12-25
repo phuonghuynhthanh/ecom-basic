@@ -39,6 +39,7 @@ public class SellerManageController {
     // ===== CUSTOMER: hiển thị form đăng ký Seller (prefill từ DRAFT/REJECTED/PENDING) =====
     @GetMapping("/seller/register")
     public String showRegisterForm(Model model, HttpSession session) {
+        if (session.getAttribute("id") == null) return "redirect:/login";
         Long userId = getUserIdFromSession(session);
 
         Shop existing = shopRepo.findByUser_Id(userId).orElse(null);
@@ -185,7 +186,7 @@ public class SellerManageController {
         model.addAttribute("avgWaitingDays", String.format("%.1f", avgWaitingDays));
         model.addAttribute("approvedToday", approvedToday);
         model.addAttribute("rejectedToday", rejectedToday);
-        model.addAttribute("pageTitle", "Duyệt yêu cầu Seller");
+        model.addAttribute("pageTitle", "Duyệt gian hàng");
         model.addAttribute("pageDescription", "Quản lý và xét duyệt các yêu cầu đăng ký bán hàng");
         model.addAttribute("contentPage", "/WEB-INF/view/admin/seller/seller-requests-content.jsp");
         return "admin/seller/seller-requests";

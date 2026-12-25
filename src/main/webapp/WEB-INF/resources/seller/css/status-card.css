@@ -5,16 +5,16 @@
   padding: 1rem;
   margin-bottom: 2rem;
   border-radius: 8px;
-  background: white;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  border-left: 4px solid #6c757d;
+  background: var(--paper);
+  box-shadow: none;
+  border-left: 0;
   animation: slideIn 0.3s ease;
 }
 
 @keyframes slideIn {
   from {
     opacity: 0;
-    transform: translateY(-10px);
+    transform: none;
   }
   to {
     opacity: 1;
@@ -24,18 +24,18 @@
 
 /* Status variants */
 .status-card.rejected {
-  border-left-color: #dc3545;
-  background-color: rgba(220, 53, 69, 0.05);
+  border-color: var(--error);
+  background-color: var(--error-bg);
 }
 
 .status-card.pending {
-  border-left-color: #ffc107;
-  background-color: rgba(255, 193, 7, 0.05);
+  border-color: var(--warning);
+  background-color: var(--surface);
 }
 
 .status-card.approved {
-  border-left-color: #28a745;
-  background-color: rgba(40, 167, 69, 0.05);
+  border-color: var(--success);
+  background-color: var(--success-bg);
 }
 
 /* Icon styles */
@@ -51,15 +51,15 @@
 }
 
 .status-card.rejected .status-icon {
-  color: #dc3545;
+  color: var(--error);
 }
 
 .status-card.pending .status-icon {
-  color: #ffc107;
+  color: var(--warning);
 }
 
 .status-card.approved .status-icon {
-  color: #28a745;
+  color: var(--success);
 }
 
 /* Content styles */
@@ -71,11 +71,11 @@
   margin: 0 0 0.25rem 0;
   font-size: 1rem;
   font-weight: 600;
-  color: #495057;
+  color: var(--ink);
 }
 
 .status-card .status-text {
   margin: 0;
   font-size: 0.9rem;
-  color: #6c757d;
+  color: var(--soft);
 }

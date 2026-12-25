@@ -1,54 +1,50 @@
-/* Product List Styles - Light Blue Theme */
+/* Product List Styles */
 
 :root {
-  --shopee-primary: #5b9bd5;
-  --shopee-primary-dark: #4a7ba7;
-  --shopee-secondary: #7bb3e8;
-  --shopee-accent: #90c8f0;
-  --shopee-success: #00bfa5;
-  --shopee-warning: #ffab00;
-  --shopee-danger: #f44336;
-  --shopee-info: #2196f3;
+  --shopee-primary: var(--action);
+  --shopee-primary-dark: var(--action-hover);
+  --shopee-secondary: var(--action);
+  --shopee-accent: var(--tint);
+  --shopee-success: var(--success);
+  --shopee-warning: var(--warning);
+  --shopee-danger: var(--error);
+  --shopee-info: var(--action);
 
-  --shopee-bg-light: #f5f5f5;
-  --shopee-bg-white: #ffffff;
-  --shopee-bg-card: #ffffff;
+  --shopee-bg-light: var(--surface);
+  --shopee-bg-white: var(--paper);
+  --shopee-bg-card: var(--paper);
 
-  --shopee-text-primary: #222222;
-  --shopee-text-secondary: #757575;
-  --shopee-text-light: #999999;
-  --shopee-text-white: #ffffff;
+  --shopee-text-primary: var(--ink);
+  --shopee-text-secondary: var(--soft);
+  --shopee-text-light: var(--soft);
+  --shopee-text-white: var(--paper);
 
-  --shopee-border: #e5e5e5;
-  --shopee-border-light: #f0f0f0;
+  --shopee-border: var(--line);
+  --shopee-border-light: var(--line);
 
-  --shopee-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shopee-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
-  --shopee-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
-  --shopee-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1);
+  --shopee-shadow-sm: none;
+  --shopee-shadow-md: none;
+  --shopee-shadow-lg: none;
+  --shopee-shadow-xl: none;
 
   --shopee-radius-sm: 4px;
   --shopee-radius-md: 8px;
-  --shopee-radius-lg: 12px;
-  --shopee-radius-xl: 16px;
+  --shopee-radius-lg: 8px;
+  --shopee-radius-xl: 8px;
 }
 
 /* Global Layout */
 .seller-product-list {
   min-height: 100vh;
-  background: var(--shopee-bg-light);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+  background: var(--paper);
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
 }
 
 /* Modern Header with Gradient */
 .seller-page-header {
-  background: linear-gradient(
-    135deg,
-    var(--shopee-primary) 0%,
-    var(--shopee-secondary) 100%
-  );
-  color: var(--shopee-text-white);
+  background: var(--paper);
+  color: var(--ink);
   padding: 2rem 0;
   margin-bottom: 1.5rem;
   position: relative;
@@ -62,7 +58,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+  background-image: none;
 }
 
 .seller-page-header .container-fluid {
@@ -76,7 +72,6 @@
   margin-bottom: 0.5rem;
   display: flex;
   align-items: center;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 .page-subtitle {
@@ -100,7 +95,7 @@
   align-items: center;
   gap: 0.5rem;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: var(--shopee-shadow-md);
+  box-shadow: none;
   position: relative;
   overflow: hidden;
 }
@@ -112,19 +107,14 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
+  background: transparent;
   transition: left 0.5s ease;
 }
 
 .btn-add-product:hover {
   color: var(--shopee-primary);
-  transform: translateY(-2px);
-  box-shadow: var(--shopee-shadow-lg);
+  transform: none;
+  box-shadow: none;
 }
 
 .btn-add-product:hover::before {
@@ -133,12 +123,9 @@
 
 /* Enhanced Actions Bar */
 .product-actions-bar {
-  background: var(--shopee-bg-white);
-  border-radius: var(--shopee-radius-lg);
-  padding: 1.5rem;
-  box-shadow: var(--shopee-shadow-sm);
-  margin-bottom: 1.5rem;
-  border: 1px solid var(--shopee-border-light);
+  padding-block: 12px;
+  margin-bottom: 24px;
+  border-block: 1px solid var(--line);
 }
 
 .action-filters {
@@ -166,8 +153,8 @@
 }
 
 .btn-apply {
-  background: var(--shopee-primary);
-  color: var(--shopee-text-white);
+  background: var(--tint);
+  color: var(--ink);
   border: none;
   padding: 0.5rem 1.25rem;
   border-radius: var(--shopee-radius-md);
@@ -180,9 +167,10 @@
 }
 
 .btn-apply:hover {
+  color: var(--paper);
   background: var(--shopee-primary-dark);
-  transform: translateY(-1px);
-  box-shadow: var(--shopee-shadow-md);
+  transform: none;
+  box-shadow: none;
 }
 
 /* Premium View Toggle */
@@ -213,12 +201,12 @@
 .toggle-btn.active {
   background: var(--shopee-bg-white);
   color: var(--shopee-primary);
-  box-shadow: var(--shopee-shadow-sm);
+  box-shadow: none;
 }
 
 .toggle-btn:hover:not(.active) {
   color: var(--shopee-text-primary);
-  background: rgba(91, 155, 213, 0.05);
+  background: var(--tint);
 }
 
 /* Premium Product Grid */
@@ -245,19 +233,15 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(
-    135deg,
-    var(--shopee-primary),
-    var(--shopee-secondary)
-  );
+  background: var(--shopee-primary);
   opacity: 0;
   transition: opacity 0.3s ease;
   z-index: -1;
 }
 
 .product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shopee-shadow-xl);
+  transform: none;
+  box-shadow: none;
   border-color: var(--shopee-primary);
 }
 
@@ -269,20 +253,21 @@
 .product-image {
   width: 100%;
   height: 200px;
+  padding: 10px;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  background: var(--surface);
 }
 
 .product-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.3s ease;
 }
 
 .product-card:hover .product-image img {
-  transform: scale(1.05);
+  transform: none;
 }
 
 .product-image i {
@@ -350,30 +335,24 @@
   font-size: 0.8rem;
   font-weight: 600;
   margin-bottom: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 
 .status-active {
-  background: linear-gradient(
-    135deg,
-    var(--shopee-primary),
-    var(--shopee-secondary)
-  );
-  color: white;
+  background: var(--success-bg);
+  color: var(--success);
   border: none;
 }
 
 .status-inactive {
-  background: linear-gradient(135deg, #fff8e1, #ffecb3);
-  color: #f57c00;
-  border: 1px solid #ffd54f;
+  background: var(--surface);
+  color: var(--action);
+  border: 1px solid var(--warning);
 }
 
 .status-deleted {
-  background: linear-gradient(135deg, #ffebee, #ffcdd2);
-  color: #d32f2f;
-  border: 1px solid #ef9a9a;
+  background: var(--error-bg);
+  color: var(--error);
+  border: 1px solid var(--error-bg);
 }
 
 /* Enhanced Action Buttons */
@@ -399,92 +378,42 @@
   overflow: hidden;
 }
 
-.btn-action::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.2),
-    transparent
-  );
-  transition: left 0.3s ease;
+.btn-edit, .btn-toggle {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
 }
 
-.btn-action:hover::before {
-  left: 100%;
-}
-
-.btn-edit {
-  background: linear-gradient(
-    135deg,
-    var(--shopee-primary),
-    var(--shopee-secondary)
-  );
-  color: var(--shopee-text-white);
-  border: none;
-}
-
-.btn-edit:hover {
-  background: linear-gradient(
-    135deg,
-    var(--shopee-primary-dark),
-    var(--shopee-primary)
-  );
-  color: var(--shopee-text-white);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(238, 77, 45, 0.3);
-}
-
-.btn-toggle {
-  background: linear-gradient(135deg, #fff8e1, #ffecb3);
-  color: #f57c00;
-  border: 1px solid #ffd54f;
-}
-
-.btn-toggle:hover {
-  background: linear-gradient(135deg, #f57c00, #ff8f00);
-  color: white;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(245, 124, 0, 0.3);
+.btn-edit:hover, .btn-toggle:hover {
+  background: var(--tint);
+  color: var(--ink);
+  border-color: var(--field);
 }
 
 .btn-delete {
-  background: linear-gradient(135deg, #ffebee, #ffcdd2);
-  color: #d32f2f;
-  border: 1px solid #ef9a9a;
+  background: var(--error-bg);
+  color: var(--error);
+  border: 1px solid var(--error-bg);
 }
 
 .btn-delete:hover {
-  background: linear-gradient(135deg, #d32f2f, #f44336);
-  color: white;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
+  background: var(--error);
+  color: var(--paper);
+  transform: none;
+  box-shadow: none;
 }
 
 .btn-restore {
-  background: linear-gradient(
-    135deg,
-    var(--shopee-primary),
-    var(--shopee-secondary)
-  );
+  background: var(--shopee-primary);
   color: var(--shopee-text-white);
   border: none;
 }
 
 .btn-restore:hover {
-  background: linear-gradient(
-    135deg,
-    var(--shopee-primary-dark),
-    var(--shopee-primary)
-  );
+  background: var(--shopee-primary-dark);
   color: var(--shopee-text-white);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(238, 77, 45, 0.3);
+  transform: none;
+  box-shadow: none;
 }
 
 /* Ripple Effect */
@@ -496,7 +425,7 @@
 .ripple {
   position: absolute;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--paper);
   transform: scale(0);
   animation: ripple-animation 0.6s linear;
   pointer-events: none;
@@ -536,8 +465,8 @@
   background: var(--shopee-bg-white);
   border-radius: var(--shopee-radius-lg);
   padding: 1rem 1.25rem;
-  box-shadow: var(--shopee-shadow-xl);
-  border-left: 4px solid var(--shopee-success);
+  box-shadow: none;
+  border-left: 0;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -547,7 +476,7 @@
 }
 
 .notification-error {
-  border-left-color: var(--shopee-danger);
+  border-color: var(--shopee-danger);
 }
 
 .notification-close {
@@ -593,12 +522,7 @@
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(238, 77, 45, 0.05),
-    transparent
-  );
+  background: transparent;
   animation: shimmer 3s infinite;
 }
 
@@ -635,7 +559,7 @@
 .product-table {
   background: var(--shopee-bg-white);
   border-radius: var(--shopee-radius-lg);
-  box-shadow: var(--shopee-shadow-sm);
+  box-shadow: none;
   border: 1px solid var(--shopee-border-light);
   overflow: hidden;
 }
@@ -646,19 +570,13 @@
 }
 
 .product-table th {
-  background: linear-gradient(
-    135deg,
-    var(--shopee-primary),
-    var(--shopee-secondary)
-  );
+  background: var(--shopee-primary);
   padding: 1rem;
   text-align: left;
   font-weight: 600;
-  color: white;
+  color: var(--paper);
   border-bottom: 2px solid var(--shopee-primary-dark);
   font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 
 .product-table td {
@@ -668,13 +586,9 @@
 }
 
 .product-table tr:hover {
-  background: linear-gradient(
-    135deg,
-    rgba(238, 77, 45, 0.05),
-    rgba(255, 255, 255, 0.95)
-  );
-  transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(238, 77, 45, 0.1);
+  background: transparent;
+  transform: none;
+  box-shadow: none;
 }
 
 .table-product-image {
@@ -691,8 +605,6 @@
   border-radius: var(--shopee-radius-sm);
   font-size: 0.75rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
@@ -700,41 +612,37 @@
 
 /* Primary Badge - Orange theme for active status */
 .badge.bg-success {
-  background: linear-gradient(
-    135deg,
-    var(--shopee-primary),
-    var(--shopee-secondary)
-  ) !important;
-  color: white !important;
+  background: var(--success-bg) !important;
+  color: var(--success) !important;
   border: none;
 }
 
 /* Secondary Badge - Light orange for variants */
 .badge.bg-info {
-  background: linear-gradient(135deg, #fff5f0, #ffe8d6) !important;
+  background: var(--tint) !important;
   color: var(--shopee-primary) !important;
-  border: 1px solid #ffcab0;
+  border: 1px solid var(--line);
 }
 
 /* Neutral Badge - White with orange border */
 .badge.bg-secondary {
-  background: white !important;
+  background: var(--paper) !important;
   color: var(--shopee-text-secondary) !important;
   border: 1px solid var(--shopee-border);
 }
 
 /* Warning Badge - Light orange for paused status */
 .badge.bg-warning {
-  background: linear-gradient(135deg, #fff8e1, #ffecb3) !important;
-  color: #f57c00 !important;
-  border: 1px solid #ffd54f;
+  background: var(--surface) !important;
+  color: var(--action) !important;
+  border: 1px solid var(--warning);
 }
 
 /* Danger Badge - Red for deleted items only */
 .badge.bg-dark {
-  background: linear-gradient(135deg, #ffebee, #ffcdd2) !important;
-  color: #d32f2f !important;
-  border: 1px solid #ef9a9a;
+  background: var(--error-bg) !important;
+  color: var(--error) !important;
+  border: 1px solid var(--error-bg);
 }
 
 /* Table Button Styles */
@@ -751,28 +659,28 @@
 .btn.btn-outline-primary {
   color: var(--shopee-primary) !important;
   border-color: var(--shopee-primary) !important;
-  background: white;
+  background: var(--paper);
 }
 
 .btn.btn-outline-primary:hover {
   background: var(--shopee-primary) !important;
-  color: white !important;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(238, 77, 45, 0.3);
+  color: var(--paper) !important;
+  transform: none;
+  box-shadow: none;
 }
 
 /* Toggle Button - Warning orange */
 .btn.btn-outline-warning {
-  color: #f57c00 !important;
-  border-color: #f57c00 !important;
-  background: white;
+  color: var(--action) !important;
+  border-color: var(--action) !important;
+  background: var(--paper);
 }
 
 .btn.btn-outline-warning:hover {
-  background: #f57c00 !important;
-  color: white !important;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(245, 124, 0, 0.3);
+  background: var(--action) !important;
+  color: var(--paper) !important;
+  transform: none;
+  box-shadow: none;
 }
 
 /* Price Text - Orange theme */

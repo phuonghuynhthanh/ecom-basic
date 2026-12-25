@@ -155,7 +155,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <div class="alert alert-success alert-dismissible fade show" role="alert">
                 <i class="fas fa-check-circle me-2"></i>
                 ${message}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
             </div>
         `;
     loginForm.insertAdjacentHTML("afterbegin", alertHtml);
@@ -170,7 +170,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <div class="alert alert-danger alert-dismissible fade show" role="alert">
                 <i class="fas fa-exclamation-circle me-2"></i>
                 ${message}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
             </div>
         `;
     loginForm.insertAdjacentHTML("afterbegin", alertHtml);
@@ -223,21 +223,6 @@ document.addEventListener("DOMContentLoaded", function () {
     rememberMeCheckbox.addEventListener("change", handleRememberMe);
   }
 
-  // Enter key để submit form
-  document.addEventListener("keypress", function (event) {
-    if (
-      event.key === "Enter" &&
-      document.activeElement &&
-      (document.activeElement === emailInput ||
-        document.activeElement === passwordInput)
-    ) {
-      event.preventDefault();
-      if (isFormValid) {
-        loginForm.dispatchEvent(new Event("submit"));
-      }
-    }
-  });
-
   // Khôi phục email đã lưu khi trang load
   restoreSavedEmail();
 
@@ -278,7 +263,7 @@ window.LoginPage = {
     if (rememberCheckbox) rememberCheckbox.checked = remember;
 
     if (loginForm) {
-      loginForm.dispatchEvent(new Event("submit"));
+      loginForm.requestSubmit();
     }
   },
 

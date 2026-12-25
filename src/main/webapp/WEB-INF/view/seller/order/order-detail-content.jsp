@@ -25,13 +25,13 @@
                         <div class="info-card-icon customer">
                             <i class="fas fa-user"></i>
                         </div>
-                        <h3 class="info-card-title">Thông tin khách hàng</h3>
+                        <h2 class="h3 info-card-title">Thông tin khách hàng</h2>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Tên khách hàng:</span>
                         <span class="info-value">
                             <c:out value='${order.user != null ? order.user.fullName : "Khách hàng"}' />
-                        </span>q
+                        </span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Số điện thoại:</span>
@@ -47,7 +47,7 @@
                         <div class="info-card-icon shipping">
                             <i class="fas fa-shipping-fast"></i>
                         </div>
-                        <h3 class="info-card-title">Thông tin vận chuyển</h3>
+                        <h2 class="h3 info-card-title">Thông tin vận chuyển</h2>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Người nhận:</span>
@@ -72,7 +72,7 @@
                         <div class="info-card-icon payment">
                             <i class="fas fa-credit-card"></i>
                         </div>
-                        <h3 class="info-card-title">Thanh toán & Trạng thái</h3>
+                        <h2 class="h3 info-card-title">Thanh toán & Trạng thái</h2>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Thanh toán:</span>
@@ -127,7 +127,7 @@
                         <div class="info-card-icon date">
                             <i class="fas fa-calendar-alt"></i>
                         </div>
-                        <h3 class="info-card-title">Thông tin thời gian</h3>
+                        <h2 class="h3 info-card-title">Thông tin thời gian</h2>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Ngày tạo:</span>
@@ -148,7 +148,7 @@
                     </h2>
                 </div>
 
-                <table class="products-table">
+                <div class="table-responsive" tabindex="0"><table class="products-table">
                     <thead>
                         <tr>
                             <th>STT</th>
@@ -215,16 +215,16 @@
                             </tr>
                         </c:forEach>
                     </tbody>
-                </table>
+                </table></div>
             </div>
 
             <!-- Order Summary -->
             <div class="order-summary-wrapper">
                 <div class="order-summary-card">
-                    <h3 class="summary-title">
+                    <h2 class="h3 summary-title">
                         <i class="fas fa-calculator"></i>
                         Tổng kết đơn hàng
-                    </h3>
+                    </h2>
                     <div class="summary-row">
                         <span class="summary-label">Tổng tiền hàng:</span>
                         <span class="summary-value">

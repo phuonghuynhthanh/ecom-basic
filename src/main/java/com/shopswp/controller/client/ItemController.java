@@ -111,13 +111,6 @@ public class ItemController {
             productRatings.put(p.getId(), avgRating != null ? avgRating : 0.0);
             productReviewCounts.put(p.getId(), reviewCount != null ? reviewCount : 0L);
             productSoldCounts.put(p.getId(), soldCount != null ? soldCount : 0L);
-            
-            // Debug log for rating filter
-            if (rating != null && rating > 0) {
-                System.out.println("Product: " + p.getName() + 
-                                 " | Avg Rating: " + (avgRating != null ? avgRating : "NULL") + 
-                                 " | Review Count: " + reviewCount);
-            }
         }
 
         model.addAttribute("products", prs.getContent());

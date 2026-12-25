@@ -20,10 +20,11 @@
             <meta name="description" content="Quản lý hồ sơ cá nhân và thông tin tài khoản trên ShopSWP">
             <meta name="keywords" content="profile, account, settings, SWP">
             <meta name="author" content="ShopSWP">
+            <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/shared/shop.css">
         </head>
 
         <body>
-            <div class="profile-wrapper">
+            <div role="main" class="profile-wrapper">
                 <div class="container">
                     <!-- Header -->
                     <div class="profile-header">

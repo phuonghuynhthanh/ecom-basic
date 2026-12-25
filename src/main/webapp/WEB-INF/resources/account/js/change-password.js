@@ -52,25 +52,25 @@ function checkPasswordStrength(password) {
   strengthFill.style.width = percentage + "%";
 
   if (strength === 0) {
-    strengthFill.style.background = "#e2e8f0";
+    strengthFill.style.background = "var(--line)";
     strengthText.textContent = "Độ mạnh mật khẩu";
-    strengthText.style.color = "#718096";
+    strengthText.style.color = "var(--soft)";
   } else if (strength === 1) {
-    strengthFill.style.background = "#e53e3e";
+    strengthFill.style.background = "var(--error)";
     strengthText.textContent = "Yếu";
-    strengthText.style.color = "#e53e3e";
+    strengthText.style.color = "var(--error)";
   } else if (strength === 2) {
-    strengthFill.style.background = "#fd7f12";
+    strengthFill.style.background = "var(--warning)";
     strengthText.textContent = "Trung bình";
-    strengthText.style.color = "#fd7f12";
+    strengthText.style.color = "var(--warning)";
   } else if (strength === 3) {
-    strengthFill.style.background = "#38a169";
+    strengthFill.style.background = "var(--success)";
     strengthText.textContent = "Mạnh";
-    strengthText.style.color = "#38a169";
+    strengthText.style.color = "var(--success)";
   } else {
-    strengthFill.style.background = "#00d084";
+    strengthFill.style.background = "var(--success)";
     strengthText.textContent = "Rất mạnh";
-    strengthText.style.color = "#00d084";
+    strengthText.style.color = "var(--success)";
   }
 
   return strength;

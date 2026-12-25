@@ -76,12 +76,11 @@ public class HomePageController {
         }
         
         // Debug: In ra số lượng shops
-        System.out.println("Number of top shops: " + topShops.size());
-        if (!topShops.isEmpty()) {
-            System.out.println("First shop: " + topShops.get(0).getDisplayName() + " - Status: " + topShops.get(0).getVerifyStatus());
-        }
 
         model.addAttribute("products", products.getContent());
+        // Mỗi gian hàng góp ảnh cho phần mở đầu, để khách thấy ngay có nhiều người bán.
+        model.addAttribute("heroProducts", topShops.stream()
+                .flatMap(s -> s.getProducts().stream().limit(2)).limit(5).toList());
         model.addAttribute("productRatings", productRatings);
         model.addAttribute("productReviewCounts", productReviewCounts);
         model.addAttribute("topShops", topShops);

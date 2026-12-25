@@ -1,5 +1,5 @@
 /**
- * SELLER ORDER DETAIL PAGE - SHOPEE STYLE
+ * SELLER ORDER DETAIL PAGE
  * Modern, clean design with Shopee color scheme
  */
 
@@ -7,11 +7,11 @@
    PAGE HEADER
    ============================================ */
 .order-detail-header {
-  background: linear-gradient(135deg, #5b9bd5 0%, #7bb3e8 100%);
+  background: var(--paper);
   padding: 24px 32px;
-  border-radius: 12px;
+  border-radius: 8px;
   margin-bottom: 24px;
-  box-shadow: 0 4px 12px rgba(91, 155, 213, 0.15);
+  box-shadow: none;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -20,7 +20,7 @@
 .order-detail-title {
   font-size: 24px;
   font-weight: 700;
-  color: white;
+  color: var(--ink);
   margin: 0;
   display: flex;
   align-items: center;
@@ -32,16 +32,16 @@
 }
 
 .order-number-badge {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--tint);
   padding: 4px 12px;
   border-radius: 8px;
   font-size: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  border: 2px solid var(--tint);
 }
 
 .btn-back-to-list {
-  background: rgba(255, 255, 255, 0.95);
-  color: #5b9bd5;
+  background: var(--paper);
+  color: var(--action);
   padding: 10px 20px;
   border-radius: 8px;
   border: 2px solid transparent;
@@ -54,11 +54,11 @@
 }
 
 .btn-back-to-list:hover {
-  background: white;
-  color: #4a7ba7;
-  border-color: rgba(255, 255, 255, 0.5);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background: var(--paper);
+  color: var(--action-hover);
+  border-color: var(--tint);
+  transform: none;
+  box-shadow: none;
 }
 
 /* ============================================
@@ -72,16 +72,16 @@
 }
 
 .info-card {
-  background: white;
-  border-radius: 12px;
+  background: var(--paper);
+  border-radius: 8px;
   padding: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: none;
   transition: all 0.3s ease;
 }
 
 .info-card:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
+  box-shadow: none;
+  transform: none;
 }
 
 .info-card-header {
@@ -90,13 +90,13 @@
   gap: 12px;
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 2px solid #f0f0f0;
+  border-bottom: 2px solid var(--line);
 }
 
 .info-card-icon {
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -105,29 +105,29 @@
 }
 
 .info-card-icon.customer {
-  background: linear-gradient(135deg, #a29bfe, #6c5ce7);
-  color: white;
+  background: var(--action);
+  color: var(--paper);
 }
 
 .info-card-icon.shipping {
-  background: linear-gradient(135deg, #74b9ff, #0984e3);
-  color: white;
+  background: var(--action);
+  color: var(--paper);
 }
 
 .info-card-icon.payment {
-  background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
-  color: #d63031;
+  background: var(--surface);
+  color: var(--error);
 }
 
 .info-card-icon.date {
-  background: linear-gradient(135deg, #55efc4, #00b894);
-  color: white;
+  background: var(--success);
+  color: var(--paper);
 }
 
 .info-card-title {
   font-size: 16px;
   font-weight: 700;
-  color: #333;
+  color: var(--ink);
   margin: 0;
 }
 
@@ -144,13 +144,13 @@
 
 .info-label {
   font-weight: 600;
-  color: #666;
+  color: var(--soft);
   min-width: 110px;
   flex-shrink: 0;
 }
 
 .info-value {
-  color: #333;
+  color: var(--ink);
   flex: 1;
 }
 
@@ -160,33 +160,33 @@
   align-items: center;
   gap: 6px;
   padding: 4px 12px;
-  border-radius: 16px;
+  border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
 }
 
 .status-badge-inline.pending {
-  background: linear-gradient(135deg, #fff3cd, #fff5e1);
-  color: #f39c12;
-  border: 2px solid #ffeaa7;
+  background: var(--surface);
+  color: var(--warning);
+  border: 2px solid var(--surface);
 }
 
 .status-badge-inline.processing {
-  background: linear-gradient(135deg, #d1ecf1, #e3f2fd);
-  color: #0984e3;
-  border: 2px solid #74b9ff;
+  background: var(--tint);
+  color: var(--action);
+  border: 2px solid var(--action);
 }
 
 .status-badge-inline.completed {
-  background: linear-gradient(135deg, #d4edda, #e8f8f0);
-  color: #00b894;
-  border: 2px solid #55efc4;
+  background: var(--success-bg);
+  color: var(--success);
+  border: 2px solid var(--success);
 }
 
 .status-badge-inline.cancelled {
-  background: linear-gradient(135deg, #f8d7da, #ffe0e3);
-  color: #d63031;
-  border: 2px solid #ff7675;
+  background: var(--error-bg);
+  color: var(--error);
+  border: 2px solid var(--error);
 }
 
 /* Payment Method Badge */
@@ -195,35 +195,35 @@
   align-items: center;
   gap: 6px;
   padding: 4px 12px;
-  border-radius: 16px;
+  border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
-  background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
-  color: #2e7d32;
-  border: 2px solid #81c784;
+  background: var(--success-bg);
+  color: var(--success);
+  border: 2px solid var(--success);
 }
 
 /* ============================================
    PRODUCTS TABLE
    ============================================ */
 .order-products-card {
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  background: var(--paper);
+  border-radius: 8px;
+  box-shadow: none;
   overflow: hidden;
   margin-bottom: 24px;
 }
 
 .products-card-header {
   padding: 20px 24px;
-  background: linear-gradient(135deg, #f8f9fa, #ffffff);
-  border-bottom: 2px solid #f0f0f0;
+  background: var(--surface);
+  border-bottom: 2px solid var(--line);
 }
 
 .products-card-title {
   font-size: 18px;
   font-weight: 700;
-  color: #333;
+  color: var(--ink);
   margin: 0;
   display: flex;
   align-items: center;
@@ -236,7 +236,7 @@
 }
 
 .products-table thead {
-  background: #fafafa;
+  background: var(--surface);
 }
 
 .products-table th {
@@ -244,10 +244,8 @@
   text-align: left;
   font-size: 13px;
   font-weight: 700;
-  color: #666;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  border-bottom: 2px solid #e5e5e5;
+  color: var(--soft);
+  border-bottom: 2px solid var(--line);
 }
 
 .products-table th.text-end {
@@ -256,18 +254,18 @@
 
 .products-table tbody tr {
   transition: all 0.2s ease;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--line);
 }
 
 .products-table tbody tr:hover {
-  background: #f0f7ff;
+  background: var(--tint);
 }
 
 .products-table td {
   padding: 20px;
   vertical-align: middle;
   font-size: 14px;
-  color: #333;
+  color: var(--ink);
 }
 
 .products-table td.text-end {
@@ -281,8 +279,8 @@
   height: 32px;
   line-height: 32px;
   text-align: center;
-  background: linear-gradient(135deg, #5b9bd5, #7bb3e8);
-  color: white;
+  background: var(--action);
+  color: var(--paper);
   border-radius: 8px;
   font-weight: 700;
   font-size: 14px;
@@ -291,24 +289,24 @@
 /* Product Name */
 .product-name {
   font-weight: 600;
-  color: #333;
+  color: var(--ink);
 }
 
 /* Product Quantity */
 .product-quantity {
   font-weight: 600;
-  color: #5b9bd5;
+  color: var(--action);
 }
 
 /* Product Price */
 .product-price {
   font-weight: 600;
-  color: #333;
+  color: var(--ink);
 }
 
 .product-total-price {
   font-weight: 700;
-  color: #5b9bd5;
+  color: var(--action);
   font-size: 15px;
 }
 
@@ -318,26 +316,26 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border-radius: 16px;
+  border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .item-status-badge.active {
-  background: linear-gradient(135deg, #d4edda, #e8f8f0);
-  color: #00b894;
-  border: 2px solid #55efc4;
+  background: var(--success-bg);
+  color: var(--success);
+  border: 2px solid var(--success);
 }
 
 .item-status-badge.inactive {
-  background: linear-gradient(135deg, #fff3cd, #fff5e1);
-  color: #f39c12;
-  border: 2px solid #ffeaa7;
+  background: var(--surface);
+  color: var(--warning);
+  border: 2px solid var(--surface);
 }
 
 .item-status-badge.inactive i.fa-times {
-  color: #d63031;
+  color: var(--error);
 }
 
 /* ============================================
@@ -349,21 +347,21 @@
 }
 
 .order-summary-card {
-  background: white;
-  border-radius: 12px;
+  background: var(--paper);
+  border-radius: 8px;
   padding: 24px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: none;
   min-width: 380px;
-  border: 2px solid #f0f0f0;
+  border: 2px solid var(--line);
 }
 
 .summary-title {
   font-size: 16px;
   font-weight: 700;
-  color: #333;
+  color: var(--ink);
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 2px solid #f0f0f0;
+  border-bottom: 2px solid var(--line);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -378,31 +376,31 @@
 }
 
 .summary-label {
-  color: #666;
+  color: var(--soft);
   font-weight: 500;
 }
 
 .summary-value {
-  color: #333;
+  color: var(--ink);
   font-weight: 600;
 }
 
 .summary-total {
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 2px solid #5b9bd5;
+  border-top: 2px solid var(--action);
 }
 
 .summary-total .summary-label {
   font-size: 16px;
   font-weight: 700;
-  color: #333;
+  color: var(--ink);
 }
 
 .summary-total .summary-value {
   font-size: 20px;
   font-weight: 700;
-  color: #5b9bd5;
+  color: var(--action);
 }
 
 /* ============================================

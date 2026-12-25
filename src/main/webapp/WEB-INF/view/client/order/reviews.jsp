@@ -22,9 +22,9 @@
                         }
 
                         .review-card {
-                            background: #fff;
-                            border-radius: 16px;
-                            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+                            background: var(--paper);
+                            border-radius: 8px;
+                            box-shadow: none;
                             padding: 24px;
                             margin-bottom: 20px;
                             display: flex;
@@ -36,8 +36,8 @@
                             width: 140px;
                             height: 140px;
                             object-fit: cover;
-                            border-radius: 12px;
-                            border: 1px solid #f0f0f0;
+                            border-radius: 8px;
+                            border: 1px solid var(--line);
                         }
 
                         .review-info {
@@ -59,7 +59,7 @@
                         }
 
                         .meta-line {
-                            color: #666;
+                            color: var(--soft);
                             font-size: 14px;
                             display: flex;
                             gap: 12px;
@@ -67,7 +67,7 @@
                         }
 
                         .meta-line i {
-                            color: #5b9bd5;
+                            color: var(--action);
                         }
 
                         .review-actions {
@@ -77,8 +77,8 @@
                         }
 
                         .btn-review {
-                            background: #5b9bd5;
-                            color: #fff;
+                            background: var(--action);
+                            color: var(--paper);
                             border: none;
                             border-radius: 8px;
                             padding: 10px 18px;
@@ -91,17 +91,17 @@
                         }
 
                         .btn-review:hover {
-                            background: #4a7ba7;
+                            background: var(--action-hover);
                             opacity: 0.95;
                         }
 
                         .review-form {
                             margin-top: 16px;
-                            border: 1px solid #c9e3f5;
-                            border-radius: 12px;
+                            border: 1px solid var(--line);
+                            border-radius: 8px;
                             padding: 16px;
                             display: none;
-                            background: #f0f8ff;
+                            background: var(--tint);
                         }
 
                         .review-form.active {
@@ -114,31 +114,31 @@
                         }
 
                         .review-existing {
-                            background: #f6ffed;
-                            border: 1px solid #b7eb8f;
-                            border-radius: 12px;
+                            background: var(--success-bg);
+                            border: 1px solid var(--success-bg);
+                            border-radius: 8px;
                             padding: 16px;
-                            color: #3f6600;
+                            color: var(--success);
                         }
 
                         .review-existing.warn {
-                            background: #fff1f0;
-                            border-color: #ffa39e;
-                            color: #a8071a;
+                            background: var(--error-bg);
+                            border-color: var(--line);
+                            color: var(--error);
                         }
 
                         .empty-state {
                             text-align: center;
                             padding: 80px 20px;
-                            color: #777;
-                            background: #fff;
-                            border-radius: 16px;
-                            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+                            color: var(--soft);
+                            background: var(--paper);
+                            border-radius: 8px;
+                            box-shadow: none;
                         }
 
                         .empty-state i {
                             font-size: 52px;
-                            color: #ddd;
+                            color: var(--soft);
                             margin-bottom: 16px;
                         }
 
@@ -160,15 +160,15 @@
                 </head>
 
                 <body>
-                    <div class="review-container" id="reviewList">
+                    <div role="main" class="review-container" id="reviewList">
                         <div
                             style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px;">
-                            <h2 style="margin:0; font-weight:700; display:flex; align-items:center; gap:10px;">
+                            <h1 style="margin:0; font-weight:700; display:flex; align-items:center; gap:10px;">
                                 <i class="fas fa-star"></i> Sản phẩm đã mua &amp; đánh giá
                                 <c:if test="${not empty totalItems}">
-                                    <span style="font-size:16px; color:#4b5563;">(${totalItems} sản phẩm)</span>
+                                    <span style="font-size:16px; color:var(--soft);">(${totalItems} sản phẩm)</span>
                                 </c:if>
-                            </h2>
+                            </h1>
                             <div style="display:flex; gap:10px; flex-wrap:wrap;">
                                 <a href="${pageContext.request.contextPath}/orders"
                                     class="btn btn-sm btn-outline-secondary"
@@ -186,7 +186,7 @@
                             <c:when test="${totalItems == 0}">
                                 <div class="empty-state">
                                     <i class="fas fa-box"></i>
-                                    <h3>Chưa có sản phẩm nào đủ điều kiện đánh giá</h3>
+                                    <h2 class="h3">Chưa có sản phẩm nào đủ điều kiện đánh giá</h2>
                                     <p>Bạn hãy hoàn tất đơn hàng để có thể đánh giá sản phẩm nhé!</p>
                                 </div>
                             </c:when>
@@ -194,7 +194,7 @@
                                 <c:if test="${empty purchasedItems}">
                                     <div class="empty-state">
                                         <i class="fas fa-info-circle"></i>
-                                        <h3>Không tìm thấy dữ liệu ở trang này</h3>
+                                        <h2 class="h3">Không tìm thấy dữ liệu ở trang này</h2>
                                         <p>Hãy quay lại trang trước hoặc chọn lại trang hiển thị.</p>
                                     </div>
                                 </c:if>
@@ -214,9 +214,9 @@
                                             </c:choose>
 
                                             <div class="review-info">
-                                                <h3 class="review-title"><a
+                                                <h2 class="h3 review-title"><a
                                                         href="${pageContext.request.contextPath}/product/${product.id}">${product.name}</a>
-                                                </h3>
+                                                </h2>
                                                 <div class="meta-line">
                                                     <span><i class="fas fa-calendar-alt"></i> Đã mua ngày:
                                                         ${item.purchasedAt}</span>
@@ -226,7 +226,7 @@
                                                     </c:if>
                                                 </div>
                                                 <div class="meta-line">
-                                                    <span><i class="fas fa-store"></i> Shop:
+                                                    <span class="stall-label" data-stall="${product.shop.id mod 6}"><i class="fas fa-store"></i> Gian hàng:
                                                         ${product.shop.displayName}</span>
                                                     <span><i class="fas fa-star"></i> Điểm trung bình:
                                                         <fmt:formatNumber value="${item.averageRating}"
@@ -265,16 +265,16 @@
                                                                 <div style="margin-bottom:12px;">
                                                                     <input type="text" name="title"
                                                                         placeholder="Tiêu đề (tuỳ chọn)"
-                                                                        style="width:100%; padding:10px 12px; border:1px solid #ddd; border-radius:8px;">
+                                                                        style="width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px;">
                                                                 </div>
                                                                 <div style="margin-bottom:12px;">
                                                                     <textarea name="comment" rows="4"
                                                                         placeholder="Chia sẻ cảm nhận của bạn"
-                                                                        style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px;"></textarea>
+                                                                        style="width:100%; padding:12px; border:1px solid var(--line); border-radius:8px;"></textarea>
                                                                 </div>
                                                                 <div style="text-align:right;">
                                                                     <button type="submit" class="btn-review"
-                                                                        style="background:#16a34a;">
+                                                                        style="background:var(--success);">
                                                                         <i class="fas fa-paper-plane"></i> Gửi đánh giá
                                                                     </button>
                                                                 </div>
@@ -313,7 +313,7 @@
                                                                     <button type="button"
                                                                         class="btn-review btn-toggle-review"
                                                                         data-target="editReviewForm_${st.index}"
-                                                                        style="background:#0ea5e9;">
+                                                                        style="background:var(--action);">
                                                                         <i class="fas fa-edit"></i> Chỉnh sửa đánh giá
                                                                     </button>
                                                                 </div>
@@ -344,14 +344,14 @@
                     <div style="margin-bottom:12px;">
                         <input type="text" name="title" placeholder="Tiêu đề (tuỳ chọn)"
                             value="${fn:escapeXml(item.existingReview.title)}"
-                            style="width:100%; padding:10px 12px; border:1px solid #ddd; border-radius:8px;">
+                            style="width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px;">
                     </div>
                     <div style="margin-bottom:12px;">
                         <textarea name="comment" rows="4" placeholder="Chia sẻ cảm nhận của bạn"
-                            style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px;">${fn:escapeXml(item.existingReview.comment)}</textarea>
+                            style="width:100%; padding:12px; border:1px solid var(--line); border-radius:8px;">${fn:escapeXml(item.existingReview.comment)}</textarea>
                     </div>
                     <div style="text-align:right;">
-                        <button type="submit" class="btn-review" style="background:#16a34a;">
+                        <button type="submit" class="btn-review" style="background:var(--success);">
                             <i class="fas fa-save"></i> Cập nhật đánh giá
                         </button>
                     </div>
@@ -374,7 +374,7 @@
                     </c:forEach>
                     </c:if>
                     <c:if test="${totalPages >= 1}">
-                        <nav aria-label="Page navigation"
+                        <nav aria-label="Phân trang"
                             style="margin-top:24px; display:flex; justify-content:center;">
                             <ul class="pagination pagination-sm mb-0">
                                 <c:set var="prevPage" value="${currentPage - 1}" />
@@ -382,7 +382,7 @@
                                 <li class="page-item ${currentPage <= 1 ? 'disabled' : ''}">
                                     <a class="page-link"
                                         href="<c:url value='/orders/reviews'><c:param name='page' value='${prevPage}'/><c:param name='size' value='${pageSize}'/></c:url>#reviewList">
-                                        <i class="fas fa-chevron-left"></i>
+                                        <i class="fas fa-chevron-left"></i><span class="visually-hidden">Trang trước</span>
                                     </a>
                                 </li>
                                 <li class="page-item disabled"><a class="page-link"
@@ -390,7 +390,7 @@
                                 <li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}">
                                     <a class="page-link"
                                         href="<c:url value='/orders/reviews'><c:param name='page' value='${nextPage}'/><c:param name='size' value='${pageSize}'/></c:url>#reviewList">
-                                        <i class="fas fa-chevron-right"></i>
+                                        <i class="fas fa-chevron-right"></i><span class="visually-hidden">Trang sau</span>
                                     </a>
                                 </li>
                             </ul>
@@ -402,7 +402,7 @@
                                     <c:param name="size" value="${pageSize}" />
                                 </c:url>
                                 <a href="${prevPageUrl}#reviewList"
-                                    style="padding:8px 12px; border:1px solid #ddd; border-radius:6px; text-decoration:none; color:#0f172a; background:#fff;">«</a>
+                                    style="padding:8px 12px; border:1px solid var(--line); border-radius:6px; text-decoration:none; color:var(--ink); background:var(--paper);">«</a>
                             </c:if>
                             <c:forEach var="i" begin="1" end="${totalPages}">
                                 <c:url var="pageUrl" value='/orders/reviews'>
@@ -412,11 +412,11 @@
                                 <c:choose>
                                     <c:when test="${i == currentPage}">
                                         <span
-                                            style="padding:8px 12px; border-radius:6px; background:#0ea5e9; color:#fff; font-weight:600;">${i}</span>
+                                            style="padding:8px 12px; border-radius:6px; background:var(--action); color:var(--paper); font-weight:600;">${i}</span>
                                     </c:when>
                                     <c:otherwise>
                                         <a href="${pageUrl}#reviewList"
-                                            style="padding:8px 12px; border:1px solid #ddd; border-radius:6px; text-decoration:none; color:#0f172a;">${i}</a>
+                                            style="padding:8px 12px; border:1px solid var(--line); border-radius:6px; text-decoration:none; color:var(--ink);">${i}</a>
                                     </c:otherwise>
                                 </c:choose>
                             </c:forEach>
@@ -426,7 +426,7 @@
                                     <c:param name="size" value="${pageSize}" />
                                 </c:url>
                                 <a href="${nextPageUrl}#reviewList"
-                                    style="padding:8px 12px; border:1px solid #ddd; border-radius:6px; text-decoration:none; color:#0f172a; background:#fff;">»</a>
+                                    style="padding:8px 12px; border:1px solid var(--line); border-radius:6px; text-decoration:none; color:var(--ink); background:var(--paper);">»</a>
                             </c:if>
                         </div>
                     </c:if>

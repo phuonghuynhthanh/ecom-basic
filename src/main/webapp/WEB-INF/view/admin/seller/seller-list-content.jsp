@@ -6,28 +6,28 @@
     <div class="alert alert-success alert-dismissible fade show" role="alert">
         <i class="fas fa-check-circle me-2"></i>
         ${success}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
     </div>
     </c:if>
 <c:if test="${not empty error}">
     <div class="alert alert-danger alert-dismissible fade show" role="alert">
         <i class="fas fa-exclamation-circle me-2"></i>
         ${error}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
     </div>
 </c:if>
 
 <!-- Filter + Search -->
 <div class="card border-0 shadow-sm mb-3">
     <div class="card-body">
-        <form class="row g-2 align-items-end" method="get" action="${pageContext.request.contextPath}/admin/seller/list">
+        <form class="row g-2 align-items-end table-filters" method="get" action="${pageContext.request.contextPath}/admin/seller/list">
             <div class="col-12 col-md-4">
                 <label class="form-label">Tìm kiếm</label>
-                <input type="text" class="form-control" name="q" value="${q}" placeholder="Tên shop, email, chủ shop">
+                <input type="text" class="form-control" aria-label="Tìm kiếm" name="q" value="${q}" placeholder="Tên gian hàng, email hoặc chủ gian hàng">
             </div>
             <div class="col-6 col-md-3">
                 <label class="form-label">Trạng thái duyệt</label>
-                <select class="form-select" name="verify">
+                <select class="form-select" name="verify" aria-label="Trạng thái duyệt">
                     <option value="">Tất cả</option>
                     <c:forEach var="vs" items="${verifyStatuses}">
                         <option value="${vs}" ${filterVerify == vs ? 'selected' : ''}>${vs}</option>
@@ -36,7 +36,7 @@
             </div>
             <div class="col-6 col-md-3">
                 <label class="form-label">Tài khoản</label>
-                <select class="form-select" name="userStatus">
+                <select class="form-select" name="userStatus" aria-label="Trạng thái tài khoản">
                     <option value="">Tất cả</option>
                     <c:forEach var="us" items="${userStatuses}">
                         <option value="${us}" ${filterUserStatus == us ? 'selected' : ''}>${us}</option>
@@ -44,8 +44,8 @@
                 </select>
             </div>
             <div class="col-6 col-md-2">
-                <label class="form-label">Kích thước trang</label>
-                <select class="form-select" name="size">
+                <label class="form-label">Số dòng mỗi trang</label>
+                <select class="form-select" name="size" aria-label="Số dòng mỗi trang">
                     <option value="10" ${pageSize == 10 ? 'selected' : ''}>10</option>
                     <option value="20" ${pageSize == 20 ? 'selected' : ''}>20</option>
                     <option value="30" ${pageSize == 30 ? 'selected' : ''}>30</option>
@@ -56,7 +56,7 @@
                 <button type="submit" class="btn btn-primary">
                     <i class="fas fa-search me-1"></i> Lọc
                 </button>
-                <a class="btn btn-outline-secondary" href="${pageContext.request.contextPath}/admin/seller/list">Xóa lọc</a>
+                <a class="btn btn-outline-secondary" href="${pageContext.request.contextPath}/admin/seller/list"><i class="fas fa-filter-circle-xmark" aria-hidden="true"></i> Xóa lọc</a>
             </div>
         </form>
     </div>
@@ -64,21 +64,21 @@
 
 <!-- Shops Table -->
 <div class="card border-0 shadow-sm">
-    <div class="card-header bg-white py-3">
+    <div class="visually-hidden">
         <div class="row align-items-center">
             <div class="col">
-                <h5 class="mb-0">Danh sách Shop</h5>
+                <h2 class="h5 mb-0">Danh sách gian hàng</h2>
             </div>
         </div>
     </div>
     <div class="card-body p-0">
-        <div class="table-responsive">
+        <div class="table-responsive" tabindex="0">
             <table class="table table-hover mb-0">
                 <thead class="bg-light">
                     <tr>
-                        <th style="width: 80px;" class="py-3">Shop ID</th>
-                        <th style="width: 200px;" class="py-3">Shop</th>
-                        <th class="py-3">Chủ shop (email)</th>
+                        <th style="width: 80px;" class="py-3">Mã</th>
+                        <th style="width: 200px;" class="py-3">Gian hàng</th>
+                        <th class="py-3">Chủ gian hàng</th>
                         <th class="py-3">Trạng thái</th>
                         <th style="width: 180px;" class="py-3">Ngày tạo</th>
                         <th style="width: 200px;" class="py-3 text-center">Thao tác</th>
@@ -90,9 +90,7 @@
                             <td class="align-middle fw-bold">#${s.id}</td>
                             <td class="align-middle">
                                 <div class="d-flex align-items-center">
-                                    <div class="shop-avatar rounded-3 bg-secondary bg-opacity-10 text-secondary p-2 me-3">
-                                        <i class="fas fa-store"></i>
-                                    </div>
+                                    <span class="shop-avatar stall-label" data-stall="${s.id mod 6}" aria-hidden="true"></span>
                                     <div>
                                         <div class="fw-semibold">${s.displayName}</div>
                                         <div class="small text-muted">${s.description}</div>
@@ -130,7 +128,7 @@
                                                     <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
                                                 </c:if>
                                                 <input type="hidden" name="reason" value="Vi phạm chính sách hoặc theo yêu cầu quản trị" />
-                                                <button class="btn btn-danger btn-sm px-3" type="submit" title="Khóa shop và tài khoản">
+                                                <button class="btn btn-danger btn-sm px-3" type="submit" title="Khóa gian hàng và tài khoản">
                                                     <i class="fas fa-lock me-1"></i> Khóa
                                                 </button>
                                             </form>
@@ -140,7 +138,7 @@
                                                 <c:if test="${_csrf != null}">
                                                     <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
                                                 </c:if>
-                                                <button class="btn btn-success btn-sm px-3" type="submit" title="Mở khóa shop và bán lại">
+                                                <button class="btn btn-success btn-sm px-3" type="submit" title="Mở khóa gian hàng">
                                                     <i class="fas fa-unlock me-1"></i> Mở khóa
                                                 </button>
                                             </form>
@@ -157,7 +155,7 @@
                                     <div class="text-muted mb-3">
                                         <i class="fas fa-inbox fa-3x"></i>
                                     </div>
-                                    <h6 class="fw-medium mb-1">Không có shop nào</h6>
+                                    <h2 class="h6 fw-medium mb-1">Không có shop nào</h2>
                                     <p class="text-muted small mb-0">Hệ thống chưa có dữ liệu shop.</p>
                                 </div>
                             </td>
@@ -175,21 +173,21 @@
                 <small class="text-muted">Trang ${currentPage}/${totalPages} • Tổng ${totalElements} shop</small>
             </div>
             <div class="col-auto">
-                <nav aria-label="Page navigation">
+                <nav aria-label="Phân trang">
                     <ul class="pagination pagination-sm mb-0">
                         <c:set var="prevPage" value="${currentPage - 1}" />
                         <c:set var="nextPage" value="${currentPage + 1}" />
                         <li class="page-item ${currentPage <= 1 ? 'disabled' : ''}">
                             <a class="page-link"
                                href="<c:url value='/admin/seller/list'><c:param name='page' value='${prevPage}'/><c:param name='size' value='${pageSize}'/><c:param name='q' value='${q}'/><c:param name='verify' value='${filterVerify}'/><c:param name='userStatus' value='${filterUserStatus}'/></c:url>">
-                                <i class="fas fa-chevron-left"></i>
+                                <i class="fas fa-chevron-left" aria-hidden="true"></i><span class="visually-hidden">Trang trước</span>
                             </a>
                         </li>
-                        <li class="page-item disabled"><a class="page-link" href="#">${currentPage}</a></li>
+                        <li class="page-item disabled"><span class="page-link" aria-current="page">${currentPage}</span></li>
                         <li class="page-item ${currentPage >= totalPages ? 'disabled' : ''}">
                             <a class="page-link"
                                href="<c:url value='/admin/seller/list'><c:param name='page' value='${nextPage}'/><c:param name='size' value='${pageSize}'/><c:param name='q' value='${q}'/><c:param name='verify' value='${filterVerify}'/><c:param name='userStatus' value='${filterUserStatus}'/></c:url>">
-                                <i class="fas fa-chevron-right"></i>
+                                <i class="fas fa-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Trang sau</span>
                             </a>
                         </li>
                     </ul>

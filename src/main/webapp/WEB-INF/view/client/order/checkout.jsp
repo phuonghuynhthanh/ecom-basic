@@ -29,7 +29,7 @@
     <jsp:include page="../layout/header.jsp" />
 
     <!-- Checkout Container -->
-    <div class="checkout-container">
+    <div role="main" class="checkout-container">
         <!-- Header -->
         <div class="checkout-header">
             <h1 class="checkout-title">
@@ -41,12 +41,12 @@
                     <i class="fas fa-check-circle"></i>
                     <span>Giỏ hàng</span>
                 </div>
-                <i class="fas fa-chevron-right" style="color: #ddd;"></i>
+                <i class="fas fa-chevron-right" style="color: var(--line);"></i>
                 <div class="step active">
                     <i class="fas fa-credit-card"></i>
                     <span>Thanh toán</span>
                 </div>
-                <i class="fas fa-chevron-right" style="color: #ddd;"></i>
+                <i class="fas fa-chevron-right" style="color: var(--line);"></i>
                 <div class="step">
                     <i class="fas fa-check-double"></i>
                     <span>Hoàn thành</span>
@@ -72,21 +72,21 @@
                             <!-- Name & Phone -->
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label class="form-label">
+                                    <label for="receiverName" class="form-label">
                                         Họ và tên <span class="required">*</span>
                                     </label>
                                     <input type="text"
-                                           name="receiverName"
+                                           id="receiverName" name="receiverName"
                                            class="form-input"
                                            placeholder="Nhập họ và tên người nhận"
                                            required>
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label">
+                                    <label for="receiverPhone" class="form-label">
                                         Số điện thoại <span class="required">*</span>
                                     </label>
                                     <input type="tel"
-                                           name="receiverPhone"
+                                           id="receiverPhone" name="receiverPhone"
                                            class="form-input"
                                            placeholder="Nhập số điện thoại"
                                            pattern="[0-9]{10,11}"
@@ -97,12 +97,12 @@
                             <!-- Address -->
                             <div class="form-row full">
                                 <div class="form-group">
-                                    <label class="form-label">
+                                    <label for="receiverAddress" class="form-label">
                                         Địa chỉ chi tiết <span class="required">*</span>
                                     </label>
                                     <div class="input-with-action">
                                         <input type="text"
-                                               name="receiverAddress"
+                                               id="receiverAddress" name="receiverAddress"
                                                class="form-input"
                                                placeholder="Số nhà, tên đường..."
                                                required>
@@ -116,7 +116,7 @@
                             <!-- Province, District, Ward -->
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label class="form-label">
+                                    <label for="province" class="form-label">
                                         Tỉnh/Thành phố <span class="required">*</span>
                                     </label>
                                     <select id="province" class="form-select" required>
@@ -126,7 +126,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="form-label">
+                                    <label for="district" class="form-label">
                                         Quận/Huyện <span class="required">*</span>
                                     </label>
                                     <select id="district" class="form-select" required disabled>
@@ -139,7 +139,7 @@
 
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label class="form-label">
+                                    <label for="ward" class="form-label">
                                         Phường/Xã <span class="required">*</span>
                                     </label>
                                     <select id="ward" class="form-select" required disabled>
@@ -160,13 +160,11 @@
                             <!-- Shop Header -->
                             <div class="shop-header-info">
                                 <div class="shop-name-badge">
-                                    <span class="shop-name-text">
+                                    <span class="shop-name-text stall-label" data-stall="${g.shop.id mod 6}">
                                         <i class="fas fa-store"></i>
                                         ${g.shop.displayName}
                                     </span>
-                                    <span class="shop-badge">OFFICIAL</span>
                                 </div>
-                                <span class="shop-id">ID: ${g.shop.id}</span>
                             </div>
 
                             <!-- Products Table -->
@@ -311,11 +309,6 @@
                                 <i class="fas fa-check-circle"></i>
                                 Đặt hàng ngay
                             </button>
-
-                            <div style="margin-top: 16px; padding: 12px; background: var(--shopee-orange-light); border-radius: 6px; font-size: 13px; color: var(--text-secondary);">
-                                <i class="fas fa-shield-alt" style="color: var(--shopee-primary);"></i>
-                                Đơn hàng của bạn được bảo vệ bởi ShopSWP
-                            </div>
                         </div>
                     </div>
                 </div>

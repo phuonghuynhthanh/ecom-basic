@@ -2,8 +2,7 @@
     <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
         <!-- Set page variables for master layout -->
-        <c:set var="pageTitle" value="Dashboard" scope="request" />
-        <c:set var="pageDescription" value="Tổng quan hệ thống quản lý ShopMart" scope="request" />
+        <c:set var="pageTitle" value="Tổng quan toàn sàn" scope="request" />
         <c:set var="contentPage" value="../dashboard/dashboard-content.jsp" scope="request" />
 
         <!-- Add dashboard specific CSS -->

@@ -21,7 +21,7 @@
                 <jsp:include page="../layout/header.jsp" />
 
                 <!-- Result Container -->
-                <div class="result-container">
+                <div role="main" class="result-container">
                     <div class="result-card">
                         <!-- Success Icon -->
                         <div class="result-icon success">
@@ -85,7 +85,7 @@
                 <script>
                     // Simple confetti effect
                     function createConfetti() {
-                        const colors = ['#ee4d2d', '#ff6633', '#ffb900', '#00c48c', '#0088ff'];
+                        const colors = ['var(--action)', 'var(--action)', 'var(--warning)', 'var(--success)', 'var(--info)'];
                         const confettiCount = 50;
 
                         for (let i = 0; i < confettiCount; i++) {

@@ -55,8 +55,6 @@
   margin-bottom: var(--seller-spacing-sm);
   color: var(--seller-text-light);
   font-size: var(--seller-font-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 
 .nav-menu {
@@ -128,14 +126,14 @@
   width: 36px;
   height: 36px;
   background: var(--seller-primary);
-  color: white;
+  color: var(--paper);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 600;
   margin-right: var(--seller-spacing-sm);
-  box-shadow: 0 2px 4px rgba(238, 77, 45, 0.2);
+  box-shadow: none;
 }
 
 .user-info {
@@ -182,32 +180,32 @@
 }
 
 .seller-btn-home {
-  background: #ffffff;
+  background: var(--paper);
   color: var(--seller-text);
   border: 1px solid var(--seller-border);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: none;
 }
 
 .seller-btn-home:hover {
   background: var(--seller-hover);
   color: var(--seller-primary);
   border-color: var(--seller-primary);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 6px rgba(238, 77, 45, 0.1);
+  transform: none;
+  box-shadow: none;
 }
 
 .seller-btn-logout {
   background: var(--seller-primary);
-  color: white;
+  color: var(--paper);
   border: 1px solid var(--seller-primary);
-  box-shadow: 0 1px 2px rgba(238, 77, 45, 0.2);
+  box-shadow: none;
 }
 
 .seller-btn-logout:hover {
   background: var(--seller-secondary);
   border-color: var(--seller-secondary);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 6px rgba(238, 77, 45, 0.2);
+  transform: none;
+  box-shadow: none;
 }
 
 .seller-btn-home i,
@@ -232,11 +230,7 @@
   top: 0;
   left: 0;
   pointer-events: none;
-  background-image: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.3) 10%,
-    transparent 10.01%
-  );
+  background-image: transparent;
   background-repeat: no-repeat;
   background-position: 50%;
   transform: scale(10, 10);
@@ -255,7 +249,7 @@
 @media (max-width: 768px) {
   .seller-sidebar {
     transform: translateX(-100%);
-    box-shadow: var(--seller-shadow);
+    box-shadow: none;
   }
 
   .seller-sidebar.show {
@@ -276,7 +270,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--scrim);
   z-index: 999;
 }
 
@@ -318,7 +312,7 @@
   margin: 0;
   max-height: 0;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.05);
+  background: var(--surface);
   transition: max-height 0.3s ease, padding 0.3s ease;
 }
 

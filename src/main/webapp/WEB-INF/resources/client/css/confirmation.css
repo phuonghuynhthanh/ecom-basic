@@ -1,32 +1,29 @@
 /* ===================================
    CONFIRMATION PAGE STYLES
-   - Light Blue inspired design
    - Order confirmation display
    - Timeline & status tracking
    =================================== */
 
 /* CSS Variables */
 :root {
-  --shopee-primary: #5b9bd5;
-  --shopee-secondary: #7bb3e8;
-  --shopee-orange-light: #f0f7fc;
-  --success: #26aa99;
-  --warning: #faad14;
-  --danger: #ff424f;
-  --blue: #1890ff;
-  --text-primary: #222;
-  --text-secondary: #666;
-  --text-disabled: #999;
-  --border-color: #e5e5e5;
-  --bg-gray: #f5f5f5;
-  --white: #fff;
+  --shopee-primary: var(--action);
+  --shopee-secondary: var(--action);
+  --shopee-orange-light: var(--tint);
+  --danger: var(--error);
+  --blue: var(--action);
+  --text-primary: var(--ink);
+  --text-secondary: var(--soft);
+  --text-disabled: var(--soft);
+  --border-color: var(--line);
+  --bg-gray: var(--surface);
+  --white: var(--paper);
 }
 
 /* ===================================
    MAIN CONTAINER
    =================================== */
 .confirmation-wrapper {
-  background: var(--bg-gray);
+  background: var(--paper);
   min-height: 100vh;
   padding: 24px 0 48px;
 }
@@ -41,31 +38,26 @@
    SUCCESS BANNER
    =================================== */
 .success-banner {
-  background: linear-gradient(
-    135deg,
-    var(--shopee-primary),
-    var(--shopee-secondary)
-  );
+  background: var(--canopy);
   padding: 32px 24px;
-  border-radius: 12px;
+  border-radius: 8px;
   margin-bottom: 24px;
   text-align: center;
-  color: var(--white);
-  box-shadow: 0 4px 16px rgba(91, 155, 213, 0.3);
+  color: var(--ink);
+  box-shadow: none;
   animation: slideDown 0.5s ease-out;
 }
 
 .success-banner-icon {
   font-size: 56px;
   margin-bottom: 16px;
-  animation: scaleIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .success-banner-title {
   margin: 0 0 8px 0;
   font-size: 28px;
   font-weight: 700;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .success-banner-subtitle {
@@ -89,20 +81,16 @@
    =================================== */
 .confirmation-card {
   background: var(--white);
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  box-shadow: none;
   overflow: hidden;
   animation: fadeInUp 0.5s ease-out;
 }
 
 .confirmation-header {
-  background: linear-gradient(
-    135deg,
-    var(--shopee-primary) 0%,
-    var(--shopee-secondary) 100%
-  );
+  background: var(--tint);
   padding: 20px 24px;
-  color: var(--white);
+  color: var(--ink);
 }
 
 .confirmation-title {
@@ -161,40 +149,40 @@
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  border-radius: 20px;
+  border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
 }
 
 .status-badge.pending {
-  background: #fff7e6;
+  background: var(--surface);
   color: var(--warning);
 }
 
 .status-badge.warning {
-  background: #fff7e6;
+  background: var(--surface);
   color: var(--warning);
 }
 
 .status-badge.confirmed,
 .status-badge.success {
-  background: #e6f7ff;
+  background: var(--tint);
   color: var(--success);
 }
 
 .status-badge.processing {
-  background: #e6f7ff;
+  background: var(--tint);
   color: var(--blue);
 }
 
 .status-badge.shipped {
-  background: #f9f0ff;
-  color: #722ed1;
+  background: var(--tint);
+  color: var(--awning-plum);
 }
 
 .status-badge.cancelled,
 .status-badge.danger {
-  background: #fff1f0;
+  background: var(--error-bg);
   color: var(--danger);
 }
 
@@ -232,7 +220,7 @@
   padding: 20px;
   background: var(--shopee-orange-light);
   border-radius: 8px;
-  border-left: 4px solid var(--shopee-primary);
+  border-left: 0;
 }
 
 .address-name {
@@ -308,11 +296,7 @@
 }
 
 .timeline-step.active:not(:last-child)::before {
-  background: linear-gradient(
-    to bottom,
-    var(--shopee-primary) 0%,
-    var(--border-color) 100%
-  );
+  background: var(--shopee-primary);
 }
 
 .timeline-step.completed:not(:last-child)::before {
@@ -334,20 +318,16 @@
 }
 
 .timeline-step.active .timeline-icon {
-  background: linear-gradient(
-    135deg,
-    var(--shopee-primary),
-    var(--shopee-secondary)
-  );
+  background: var(--shopee-primary);
   color: var(--white);
-  box-shadow: 0 4px 12px rgba(91, 155, 213, 0.4);
+  box-shadow: none;
   animation: pulse 2s infinite;
 }
 
 .timeline-step.completed .timeline-icon {
   background: var(--success);
   color: var(--white);
-  box-shadow: 0 4px 12px rgba(38, 170, 153, 0.3);
+  box-shadow: none;
 }
 
 .timeline-step.pending .timeline-icon {
@@ -390,16 +370,16 @@
 
 .summary-card {
   background: var(--white);
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  box-shadow: none;
   overflow: hidden;
   margin-bottom: 16px;
   animation: fadeInUp 0.6s ease-out;
 }
 
 .summary-header {
-  background: linear-gradient(135deg, #333 0%, #555 100%);
-  color: var(--white);
+  background: var(--tint);
+  color: var(--ink);
   padding: 16px 20px;
   font-weight: 600;
   font-size: 16px;
@@ -464,8 +444,8 @@
    =================================== */
 .qr-code-card {
   background: var(--white);
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  box-shadow: none;
   padding: 24px;
   text-align: center;
   border: 2px dashed var(--border-color);
@@ -525,18 +505,14 @@
 }
 
 .btn-primary {
-  background: linear-gradient(
-    135deg,
-    var(--shopee-primary),
-    var(--shopee-secondary)
-  );
+  background: var(--shopee-primary);
   color: var(--white);
-  box-shadow: 0 4px 12px rgba(91, 155, 213, 0.3);
+  box-shadow: none;
 }
 
 .btn-primary:hover {
-  box-shadow: 0 6px 16px rgba(91, 155, 213, 0.4);
-  transform: translateY(-2px);
+  box-shadow: none;
+  transform: none;
   color: var(--white);
 }
 
@@ -550,7 +526,7 @@
   background: var(--bg-gray);
   border-color: var(--shopee-primary);
   color: var(--shopee-primary);
-  transform: translateY(-2px);
+  transform: none;
 }
 
 /* ===================================
@@ -587,8 +563,8 @@
   margin-top: 24px;
   padding: 24px;
   background: var(--white);
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  box-shadow: none;
   animation: fadeInUp 0.9s ease-out;
 }
 
@@ -617,8 +593,8 @@
 
 .info-box:hover {
   background: var(--shopee-orange-light);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  transform: none;
+  box-shadow: none;
 }
 
 .info-box-title {
@@ -663,20 +639,20 @@
 }
 
 .alert-danger {
-  background: #fff1f0;
-  border: 1px solid #ffccc7;
+  background: var(--error-bg);
+  border: 1px solid var(--line);
   color: var(--danger);
 }
 
 .alert-success {
-  background: #f6ffed;
-  border: 1px solid #b7eb8f;
+  background: var(--success-bg);
+  border: 1px solid var(--success-bg);
   color: var(--success);
 }
 
 .alert-warning {
-  background: #fffbe6;
-  border: 1px solid #ffe58f;
+  background: var(--surface);
+  border: 1px solid var(--surface);
   color: var(--warning);
 }
 
@@ -686,7 +662,7 @@
 @keyframes slideDown {
   from {
     opacity: 0;
-    transform: translateY(-30px);
+    transform: none;
   }
   to {
     opacity: 1;
@@ -719,10 +695,10 @@
 @keyframes pulse {
   0%,
   100% {
-    box-shadow: 0 4px 12px rgba(91, 155, 213, 0.4);
+    box-shadow: none;
   }
   50% {
-    box-shadow: 0 4px 20px rgba(91, 155, 213, 0.6);
+    box-shadow: none;
   }
 }
 

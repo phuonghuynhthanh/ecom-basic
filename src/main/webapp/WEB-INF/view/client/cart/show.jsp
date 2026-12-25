@@ -22,7 +22,7 @@
                 <jsp:include page="../layout/header.jsp" />
 
                 <!-- Cart Container -->
-                <div class="cart-container">
+                <div role="main" class="cart-container">
                     <!-- Page Header -->
                     <div class="cart-page-header">
                         <h1 class="cart-page-title">
@@ -33,7 +33,7 @@
                             <a href="${pageContext.request.contextPath}/">
                                 <i class="fas fa-home"></i> Trang chủ
                             </a>
-                            <i class="fas fa-chevron-right" style="font-size: 10px; margin: 0 8px;"></i>
+                            <i class="fas fa-chevron-right" style="font-size: 12px; margin: 0 8px;"></i>
                             <span>Giỏ hàng</span>
                         </div>
                     </div>
@@ -43,7 +43,7 @@
                             <!-- Cart Header (Grid labels) -->
                             <div class="cart-header">
                                 <div class="cart-header-item">
-                                    <input type="checkbox" id="header-select-all" class="shop-checkbox" checked>
+                                    <input type="checkbox" id="header-select-all" aria-label="Chọn tất cả sản phẩm" class="shop-checkbox" checked>
                                 </div>
                                 <div class="cart-header-item">Sản phẩm</div>
                                 <div class="cart-header-item">Đơn giá</div>
@@ -57,20 +57,11 @@
                                 <div class="shop-group">
                                     <!-- Shop Header -->
                                     <div class="shop-header">
-                                        <input type="checkbox" class="shop-checkbox" checked>
-                                        <div class="shop-name">
+                                        <input type="checkbox" class="shop-checkbox" aria-label="Chọn cả gian hàng" checked>
+                                        <div class="shop-name stall-label" data-stall="${group.shop.id mod 6}">
                                             <i class="fas fa-store"></i>
                                             ${group.shop.displayName}
-                                            <span class="shop-badge">Official</span>
                                         </div>
-                                    </div>
-
-                                    <!-- Promo Banner -->
-                                    <div class="promo-banner">
-                                        <span class="promo-badge">
-                                            <i class="fas fa-gift"></i> KHUYẾN MÃI
-                                        </span>
-                                        Mua thêm sản phẩm để được giảm giá thêm!
                                     </div>
 
                                     <!-- Cart Items -->
@@ -83,7 +74,7 @@
 
                                             <!-- Checkbox Column -->
                                             <div class="item-checkbox-col">
-                                                <input type="checkbox" class="item-checkbox" name="ids" value="${cd.id}"
+                                                <input type="checkbox" class="item-checkbox" aria-label="Chọn sản phẩm này" name="ids" value="${cd.id}"
                                                     form="checkout-form" ${disabled ? 'disabled' : 'checked' }>
                                             </div>
 
@@ -122,7 +113,7 @@
                                                                 <input type="hidden" name="cartDetailId"
                                                                     value="${cd.id}">
 
-                                                                <select name="variantId" class="variant-select">
+                                                                <select name="variantId" class="variant-select" aria-label="Phân loại">
                                                                     <option value="" ${cd.variant==null ? 'selected'
                                                                         : '' }>
                                                                         Không chọn phân loại
@@ -185,15 +176,15 @@
 
                                                             <div class="quantity-control">
                                                                 <button type="button" class="qty-btn"
-                                                                    data-action="decrease">
+                                                                    data-action="decrease" aria-label="Giảm số lượng">
                                                                     <i class="fas fa-minus"></i>
                                                                 </button>
 
                                                                 <input type="number" name="qty" value="${cd.quantity}"
-                                                                    min="1" class="qty-input" readonly>
+                                                                    min="1" class="qty-input" aria-label="Số lượng" readonly>
 
                                                                 <button type="button" class="qty-btn"
-                                                                    data-action="increase">
+                                                                    data-action="increase" aria-label="Tăng số lượng">
                                                                     <i class="fas fa-plus"></i>
                                                                 </button>
                                                             </div>

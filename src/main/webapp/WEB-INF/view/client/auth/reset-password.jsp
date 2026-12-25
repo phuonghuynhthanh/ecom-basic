@@ -7,13 +7,12 @@
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Đặt lại mật khẩu - ShopMart</title>
+            <title>Đặt lại mật khẩu - ShopSWP</title>
 
             <!-- Bootstrap 5 & Font Awesome -->
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-            <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-                rel="stylesheet">
+            
 
             <!-- Global CSS -->
             <link rel="stylesheet" href="<c:url value='/resources/client/css/global.css' />">
@@ -23,15 +22,15 @@
                     min-height: 100vh;
                     display: flex;
                     align-items: center;
-                    background: #f8f9fa;
+                    background: var(--surface);
                     padding: 2rem 0;
                 }
 
                 .reset-card {
-                    background: white;
+                    background: var(--paper);
                     padding: 2rem;
-                    border-radius: 1rem;
-                    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+                    border-radius: 8px;
+                    box-shadow: none;
                 }
 
                 .reset-header {
@@ -40,7 +39,7 @@
                 }
 
                 .reset-title {
-                    color: #2C3345;
+                    color: var(--ink);
                     font-size: 1.75rem;
                     font-weight: 700;
                     margin-bottom: 0.5rem;
@@ -51,42 +50,43 @@
                     padding: 0.75rem;
                     font-weight: 600;
                     border-radius: 0.5rem;
-                    background-color: #F45B69;
-                    border-color: #F45B69;
+                    background-color: var(--error);
+                    border-color: var(--error);
                 }
 
                 .btn-reset:hover {
-                    background-color: #d64c59;
-                    border-color: #d64c59;
+                    background-color: var(--error);
+                    border-color: var(--error);
                 }
 
                 .password-strength {
                     height: 4px;
                     margin-top: 0.5rem;
                     border-radius: 2px;
-                    background-color: #e9ecef;
+                    background-color: var(--line);
                 }
 
                 .password-strength.weak {
-                    background-color: #dc3545;
+                    background-color: var(--error);
                     width: 33%;
                 }
 
                 .password-strength.medium {
-                    background-color: #ffc107;
+                    background-color: var(--warning);
                     width: 66%;
                 }
 
                 .password-strength.strong {
-                    background-color: #28a745;
+                    background-color: var(--success);
                     width: 100%;
                 }
             </style>
+            <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/shared/shop.css">
         </head>
 
         <body>
             <!-- Main Content -->
-            <div class="reset-password-container">
+            <div role="main" class="reset-password-container">
                 <div class="container">
                     <div class="row justify-content-center">
                         <div class="col-lg-5 col-md-7 col-sm-9">
@@ -125,7 +125,7 @@
                                             <div class="password-input-wrapper">
                                                 <input type="password" class="form-control" id="password"
                                                     name="password" placeholder="••••" required minlength="8">
-                                                <button type="button" class="password-toggle-btn" id="togglePassword">
+                                                <button type="button" class="password-toggle-btn" aria-label="Hiện hoặc ẩn mật khẩu" id="togglePassword">
                                                     <i class="fas fa-eye"></i>
                                                 </button>
                                             </div>
@@ -141,7 +141,7 @@
                                             <div class="password-input-wrapper">
                                                 <input type="password" class="form-control" id="confirmPassword"
                                                     name="confirmPassword" placeholder="••••" required>
-                                                <button type="button" class="password-toggle-btn"
+                                                <button type="button" class="password-toggle-btn" aria-label="Hiện hoặc ẩn mật khẩu"
                                                     id="toggleConfirmPassword">
                                                     <i class="fas fa-eye"></i>
                                                 </button>

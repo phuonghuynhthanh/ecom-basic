@@ -1,3 +1,4 @@
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@page contentType="text/html" pageEncoding="UTF-8" %>
     <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
@@ -13,10 +14,9 @@
                                 Danh sách sản phẩm
                             </h1>
                             <p class="page-subtitle">
-                                Cửa hàng:
                                 <c:choose>
                                     <c:when test="${shop != null}">
-                                        <strong>${shop.displayName}</strong> (ID: ${shop.id})
+                                        <strong class="stall-label" data-stall="${shop.id mod 6}">${shop.displayName}</strong> (mã ${shop.id})
                                     </c:when>
                                     <c:otherwise>
                                         <strong>ID: ${shopId}</strong>
@@ -27,7 +27,7 @@
                         <div class="col-auto">
                             <a href="<c:url value='/seller/products/create?shopId=${shopId}'/>" class="btn-add-product">
                                 <i class="fas fa-plus"></i>
-                                Thêm sản phẩm mới
+                                Thêm sản phẩm
                             </a>
                         </div>
                     </div>
@@ -42,7 +42,7 @@
                         class="action-filters">
                         <input type="hidden" name="shopId" value="${shopId}" />
                         <label class="filter-checkbox">
-                            <input type="checkbox" name="showDeleted" value="true" <c:if test="${showDeleted}">checked
+                            <input aria-label="Hiện sản phẩm đã xóa" type="checkbox" name="showDeleted" value="true" <c:if test="${showDeleted}">checked
                             </c:if> />
                             <span>Hiển thị sản phẩm đã xóa</span>
                         </label>
@@ -55,13 +55,9 @@
                     <!-- View Toggle -->
                     <div class="view-toggle">
                         <button type="button" class="toggle-btn active" onclick="toggleView('grid')" id="gridViewBtn">
-                            <i class="fas fa-th-large"></i>
-                            Grid
-                        </button>
+                            <i class="fas fa-th-large"></i>Lưới</button>
                         <button type="button" class="toggle-btn" onclick="toggleView('table')" id="tableViewBtn">
-                            <i class="fas fa-list"></i>
-                            Table
-                        </button>
+                            <i class="fas fa-list"></i>Bảng</button>
                     </div>
                 </div>
             </div>
@@ -74,7 +70,7 @@
                         <div class="empty-icon">
                             <i class="fas fa-box-open"></i>
                         </div>
-                        <h3 class="empty-title">Chưa có sản phẩm nào</h3>
+                        <h2 class="h3 empty-title">Chưa có sản phẩm nào</h2>
                         <p class="empty-description">
                             Bắt đầu bán hàng bằng cách thêm sản phẩm đầu tiên của bạn
                         </p>
@@ -104,15 +100,15 @@
 
                                 <!-- Product Info -->
                                 <div class="product-info">
-                                    <h5 class="product-name">${p.name}</h5>
+                                    <h2 class="h5 product-name">${p.name}</h2>
 
                                     <div class="product-price">
                                         <c:choose>
                                             <c:when test="${p.hasVariants}">
-                                                ${p.priceMin}₫ - ${p.priceMax}₫
+                                                <fmt:formatNumber value="${p.priceMin}" pattern="#,##0"/>₫<c:if test="${p.priceMax > p.priceMin}"> - <fmt:formatNumber value="${p.priceMax}" pattern="#,##0"/>₫</c:if>
                                             </c:when>
                                             <c:otherwise>
-                                                ${p.price}₫
+                                                <fmt:formatNumber value="${p.price}" pattern="#,##0"/>₫
                                             </c:otherwise>
                                         </c:choose>
                                     </div>
@@ -219,7 +215,7 @@
 
         <!-- Table View -->
         <div class="product-table d-none" id="tableView">
-            <table class="table table-hover">
+            <div class="table-responsive" tabindex="0"><table class="table table-hover">
                 <thead>
                     <tr>
                         <th>ID</th>
@@ -258,10 +254,10 @@
                             <td>
                                 <c:choose>
                                     <c:when test="${p.hasVariants}">
-                                        <span class="text-primary fw-bold">${p.priceMin}₫ - ${p.priceMax}₫</span>
+                                        <span class="text-primary fw-bold"><fmt:formatNumber value="${p.priceMin}" pattern="#,##0"/>₫<c:if test="${p.priceMax > p.priceMin}"> - <fmt:formatNumber value="${p.priceMax}" pattern="#,##0"/>₫</c:if></span>
                                     </c:when>
                                     <c:otherwise>
-                                        <span class="text-primary fw-bold">${p.price}₫</span>
+                                        <span class="text-primary fw-bold"><fmt:formatNumber value="${p.price}" pattern="#,##0"/>₫</span>
                                     </c:otherwise>
                                 </c:choose>
                             </td>
@@ -287,7 +283,7 @@
                             <td>
                                 <div class="d-flex gap-1">
                                     <a href="${pageContext.request.contextPath}/seller/products/${p.id}/edit"
-                                        class="btn btn-sm btn-outline-primary">
+                                        aria-label="Sửa sản phẩm ${p.id}" title="Sửa" class="btn btn-sm btn-outline-primary">
                                         <i class="fas fa-edit"></i>
                                     </a>
 
@@ -299,7 +295,7 @@
                                         </c:if>
                                         <input type="hidden" name="shopId" value="${shopId}" />
                                         <input type="hidden" name="showDeleted" value="${showDeleted}" />
-                                        <button type="submit" class="btn btn-sm btn-outline-warning">
+                                        <button aria-label="${p.status == 'ACTIVE' ? 'Tắt bán' : 'Mở bán'} sản phẩm ${p.id}" title="${p.status == 'ACTIVE' ? 'Tắt bán' : 'Mở bán'}" type="submit" class="btn btn-sm btn-outline-warning">
                                             <i class="fas fa-${p.status == 'ACTIVE' ? 'pause' : 'play'}"></i>
                                         </button>
                                     </form>
@@ -308,7 +304,7 @@
                         </tr>
                     </c:forEach>
                 </tbody>
-            </table>
+            </table></div>
         </div>
         </c:otherwise>
         </c:choose>

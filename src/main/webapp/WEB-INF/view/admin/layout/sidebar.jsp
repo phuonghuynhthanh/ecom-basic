@@ -6,8 +6,8 @@
             <!-- Sidebar Header/Logo -->
             <div class="sidebar-header">
                 <a href="<c:url value='/admin'/>" class="sidebar-logo">
-                    <i class="fas fa-shopping-bag"></i>
-                    <span class="sidebar-logo-text">ShopMart Admin</span>
+                    <img src="<c:url value='/resources/shared/logo.svg'/>" width="34" height="34" alt="">
+                    <span class="sidebar-logo-text">Quản trị</span>
                 </a>
             </div>
 
@@ -15,13 +15,12 @@
             <nav class="sidebar-nav">
                 <!-- Dashboard Section -->
                 <div class="nav-section">
-                    <div class="nav-section-title">Tổng quan</div>
                     <ul class="nav-menu">
                         <li class="nav-item">
                             <a href="<c:url value='/admin'/>"
                                 class="nav-link ${requestScope['javax.servlet.forward.servlet_path'] == '/admin' ? 'active' : ''}">
                                 <i class="fas fa-tachometer-alt"></i>
-                                <span class="nav-link-text">Dashboard</span>
+                                <span class="nav-link-text">Tổng quan</span>
                             </a>
                         </li>
                     </ul>
@@ -29,7 +28,6 @@
 
                 <!-- User Management Section -->
                 <div class="nav-section">
-                    <div class="nav-section-title">Quản lý người dùng</div>
                     <ul class="nav-menu">
                         <li class="nav-item">
                             <a href="<c:url value='/admin/user'/>"
@@ -43,13 +41,12 @@
 
                 <!-- Seller Management Section -->
                 <div class="nav-section">
-                    <div class="nav-section-title">Quản lý người bán</div>
                     <ul class="nav-menu">
                         <li class="nav-item">
                             <a href="<c:url value='/admin/seller/requests'/>"
                                 class="nav-link ${requestScope['javax.servlet.forward.servlet_path'] == '/admin/seller/requests' ? 'active' : ''}">
                                 <i class="fas fa-user-plus"></i>
-                                <span class="nav-link-text">Yêu cầu đăng ký</span>
+                                <span class="nav-link-text">Duyệt gian hàng</span>
                                 <c:if test="${not empty pending}">
                                     <span class="badge bg-danger rounded-pill ms-2">${pending.size()}</span>
                                 </c:if>
@@ -59,7 +56,7 @@
                             <a href="<c:url value='/admin/seller/list'/>"
                                 class="nav-link ${requestScope['javax.servlet.forward.servlet_path'] == '/admin/seller/list' ? 'active' : ''}">
                                 <i class="fas fa-store"></i>
-                                <span class="nav-link-text">Danh sách Shop</span>
+                                <span class="nav-link-text">Gian hàng</span>
                             </a>
                         </li>
                     </ul>
@@ -67,13 +64,12 @@
 
                 <!-- Review Management Section -->
                 <div class="nav-section">
-                    <div class="nav-section-title">Quản lý đánh giá</div>
                     <ul class="nav-menu">
                         <li class="nav-item">
                             <a href="<c:url value='/admin/reviews/products'/>"
                                 class="nav-link ${requestScope['javax.servlet.forward.servlet_path'] == '/admin/reviews/products' ? 'active' : ''}">
                                 <i class="fas fa-comments"></i>
-                                <span class="nav-link-text">Đánh giá sản phẩm</span>
+                                <span class="nav-link-text">Đánh giá</span>
                             </a>
                         </li>
                     </ul>

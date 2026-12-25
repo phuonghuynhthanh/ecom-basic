@@ -18,4 +18,8 @@ public class GhnProperties {
 
     private Integer fixedFromDistrictId;
     private String  fixedFromWardCode;
+
+    public boolean isConfigured() {
+        return token != null && !token.isBlank();
+    }
 }

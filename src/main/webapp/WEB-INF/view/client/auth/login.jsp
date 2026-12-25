@@ -8,7 +8,7 @@
             <head>
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>Đăng Nhập - Marketplace</title>
+                <title>Đăng nhập - ShopSWP</title>
 
                 <!-- Bootstrap 5 CSS -->
                 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -16,16 +16,9 @@
                 <!-- Font Awesome -->
                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-                <!-- Google Fonts - Inter -->
-                <link rel="preconnect" href="https://fonts.googleapis.com">
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-                <link
-                    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-                    rel="stylesheet">
 
                 <!-- Global CSS -->
                 <link rel="stylesheet" href="<c:url value='/resources/client/css/global.css'/>">
-                <link rel="stylesheet" href="<c:url value='/resources/client/css/header.css'/>">
 
                 <!-- CSS riêng cho trang đăng nhập -->
                 <link rel="stylesheet" href="<c:url value='/resources/client/css/login.css'/>">
@@ -36,19 +29,18 @@
                 <jsp:include page="../layout/header.jsp" />
 
                 <!-- Main Content -->
-                <div class="login-container">
+                <div role="main" class="login-container">
                     <div class="container">
                         <div class="row justify-content-center">
-                            <div class="col-lg-4 col-md-6 col-sm-8">
+                            <div class="col-xl-5 col-lg-6 col-md-8 col-sm-10">
                                 <div class="login-card">
                                     <!-- Header Card -->
                                     <div class="login-header">
                                         <h1 class="login-title">
-                                            <i class="fas fa-sign-in-alt me-2"></i>
-                                            Đăng Nhập
+                                            Đăng nhập
                                         </h1>
                                         <p class="login-subtitle">
-                                            Chào mừng bạn quay trở lại
+                                            Dùng email và mật khẩu của bạn.
                                         </p>
                                     </div>
 
@@ -138,7 +130,7 @@
                                             <div class="d-grid mb-3">
                                                 <button type="submit" class="btn btn-login" id="submitBtn">
                                                     <i class="fas fa-sign-in-alt me-2"></i>
-                                                    Đăng Nhập
+                                                    Đăng nhập
                                                 </button>
                                             </div>
 

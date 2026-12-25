@@ -1,6 +1,5 @@
 /* 
  * CSS CHUNG CHO TOÀN BỘ WEBSITE - MARKETPLACE
- * Màu chủ đạo: Xanh dương nhạt (#5B9BD5)
  * Thiết lập các biến CSS và styles chung
  */
 
@@ -13,67 +12,57 @@
 
 /* ===== BIẾN CSS CHO MÀU SẮC VÀ STYLES CHUNG ===== */
 :root {
-  /* ===== MÀU CHÍNH - LIGHT BLUE ===== */
-  --primary-color: #5b9bd5;
-  --primary-dark: #4a7ba7;
-  --primary-light: #7bb3e8;
-  --primary-lighter: #90c8f0;
-  --primary-gradient: linear-gradient(
-    135deg,
-    #5b9bd5 0%,
-    #7bb3e8 50%,
-    #4a7ba7 100%
-  );
-  --primary-gradient-reverse: linear-gradient(
-    135deg,
-    #4a7ba7 0%,
-    #5b9bd5 50%,
-    #7bb3e8 100%
-  );
+  /* ===== MÀU CHÍNH ===== */
+  --primary-color: var(--action);
+  --primary-dark: var(--action-hover);
+  --primary-light: var(--action);
+  --primary-lighter: var(--tint);
+  --primary-gradient: var(--action);
+  --primary-gradient-reverse: var(--action-hover);
 
   /* ===== MÀU PHỤ ===== */
-  --secondary-color: #666;
-  --accent-color: #ffc107;
+  --secondary-color: var(--soft);
+  --accent-color: var(--warning);
 
   /* ===== MÀU NỀN ===== */
-  --bg-color: #f5f5f5;
-  --bg-white: #ffffff;
-  --bg-light: #fafafa;
-  --bg-gray: #f8f9fa;
+  --bg-color: var(--paper);
+  --bg-white: var(--paper);
+  --bg-light: var(--surface);
+  --bg-gray: var(--surface);
 
   /* ===== MÀU TEXT ===== */
-  --text-primary: #333333;
-  --text-secondary: #666666;
-  --text-muted: #999999;
-  --text-white: #ffffff;
-  --text-dark: #212529;
+  --text-primary: var(--ink);
+  --text-secondary: var(--soft);
+  --text-muted: var(--soft);
+  --text-white: var(--paper);
+  --text-dark: var(--ink);
 
   /* ===== MÀU BORDER ===== */
-  --border-color: #e0e0e0;
-  --border-light: #f0f0f0;
-  --border-dark: #cccccc;
+  --border-color: var(--line);
+  --border-light: var(--line);
+  --border-dark: var(--line);
   --border-focus: var(--primary-color);
 
   /* ===== MÀU TRẠNG THÁI ===== */
-  --success-color: #28a745;
-  --danger-color: #dc3545;
-  --warning-color: #ffc107;
-  --info-color: #17a2b8;
+  --success-color: var(--success);
+  --danger-color: var(--error);
+  --warning-color: var(--warning);
+  --info-color: var(--action);
 
   /* ===== SHADOWS ===== */
-  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.12);
-  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.15);
-  --shadow-xl: 0 12px 24px rgba(0, 0, 0, 0.2);
-  --shadow-primary: 0 4px 15px rgba(91, 155, 213, 0.3);
-  --shadow-primary-lg: 0 6px 20px rgba(91, 155, 213, 0.4);
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-primary: none;
+  --shadow-primary-lg: none;
 
   /* ===== BORDER RADIUS ===== */
   --border-radius-sm: 4px;
   --border-radius: 8px;
-  --border-radius-md: 12px;
-  --border-radius-lg: 16px;
-  --border-radius-xl: 20px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 8px;
+  --border-radius-xl: 8px;
   --border-radius-round: 50%;
 
   /* ===== SPACING ===== */
@@ -86,7 +75,7 @@
   --spacing-2xl: 64px;
 
   /* ===== TYPOGRAPHY ===== */
-  --font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  --font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
   --font-size-xs: 0.75rem; /* 12px */
   --font-size-sm: 0.875rem; /* 14px */
@@ -157,8 +146,8 @@ body {
 .input-field:focus {
   border-color: var(--border-focus);
   background: var(--bg-white);
-  box-shadow: 0 0 0 0.2rem rgba(91, 155, 213, 0.15);
-  transform: translateY(-1px);
+  box-shadow: none;
+  transform: none;
 }
 
 .form-control:hover,
@@ -179,7 +168,7 @@ body {
 .form-input.is-valid,
 .input-field.is-valid {
   border-color: var(--success-color);
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%2328a745' d='m2.3 6.73.4.53 4.3-6.73h-.8L2.7 4.3 1.5 3.1l-.6.73z'/%3e%3c/svg%3e");
+  background-image: none;
   background-repeat: no-repeat;
   background-position: right calc(0.375em + 0.1875rem) center;
   background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
@@ -189,7 +178,7 @@ body {
 .form-input.is-invalid,
 .input-field.is-invalid {
   border-color: var(--danger-color);
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath d='m5.5 5.5 1 1'/%3e%3cpath d='m6.5 5.5-1 1'/%3e%3c/svg%3e");
+  background-image: none;
   background-repeat: no-repeat;
   background-position: right calc(0.375em + 0.1875rem) center;
   background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
@@ -235,13 +224,13 @@ body {
 .btn-primary {
   background: var(--primary-gradient);
   color: var(--text-white);
-  box-shadow: var(--shadow-primary);
+  box-shadow: none;
 }
 
 .btn-primary:hover {
   background: var(--primary-gradient-reverse);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-primary-lg);
+  transform: none;
+  box-shadow: none;
   color: var(--text-white);
 }
 
@@ -276,15 +265,15 @@ body {
 .card {
   background: var(--bg-white);
   border-radius: var(--border-radius-lg);
-  box-shadow: var(--shadow-md);
+  box-shadow: none;
   overflow: hidden;
   transition: var(--transition-all);
   border: 1px solid var(--border-light);
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-xl);
+  transform: none;
+  box-shadow: none;
 }
 
 .card-header {
@@ -313,43 +302,27 @@ body {
 }
 
 .alert-success {
-  background: linear-gradient(
-    135deg,
-    rgba(40, 167, 69, 0.1),
-    rgba(40, 167, 69, 0.05)
-  );
-  border-color: rgba(40, 167, 69, 0.2);
-  color: #155724;
+  background: transparent;
+  border-color: var(--success-bg);
+  color: var(--success);
 }
 
 .alert-danger {
-  background: linear-gradient(
-    135deg,
-    rgba(220, 53, 69, 0.1),
-    rgba(220, 53, 69, 0.05)
-  );
-  border-color: rgba(220, 53, 69, 0.2);
-  color: #721c24;
+  background: transparent;
+  border-color: var(--error-bg);
+  color: var(--error);
 }
 
 .alert-warning {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 193, 7, 0.1),
-    rgba(255, 193, 7, 0.05)
-  );
-  border-color: rgba(255, 193, 7, 0.2);
-  color: #856404;
+  background: transparent;
+  border-color: var(--surface);
+  color: var(--warning);
 }
 
 .alert-info {
-  background: linear-gradient(
-    135deg,
-    rgba(23, 162, 184, 0.1),
-    rgba(23, 162, 184, 0.05)
-  );
-  border-color: rgba(23, 162, 184, 0.2);
-  color: #0c5460;
+  background: transparent;
+  border-color: var(--tint);
+  color: var(--info);
 }
 
 /* ===== FEEDBACK MESSAGES ===== */
@@ -582,7 +555,7 @@ body {
     transform: scale(1);
   }
   50% {
-    transform: scale(1.05);
+    transform: none;
   }
 }
 
@@ -636,8 +609,7 @@ body {
 @media print {
   * {
     background: transparent !important;
-    color: black !important;
+    color: var(--ink) !important;
     box-shadow: none !important;
-    text-shadow: none !important;
   }
 }
