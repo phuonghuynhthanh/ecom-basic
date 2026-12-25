@@ -1,16 +1,16 @@
 /* Global styles for seller dashboard */
 :root {
-  /* Color Scheme - Light Blue Theme */
-  --seller-primary: #1f3fd1; /* Light Blue */
-  --seller-secondary: #162c94; /* Darker Blue */
-  --seller-accent: #1f3fd1; /* Lighter Blue */
-  --seller-bg: #f6f6f6;
-  --seller-sidebar-bg: #ffffff;
-  --seller-text: #161b33;
-  --seller-text-light: #565d78;
-  --seller-border: #ececec;
-  --seller-hover: #e8f3fc; /* Light Blue Background */
-  --seller-active: #c5e0f5; /* Pale Blue Active State */
+  /* Color Scheme */
+  --seller-primary: var(--action);
+  --seller-secondary: var(--action-hover);
+  --seller-accent: var(--action);
+  --seller-bg: var(--paper);
+  --seller-sidebar-bg: var(--paper);
+  --seller-text: var(--ink);
+  --seller-text-light: var(--soft);
+  --seller-border: var(--line);
+  --seller-hover: var(--tint);
+  --seller-active: var(--tint);
 
   /* Spacing */
   --seller-spacing-xs: 0.25rem;
@@ -28,7 +28,7 @@
 
   /* Other Variables */
   --seller-border-radius: 0.5rem;
-  --seller-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --seller-shadow: none;
   --seller-transition: all 0.3s ease;
 }
 
@@ -66,7 +66,7 @@
 }
 
 .seller-content {
-  background: #ffffff;
+  background: var(--paper);
   border-radius: var(--seller-border-radius);
   padding: var(--seller-spacing-lg);
   box-shadow: none;
@@ -76,7 +76,7 @@
 
 /* Page Header Styles */
 .seller-page-header {
-  background: #ffffff;
+  background: var(--paper);
   padding: var(--seller-spacing-lg);
   border-radius: var(--seller-border-radius);
   box-shadow: none;
@@ -110,7 +110,7 @@
 
 .seller-page-actions .seller-btn-primary {
   background: var(--seller-primary);
-  color: #ffffff;
+  color: var(--paper);
   padding: var(--seller-spacing-sm) var(--seller-spacing-lg);
   border-radius: var(--seller-border-radius);
   border: none;
@@ -129,7 +129,7 @@
 }
 
 .seller-page-actions .seller-btn-secondary {
-  background: #ffffff;
+  background: var(--paper);
   color: var(--seller-primary);
   border: 1px solid var(--seller-primary);
   padding: var(--seller-spacing-sm) var(--seller-spacing-lg);
@@ -163,7 +163,7 @@
 
 /* Utility Classes */
 .seller-card {
-  background: #ffffff;
+  background: var(--paper);
   border-radius: var(--seller-border-radius);
   padding: var(--seller-spacing-lg);
   margin-bottom: var(--seller-spacing-lg);
@@ -172,7 +172,7 @@
 
 .seller-btn {
   background: var(--seller-primary);
-  color: #ffffff;
+  color: var(--paper);
   border: none;
   padding: var(--seller-spacing-sm) var(--seller-spacing-lg);
   border-radius: var(--seller-border-radius);

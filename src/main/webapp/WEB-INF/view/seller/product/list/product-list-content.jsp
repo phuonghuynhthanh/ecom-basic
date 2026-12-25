@@ -14,10 +14,9 @@
                                 Danh sách sản phẩm
                             </h1>
                             <p class="page-subtitle">
-                                Cửa hàng:
                                 <c:choose>
                                     <c:when test="${shop != null}">
-                                        <strong>${shop.displayName}</strong> (ID: ${shop.id})
+                                        <strong class="stall-label" data-stall="${shop.id mod 6}">${shop.displayName}</strong> (mã ${shop.id})
                                     </c:when>
                                     <c:otherwise>
                                         <strong>ID: ${shopId}</strong>
@@ -28,7 +27,7 @@
                         <div class="col-auto">
                             <a href="<c:url value='/seller/products/create?shopId=${shopId}'/>" class="btn-add-product">
                                 <i class="fas fa-plus"></i>
-                                Thêm sản phẩm mới
+                                Thêm sản phẩm
                             </a>
                         </div>
                     </div>
@@ -43,7 +42,7 @@
                         class="action-filters">
                         <input type="hidden" name="shopId" value="${shopId}" />
                         <label class="filter-checkbox">
-                            <input type="checkbox" name="showDeleted" value="true" <c:if test="${showDeleted}">checked
+                            <input aria-label="Hiện sản phẩm đã xóa" type="checkbox" name="showDeleted" value="true" <c:if test="${showDeleted}">checked
                             </c:if> />
                             <span>Hiển thị sản phẩm đã xóa</span>
                         </label>

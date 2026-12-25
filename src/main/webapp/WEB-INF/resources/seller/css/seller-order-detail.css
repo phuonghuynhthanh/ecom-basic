@@ -1,5 +1,5 @@
 /**
- * SELLER ORDER DETAIL PAGE - SHOPEE STYLE
+ * SELLER ORDER DETAIL PAGE
  * Modern, clean design with Shopee color scheme
  */
 
@@ -7,9 +7,9 @@
    PAGE HEADER
    ============================================ */
 .order-detail-header {
-  background: #1f3fd1;
+  background: var(--paper);
   padding: 24px 32px;
-  border-radius: 12px;
+  border-radius: 8px;
   margin-bottom: 24px;
   box-shadow: none;
   display: flex;
@@ -20,7 +20,7 @@
 .order-detail-title {
   font-size: 24px;
   font-weight: 700;
-  color: white;
+  color: var(--ink);
   margin: 0;
   display: flex;
   align-items: center;
@@ -32,16 +32,16 @@
 }
 
 .order-number-badge {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--tint);
   padding: 4px 12px;
   border-radius: 8px;
   font-size: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  border: 2px solid var(--tint);
 }
 
 .btn-back-to-list {
-  background: rgba(255, 255, 255, 0.95);
-  color: #1f3fd1;
+  background: var(--paper);
+  color: var(--action);
   padding: 10px 20px;
   border-radius: 8px;
   border: 2px solid transparent;
@@ -54,9 +54,9 @@
 }
 
 .btn-back-to-list:hover {
-  background: white;
-  color: #162c94;
-  border-color: rgba(255, 255, 255, 0.5);
+  background: var(--paper);
+  color: var(--action-hover);
+  border-color: var(--tint);
   transform: none;
   box-shadow: none;
 }
@@ -72,8 +72,8 @@
 }
 
 .info-card {
-  background: white;
-  border-radius: 12px;
+  background: var(--paper);
+  border-radius: 8px;
   padding: 24px;
   box-shadow: none;
   transition: all 0.3s ease;
@@ -90,13 +90,13 @@
   gap: 12px;
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 2px solid #dfe3ee;
+  border-bottom: 2px solid var(--line);
 }
 
 .info-card-icon {
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -105,29 +105,29 @@
 }
 
 .info-card-icon.customer {
-  background: #1f3fd1;
-  color: white;
+  background: var(--action);
+  color: var(--paper);
 }
 
 .info-card-icon.shipping {
-  background: #1f3fd1;
-  color: white;
+  background: var(--action);
+  color: var(--paper);
 }
 
 .info-card-icon.payment {
-  background: #fff0cc;
-  color: #b3261e;
+  background: var(--surface);
+  color: var(--error);
 }
 
 .info-card-icon.date {
-  background: #0f6b47;
-  color: white;
+  background: var(--success);
+  color: var(--paper);
 }
 
 .info-card-title {
   font-size: 16px;
   font-weight: 700;
-  color: #161b33;
+  color: var(--ink);
   margin: 0;
 }
 
@@ -144,13 +144,13 @@
 
 .info-label {
   font-weight: 600;
-  color: #565d78;
+  color: var(--soft);
   min-width: 110px;
   flex-shrink: 0;
 }
 
 .info-value {
-  color: #161b33;
+  color: var(--ink);
   flex: 1;
 }
 
@@ -160,33 +160,33 @@
   align-items: center;
   gap: 6px;
   padding: 4px 12px;
-  border-radius: 16px;
+  border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
 }
 
 .status-badge-inline.pending {
-  background: #fff0cc;
-  color: #8a5a00;
-  border: 2px solid #fff0cc;
+  background: var(--surface);
+  color: var(--warning);
+  border: 2px solid var(--surface);
 }
 
 .status-badge-inline.processing {
-  background: #d1ecf1;
-  color: #1f3fd1;
-  border: 2px solid #1f3fd1;
+  background: var(--tint);
+  color: var(--action);
+  border: 2px solid var(--action);
 }
 
 .status-badge-inline.completed {
-  background: #dcf2e6;
-  color: #0f6b47;
-  border: 2px solid #0f6b47;
+  background: var(--success-bg);
+  color: var(--success);
+  border: 2px solid var(--success);
 }
 
 .status-badge-inline.cancelled {
-  background: #fbe9e7;
-  color: #b3261e;
-  border: 2px solid #ff7675;
+  background: var(--error-bg);
+  color: var(--error);
+  border: 2px solid var(--error);
 }
 
 /* Payment Method Badge */
@@ -195,20 +195,20 @@
   align-items: center;
   gap: 6px;
   padding: 4px 12px;
-  border-radius: 16px;
+  border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
-  background: #dcf2e6;
-  color: #0f6b47;
-  border: 2px solid #81c784;
+  background: var(--success-bg);
+  color: var(--success);
+  border: 2px solid var(--success);
 }
 
 /* ============================================
    PRODUCTS TABLE
    ============================================ */
 .order-products-card {
-  background: white;
-  border-radius: 12px;
+  background: var(--paper);
+  border-radius: 8px;
   box-shadow: none;
   overflow: hidden;
   margin-bottom: 24px;
@@ -216,14 +216,14 @@
 
 .products-card-header {
   padding: 20px 24px;
-  background: #f6f7fb;
-  border-bottom: 2px solid #dfe3ee;
+  background: var(--surface);
+  border-bottom: 2px solid var(--line);
 }
 
 .products-card-title {
   font-size: 18px;
   font-weight: 700;
-  color: #161b33;
+  color: var(--ink);
   margin: 0;
   display: flex;
   align-items: center;
@@ -236,7 +236,7 @@
 }
 
 .products-table thead {
-  background: #f6f7fb;
+  background: var(--surface);
 }
 
 .products-table th {
@@ -244,8 +244,8 @@
   text-align: left;
   font-size: 13px;
   font-weight: 700;
-  color: #565d78;
-  border-bottom: 2px solid #dfe3ee;
+  color: var(--soft);
+  border-bottom: 2px solid var(--line);
 }
 
 .products-table th.text-end {
@@ -254,18 +254,18 @@
 
 .products-table tbody tr {
   transition: all 0.2s ease;
-  border-bottom: 1px solid #dfe3ee;
+  border-bottom: 1px solid var(--line);
 }
 
 .products-table tbody tr:hover {
-  background: #eaeefc;
+  background: var(--tint);
 }
 
 .products-table td {
   padding: 20px;
   vertical-align: middle;
   font-size: 14px;
-  color: #161b33;
+  color: var(--ink);
 }
 
 .products-table td.text-end {
@@ -279,8 +279,8 @@
   height: 32px;
   line-height: 32px;
   text-align: center;
-  background: #1f3fd1;
-  color: white;
+  background: var(--action);
+  color: var(--paper);
   border-radius: 8px;
   font-weight: 700;
   font-size: 14px;
@@ -289,24 +289,24 @@
 /* Product Name */
 .product-name {
   font-weight: 600;
-  color: #161b33;
+  color: var(--ink);
 }
 
 /* Product Quantity */
 .product-quantity {
   font-weight: 600;
-  color: #1f3fd1;
+  color: var(--action);
 }
 
 /* Product Price */
 .product-price {
   font-weight: 600;
-  color: #161b33;
+  color: var(--ink);
 }
 
 .product-total-price {
   font-weight: 700;
-  color: #1f3fd1;
+  color: var(--action);
   font-size: 15px;
 }
 
@@ -316,26 +316,26 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border-radius: 16px;
+  border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .item-status-badge.active {
-  background: #dcf2e6;
-  color: #0f6b47;
-  border: 2px solid #0f6b47;
+  background: var(--success-bg);
+  color: var(--success);
+  border: 2px solid var(--success);
 }
 
 .item-status-badge.inactive {
-  background: #fff0cc;
-  color: #8a5a00;
-  border: 2px solid #fff0cc;
+  background: var(--surface);
+  color: var(--warning);
+  border: 2px solid var(--surface);
 }
 
 .item-status-badge.inactive i.fa-times {
-  color: #b3261e;
+  color: var(--error);
 }
 
 /* ============================================
@@ -347,21 +347,21 @@
 }
 
 .order-summary-card {
-  background: white;
-  border-radius: 12px;
+  background: var(--paper);
+  border-radius: 8px;
   padding: 24px;
   box-shadow: none;
   min-width: 380px;
-  border: 2px solid #dfe3ee;
+  border: 2px solid var(--line);
 }
 
 .summary-title {
   font-size: 16px;
   font-weight: 700;
-  color: #161b33;
+  color: var(--ink);
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 2px solid #dfe3ee;
+  border-bottom: 2px solid var(--line);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -376,31 +376,31 @@
 }
 
 .summary-label {
-  color: #565d78;
+  color: var(--soft);
   font-weight: 500;
 }
 
 .summary-value {
-  color: #161b33;
+  color: var(--ink);
   font-weight: 600;
 }
 
 .summary-total {
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 2px solid #1f3fd1;
+  border-top: 2px solid var(--action);
 }
 
 .summary-total .summary-label {
   font-size: 16px;
   font-weight: 700;
-  color: #161b33;
+  color: var(--ink);
 }
 
 .summary-total .summary-value {
   font-size: 20px;
   font-weight: 700;
-  color: #1f3fd1;
+  color: var(--action);
 }
 
 /* ============================================

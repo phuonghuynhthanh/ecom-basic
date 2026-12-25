@@ -17,7 +17,6 @@
             <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-            <!-- Google Fonts -->
             
 
             <!-- Seller CSS Files -->
@@ -49,7 +48,7 @@
                     <div class="admin-content">
                         <!-- Breadcrumb Navigation (Optional) -->
                         <c:if test="${not empty breadcrumb}">
-                            <nav aria-label="breadcrumb" class="mb-4">
+                            <nav aria-label="Vị trí hiện tại" class="mb-4">
                                 <ol class="breadcrumb">
                                     <li class="breadcrumb-item">
                                         <a href="<c:url value='/admin'/>">
@@ -96,7 +95,7 @@
                             <div class="alert alert-success alert-dismissible fade show" role="alert">
                                 <i class="fas fa-check-circle me-2"></i>
                                 ${successMessage}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
                             </div>
                         </c:if>
 
@@ -104,7 +103,7 @@
                             <div class="alert alert-danger alert-dismissible fade show" role="alert">
                                 <i class="fas fa-exclamation-circle me-2"></i>
                                 ${errorMessage}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
                             </div>
                         </c:if>
 
@@ -112,7 +111,7 @@
                             <div class="alert alert-warning alert-dismissible fade show" role="alert">
                                 <i class="fas fa-exclamation-triangle me-2"></i>
                                 ${warningMessage}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
                             </div>
                         </c:if>
 
@@ -120,7 +119,7 @@
                             <div class="alert alert-info alert-dismissible fade show" role="alert">
                                 <i class="fas fa-info-circle me-2"></i>
                                 ${infoMessage}
-                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
                             </div>
                         </c:if>
 

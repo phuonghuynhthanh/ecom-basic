@@ -1,22 +1,19 @@
 /* ========================================
-   ORDER PAGES - SHOPEE STYLE
+   ORDER PAGES
    ======================================== */
 
 :root {
-  --shopee-primary: #1f3fd1;
-  --shopee-primary-hover: #162c94;
-  --shopee-orange-light: #eaeefc;
-  --shopee-orange-bg: #eaeefc;
-  --text-primary: #161b33;
-  --text-secondary: #565d78;
-  --text-disabled: #565d78;
-  --border-color: #dfe3ee;
-  --bg-gray: #f6f7fb;
-  --white: #fff;
-  --success: #00c48c;
-  --error: #b3261e;
-  --warning: #ffb900;
-  --blue: #0088ff;
+  --shopee-primary: var(--action);
+  --shopee-primary-hover: var(--action-hover);
+  --shopee-orange-light: var(--tint);
+  --shopee-orange-bg: var(--tint);
+  --text-primary: var(--ink);
+  --text-secondary: var(--soft);
+  --text-disabled: var(--soft);
+  --border-color: var(--line);
+  --bg-gray: var(--surface);
+  --white: var(--paper);
+  --blue: var(--info);
 }
 
 * {
@@ -78,14 +75,14 @@ body {
   gap: 8px;
   padding: 8px 16px;
   background: var(--shopee-orange-light);
-  border-radius: 20px;
+  border-radius: 8px;
   color: var(--shopee-primary);
   font-weight: 500;
 }
 
 .step.active {
   background: var(--shopee-primary);
-  color: white;
+  color: var(--paper);
 }
 
 .step i {
@@ -94,7 +91,7 @@ body {
 
 .checkout-layout {
   display: grid;
-  grid-template-columns: 1fr 400px;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 31%);
   gap: 16px;
   align-items: start;
 }
@@ -187,18 +184,18 @@ body {
 .form-select:focus {
   outline: none;
   border-color: var(--shopee-primary);
-  box-shadow: 0 0 0 3px rgba(31, 63, 209, 0.1);
+  box-shadow: none;
 }
 
 .form-input.just-filled {
   border-color: var(--shopee-primary);
-  box-shadow: 0 0 0 3px rgba(31, 63, 209, 0.15);
+  box-shadow: none;
   transition: box-shadow 0.2s ease;
 }
 
 .form-input:disabled,
 .form-select:disabled {
-  background: #f6f7fb;
+  background: var(--surface);
   cursor: not-allowed;
   opacity: 0.6;
 }
@@ -288,10 +285,10 @@ body {
 
 .shop-badge {
   background: var(--shopee-primary);
-  color: white;
+  color: var(--paper);
   padding: 2px 8px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -325,7 +322,7 @@ body {
 }
 
 .product-table tbody tr:hover {
-  background: #f6f7fb;
+  background: var(--surface);
 }
 
 .product-info {
@@ -484,7 +481,7 @@ body {
 .summary-header {
   padding: 16px 20px;
   background: var(--shopee-primary);
-  color: white;
+  color: var(--paper);
   font-size: 16px;
   font-weight: 600;
   display: flex;
@@ -540,7 +537,7 @@ body {
   width: 100%;
   padding: 16px;
   background: var(--shopee-primary);
-  color: white;
+  color: var(--paper);
   border: none;
   border-radius: 6px;
   font-size: 16px;
@@ -558,7 +555,7 @@ body {
 }
 
 .checkout-button:disabled {
-  background: #dfe3ee;
+  background: var(--line);
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
@@ -576,7 +573,7 @@ body {
 
 .result-card {
   background: var(--white);
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 60px 40px;
   text-align: center;
   box-shadow: none;
@@ -594,14 +591,14 @@ body {
 }
 
 .result-icon.success {
-  background: #00c48c;
-  color: white;
+  background: var(--success);
+  color: var(--paper);
   animation: scaleIn 0.5s ease-out;
 }
 
 .result-icon.failed {
-  background: #b3261e;
-  color: white;
+  background: var(--error);
+  color: var(--paper);
   animation: shake 0.5s ease-out;
 }
 
@@ -702,7 +699,7 @@ body {
 
 .btn-primary {
   background: var(--shopee-primary);
-  color: white;
+  color: var(--paper);
   box-shadow: none;
 }
 
@@ -744,7 +741,7 @@ body {
 .confirmation-header {
   padding: 24px;
   background: var(--shopee-primary);
-  color: white;
+  color: var(--paper);
 }
 
 .confirmation-title {
@@ -795,7 +792,7 @@ body {
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border-radius: 20px;
+  border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
 }
@@ -806,7 +803,7 @@ body {
 }
 
 .status-badge.success {
-  background: #e6f7f1;
+  background: var(--success-bg);
   color: var(--success);
 }
 
@@ -857,7 +854,7 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--scrim);
   display: none;
   justify-content: center;
   align-items: center;
@@ -870,14 +867,14 @@ body {
 
 .loading-content {
   text-align: center;
-  color: white;
+  color: var(--paper);
 }
 
 .loading-spinner {
   width: 60px;
   height: 60px;
-  border: 5px solid rgba(255, 255, 255, 0.3);
-  border-top-color: white;
+  border: 5px solid var(--tint);
+  border-top-color: var(--paper);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   margin: 0 auto 16px;
@@ -977,21 +974,21 @@ body {
 }
 
 .alert-danger {
-  background: #fbe9e7;
+  background: var(--error-bg);
   border-left: 0;
-  color: #b3261e;
+  color: var(--error);
 }
 
 .alert-success {
-  background: #e6f7f1;
+  background: var(--success-bg);
   border-left: 0;
-  color: #00875a;
+  color: var(--success);
 }
 
 .alert-warning {
-  background: #fff9e6;
+  background: var(--surface);
   border-left: 0;
-  color: #996800;
+  color: var(--warning);
 }
 
 .alert i {

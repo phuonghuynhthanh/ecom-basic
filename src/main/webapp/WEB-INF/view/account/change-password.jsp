@@ -12,6 +12,7 @@
             <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
             
             <link href="${pageContext.request.contextPath}/resources/account/css/change-password.css" rel="stylesheet">
+            <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/shared/shop.css">
         </head>
 
         <body>
@@ -57,7 +58,7 @@
                         <div class="input-group-modern">
                             <input type="password" class="form-control-modern" id="currentPassword"
                                 name="currentPassword" required placeholder="Nhập mật khẩu hiện tại">
-                            <button type="button" class="password-toggle" onclick="togglePassword('currentPassword')">
+                            <button type="button" class="password-toggle" aria-label="Hiện hoặc ẩn mật khẩu" onclick="togglePassword('currentPassword')">
                                 <i class="fas fa-eye"></i>
                             </button>
                         </div>
@@ -77,7 +78,7 @@
                         <div class="input-group-modern">
                             <input type="password" class="form-control-modern" id="newPassword" name="newPassword"
                                 required minlength="8" placeholder="Nhập mật khẩu mới (tối thiểu 8 ký tự)">
-                            <button type="button" class="password-toggle" onclick="togglePassword('newPassword')">
+                            <button type="button" class="password-toggle" aria-label="Hiện hoặc ẩn mật khẩu" onclick="togglePassword('newPassword')">
                                 <i class="fas fa-eye"></i>
                             </button>
                         </div>
@@ -126,7 +127,7 @@
                         <div class="input-group-modern">
                             <input type="password" class="form-control-modern" id="confirmPassword"
                                 name="confirmPassword" required minlength="8" placeholder="Nhập lại mật khẩu mới">
-                            <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                            <button type="button" class="password-toggle" aria-label="Hiện hoặc ẩn mật khẩu" onclick="togglePassword('confirmPassword')">
                                 <i class="fas fa-eye"></i>
                             </button>
                         </div>

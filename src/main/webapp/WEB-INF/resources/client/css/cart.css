@@ -3,18 +3,16 @@
    ======================================== */
 
 :root {
-  --shopee-primary: #1f3fd1;
-  --shopee-primary-hover: #162c94;
-  --shopee-orange-light: #f0f7fc;
-  --shopee-orange-bg: #eaeefc;
-  --text-primary: #161b33;
-  --text-secondary: #565d78;
-  --text-disabled: #565d78;
-  --border-color: #dfe3ee;
-  --bg-gray: #f6f7fb;
-  --white: #fff;
-  --success: #00c48c;
-  --error: #b3261e;
+  --shopee-primary: var(--action);
+  --shopee-primary-hover: var(--action-hover);
+  --shopee-orange-light: var(--tint);
+  --shopee-orange-bg: var(--tint);
+  --text-primary: var(--ink);
+  --text-secondary: var(--soft);
+  --text-disabled: var(--soft);
+  --border-color: var(--line);
+  --bg-gray: var(--surface);
+  --white: var(--paper);
 }
 
 * {
@@ -117,7 +115,7 @@ body {
 .shop-group {
   background: var(--white);
   border: 1px solid var(--border-color);
-  border-top: none;
+  border-top: 1px solid var(--line);
   margin-bottom: 16px;
 }
 
@@ -132,7 +130,7 @@ body {
   gap: 12px;
   padding: 16px 24px;
   border-bottom: 1px solid var(--border-color);
-  background: #fff;
+  background: var(--paper);
 }
 
 .shop-checkbox {
@@ -153,10 +151,10 @@ body {
 
 .shop-badge {
   background: var(--shopee-primary);
-  color: white;
+  color: var(--paper);
   padding: 2px 8px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
 }
 
@@ -196,7 +194,7 @@ body {
 }
 
 .cart-item:hover {
-  background: #f6f7fb;
+  background: var(--surface);
 }
 
 .cart-item.disabled {
@@ -281,7 +279,7 @@ body {
 .variant-panel {
   margin-top: 8px;
   padding: 12px;
-  background: #f6f7fb;
+  background: var(--surface);
   border-radius: 6px;
   display: none;
 }
@@ -297,7 +295,7 @@ body {
   border-radius: 4px;
   font-size: 13px;
   cursor: pointer;
-  background: white;
+  background: var(--paper);
 }
 
 .item-status {
@@ -328,7 +326,7 @@ body {
   border: 1px solid var(--border-color);
   border-radius: 6px;
   padding: 4px;
-  background: white;
+  background: var(--paper);
 }
 
 .qty-btn {
@@ -415,7 +413,7 @@ body {
   gap: 12px;
   padding: 16px 24px;
   border-top: 1px solid var(--border-color);
-  background: #f6f7fb;
+  background: var(--surface);
 }
 
 .shop-total-label {
@@ -516,7 +514,7 @@ body {
 
 .checkout-btn {
   background: var(--shopee-primary);
-  color: white;
+  color: var(--paper);
   border: none;
   padding: 14px 48px;
   font-size: 16px;
@@ -534,7 +532,7 @@ body {
 }
 
 .checkout-btn:disabled {
-  background: #dfe3ee;
+  background: var(--line);
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
@@ -554,7 +552,7 @@ body {
 
 .empty-cart-icon {
   font-size: 80px;
-  color: #dfe3ee;
+  color: var(--soft);
   margin-bottom: 20px;
 }
 
@@ -576,7 +574,7 @@ body {
   align-items: center;
   gap: 8px;
   background: var(--shopee-primary);
-  color: white;
+  color: var(--paper);
   text-decoration: none;
   padding: 12px 32px;
   border-radius: 6px;
@@ -597,7 +595,7 @@ body {
 @media (max-width: 1024px) {
   .cart-header,
   .cart-item {
-    grid-template-columns: 40px 1fr 120px 120px 100px 60px;
+    grid-template-columns: 30px minmax(0, 1fr) 110px 126px 110px 80px;
     gap: 12px;
     padding: 16px 16px;
   }
@@ -677,7 +675,7 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--scrim);
   display: none;
   justify-content: center;
   align-items: center;
@@ -691,8 +689,8 @@ body {
 .loading-spinner {
   width: 50px;
   height: 50px;
-  border: 4px solid rgba(255, 255, 255, 0.3);
-  border-top-color: white;
+  border: 4px solid var(--tint);
+  border-top-color: var(--paper);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -711,7 +709,7 @@ body {
   position: fixed;
   top: 80px;
   right: 20px;
-  background: white;
+  background: var(--paper);
   padding: 16px 20px;
   border-radius: 8px;
   box-shadow: none;

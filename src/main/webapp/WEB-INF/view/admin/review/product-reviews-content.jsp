@@ -4,10 +4,10 @@
 <!-- Filter + Search (aligned with Shop list) -->
 <div class="card border-0 shadow-sm mb-3">
     <div class="card-body">
-        <form method="get" action="${pageContext.request.contextPath}/admin/reviews/products" class="row g-2 align-items-end">
+        <form method="get" action="${pageContext.request.contextPath}/admin/reviews/products" class="row g-2 align-items-end table-filters">
             <div class="col-12 col-md-3">
                 <label class="form-label">Mã sản phẩm</label>
-                <input type="number" class="form-control" name="productId" value="${productId}" min="1" placeholder="VD: 123" />
+                <input type="number" class="form-control" aria-label="Mã sản phẩm" name="productId" value="${productId}" min="1" placeholder="VD: 123" />
             </div>
             <div class="col-6 col-md-3">
                 <label class="form-label">Trạng thái hiển thị</label>
@@ -19,10 +19,10 @@
             </div>
             <div class="col-12 col-md-4">
                 <label class="form-label">Tìm kiếm</label>
-                <input type="text" class="form-control" name="q" value="${q}" placeholder="Sản phẩm, người dùng, tiêu đề, nội dung"/>
+                <input type="text" class="form-control" aria-label="Tìm kiếm" name="q" value="${q}" placeholder="Sản phẩm, người dùng, tiêu đề, nội dung"/>
             </div>
             <div class="col-6 col-md-2">
-                <label class="form-label">Kích thước trang</label>
+                <label class="form-label">Số dòng mỗi trang</label>
                 <select name="size" class="form-select" aria-label="Số dòng mỗi trang">
                     <c:set var="_size" value="${empty size ? 10 : size}"/>
                     <option value="10" ${_size == 10 ? 'selected' : ''}>10</option>
@@ -34,14 +34,14 @@
                 <button class="btn btn-primary" type="submit">
                     <i class="fas fa-filter me-1"></i> Lọc
                 </button>
-                <a class="btn btn-outline-secondary" href="${pageContext.request.contextPath}/admin/reviews/products">Xóa lọc</a>
+                <a class="btn btn-outline-secondary" href="${pageContext.request.contextPath}/admin/reviews/products"><i class="fas fa-filter-circle-xmark" aria-hidden="true"></i> Xóa lọc</a>
             </div>
         </form>
     </div>
 </div>
 
 <div class="card border-0 shadow-sm">
-    <div class="card-header bg-white py-3">
+    <div class="visually-hidden">
         <div class="row align-items-center">
             <div class="col">
                 <h2 class="h5 mb-0">Đánh giá sản phẩm</h2>
@@ -70,7 +70,7 @@
         </div>
     </div>
     <div class="card-body">
-        <div class="table-responsive">
+        <div class="table-responsive" tabindex="0">
             <table class="table align-middle">
                 <thead>
                 <tr>
@@ -185,7 +185,7 @@
                 <small class="text-muted">Trang ${currentPage}/${totalPages} • Tổng ${totalElements} đánh giá</small>
             </div>
             <div class="col-auto">
-                <nav aria-label="Page navigation">
+                <nav aria-label="Phân trang">
                     <ul class="pagination pagination-sm mb-0">
                         <li class="page-item ${currentPage <= 1 ? 'disabled' : ''}">
                             <a aria-label="Trang trước" class="page-link" href="${pageContext.request.contextPath}/admin/reviews/products?productId=${productId}&visible=${visible}&q=${q}&size=${size}&page=${currentPage - 1}"><i class="fas fa-chevron-left" aria-hidden="true"></i><span class="visually-hidden">Trang trước</span></a>

@@ -15,7 +15,8 @@
 
                 <!-- Confirmation CSS -->
                 <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/client/css/confirmation.css">
-            </head>
+                <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/shared/shop.css">
+        </head>
 
             <body>
                 <!-- Confirmation Wrapper -->

@@ -14,11 +14,11 @@
 <header class="site-head">
     <div class="wide">
         <a class="site-brand" href="<c:url value='/'/>">
-            <img src="<c:url value='/resources/shared/logo.svg'/>" alt="" width="34" height="34">ShopSWP
+            <img src="<c:url value='/resources/shared/logo.svg'/>" alt="" width="38" height="38">ShopSWP
         </a>
         <form class="site-search" action="<c:url value='/products'/>" role="search">
-            <input type="search" name="q" value="${fn:escapeXml(param.q)}" placeholder="Tìm sản phẩm" aria-label="Tìm sản phẩm" autocomplete="off">
-            <button aria-label="Tìm"><i class="fas fa-search" aria-hidden="true"></i></button>
+            <input type="search" name="q" value="${fn:escapeXml(param.q)}" placeholder="Tìm sản phẩm hoặc gian hàng" aria-label="Tìm sản phẩm" autocomplete="off">
+            <button aria-label="Tìm"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
         </form>
         <nav aria-label="Chính">
             <a href="<c:url value='/products'/>" ${path == '/products' ? 'aria-current="page"' : ''}>Sản phẩm</a>

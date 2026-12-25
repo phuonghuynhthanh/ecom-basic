@@ -3,11 +3,11 @@
 /* For now, CSS will handle the display of product images with fallback styling */
 
 .product-image {
-  background: #f6f7fb;
+  background: var(--surface);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #565d78;
+  color: var(--soft);
   font-size: 18px;
 }
 

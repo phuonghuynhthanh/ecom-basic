@@ -52,7 +52,7 @@
                             <div class="toggle-section">
                                 <div class="form-group">
                                     <label class="checkbox-item">
-                                        <input id="hasVariants" type="checkbox" name="hasVariants" value="true" <c:if
+                                        <input aria-label="Sản phẩm có phân loại" id="hasVariants" type="checkbox" name="hasVariants" value="true" <c:if
                                             test="${p.hasVariants}">checked</c:if> />
                                         <span><strong>Sản phẩm có biến thể</strong></span>
                                     </label>
@@ -64,7 +64,7 @@
                             <div id="noVariantBlock" class="form-group">
                                 <c:if test="${!p.hasVariants}">
                                     <label class="form-label required">Giá sản phẩm (VNĐ)</label>
-                                    <input type="number" step="0.01" name="price" value="<fmt:formatNumber value='${p.price}' pattern='0'/>"
+                                    <input aria-label="Giá bán" type="number" step="0.01" name="price" value="<fmt:formatNumber value='${p.price}' pattern='0'/>"
                                         class="form-control" placeholder="0" min="0" />
                                     <div class="help-text">Giá khi sản phẩm không có biến thể</div>
                                 </c:if>
@@ -73,7 +73,7 @@
                             <div id="basePriceBlock" class="form-group" style="display:none;">
                                 <c:if test="${p.hasVariants}">
                                     <label class="form-label">Giá cơ bản (VNĐ)</label>
-                                    <input type="number" step="0.01" name="price" value="<fmt:formatNumber value='${p.price}' pattern='0'/>"
+                                    <input aria-label="Giá bán" type="number" step="0.01" name="price" value="<fmt:formatNumber value='${p.price}' pattern='0'/>"
                                         class="form-control" placeholder="0" min="0" />
                                     <div class="help-text">Giá mặc định cho các biến thể không có giá riêng</div>
                                 </c:if>
@@ -90,7 +90,7 @@
                             <h2 class="h4"><strong>Thư viện ảnh hiện tại:</strong></h2>
                             <c:if test="${empty p.imageUrls}">
                                 <div
-                                    style="text-align: center; padding: 40px; color: #8c8c8c; background: #f6f7fb; border-radius: 8px;">
+                                    style="text-align: center; padding: 40px; color: var(--soft); background: var(--surface); border-radius: 8px;">
                                     <p style="font-size: 16px; margin: 0;">Chưa có ảnh nào trong thư viện</p>
                                     <p style="font-size: 14px; margin: 8px 0 0 0;">Thêm ảnh để thu hút khách hàng</p>
                                 </div>
@@ -112,19 +112,19 @@
                                                         <img src="${pageContext.request.contextPath}/images/${img}"
                                                             width="80" height="80" style="object-fit: cover;" />
                                                         <span
-                                                            style="font-size: 12px; color: #565d78; font-family: monospace;">${img}</span>
+                                                            style="font-size: 12px; color: var(--soft); font-family: monospace;">${img}</span>
                                                     </div>
                                                 </td>
                                                 <td style="text-align:center;">
-                                                    <input type="radio" name="coverImage" value="${img}" <c:if
+                                                    <input aria-label="Chọn ảnh đại diện" type="radio" name="coverImage" value="${img}" <c:if
                                                         test="${img == p.imageUrl}">checked
                             </c:if> />
                             <c:if test="${img == p.imageUrl}">
-                                <br><small style="color: #10ac84; font-weight: 600;">✓ Ảnh đại diện</small>
+                                <br><small style="color: var(--success); font-weight: 600;">✓ Ảnh đại diện</small>
                             </c:if>
                             </td>
                             <td style="text-align:center;">
-                                <input type="checkbox" name="removeImageUrl" value="${img}" />
+                                <input aria-label="Xóa ảnh" type="checkbox" name="removeImageUrl" value="${img}" />
                             </td>
                             </tr>
                             </c:forEach>
@@ -137,7 +137,7 @@
                             <div class="col-md-6">
                                 <div class="file-input-group">
                                     <h2 class="h4">Thêm ảnh vào thư viện</h2>
-                                    <input type="file" name="addImages" multiple accept="image/*"
+                                    <input aria-label="Thêm ảnh" type="file" name="addImages" multiple accept="image/*"
                                         class="form-control" />
                                     <div class="help-text">
                                         Định dạng: JPG, PNG, GIF | Kích thước tối đa: 5MB/ảnh
@@ -148,7 +148,7 @@
                             <div class="col-md-6">
                                 <div class="file-input-group">
                                     <h2 class="h4">Tải ảnh đại diện mới</h2>
-                                    <input type="file" name="coverUpload" accept="image/*" class="form-control" />
+                                    <input aria-label="Tải ảnh đại diện" type="file" name="coverUpload" accept="image/*" class="form-control" />
                                     <div class="help-text">
                                         Ảnh này sẽ tự động trở thành ảnh đại diện và được thêm vào thư viện
                                     </div>
@@ -198,7 +198,7 @@
                                 <c:forEach items="${variants}" var="v" varStatus="st">
                                     <tr>
                                         <td>
-                                            <span style="font-weight: 500; color: #565d78;">${v.id}</span>
+                                            <span style="font-weight: 500; color: var(--soft);">${v.id}</span>
                                             <input type="hidden" name="variantId" value="${v.id}" />
                                         </td>
                                         <td>
@@ -206,7 +206,7 @@
                                                 placeholder="VD: Màu Đỏ, Size L..." required />
                                         </td>
                                         <td>
-                                            <input type="number" step="0.01" name="variantPrice"
+                                            <input aria-label="Giá phân loại" type="number" step="0.01" name="variantPrice"
                                                 value="<fmt:formatNumber value='${v.price}' pattern='0'/>"
                                                 placeholder="Để trống = dùng giá cơ bản" min="0" />
                                         </td>
@@ -217,11 +217,11 @@
                                                         <img src="${pageContext.request.contextPath}/images/${v.imageUrl}"
                                                             width="60" height="60"
                                                             style="object-fit: cover; border-radius: 4px;" />
-                                                        <br><small style="color: #565d78;">${v.imageUrl}</small>
+                                                        <br><small style="color: var(--soft);">${v.imageUrl}</small>
                                                     </div>
                                                 </c:when>
                                                 <c:otherwise>
-                                                    <div style="text-align: center; color: #dfe3ee;">
+                                                    <div style="text-align: center; color: var(--soft);">
                                                         <span style="font-size: 24px;">📷</span><br><small>Chưa có
                                                             ảnh</small>
                                                     </div>
@@ -237,11 +237,11 @@
                                             </select>
                                         </td>
                                         <td>
-                                            <input type="file" name="variantImage" accept="image/*" />
+                                            <input aria-label="Ảnh phân loại" type="file" name="variantImage" accept="image/*" />
                                         </td>
                                         <td style="text-align:center;">
-                                            <input type="checkbox" name="deleteVariant" value="${v.id}" />
-                                            <br><small style="color: #1f3fd1; font-weight: 500;">Xóa</small>
+                                            <input aria-label="Xóa phân loại" type="checkbox" name="deleteVariant" value="${v.id}" />
+                                            <br><small style="color: var(--action); font-weight: 500;">Xóa</small>
                                         </td>
                                     </tr>
                                 </c:forEach>

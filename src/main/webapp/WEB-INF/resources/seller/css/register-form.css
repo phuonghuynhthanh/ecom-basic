@@ -7,7 +7,7 @@
   padding: 1rem;
   gap: 10px;
   height: 80px;
-  background: #f6f7fb;
+  background: var(--surface);
   border-radius: 8px;
   box-shadow: none;
 }
@@ -26,22 +26,22 @@
 }
 
 .next-button {
-  background: #1f3fd1;
-  color: white;
+  background: var(--action);
+  color: var(--paper);
   margin-left: auto;
   box-shadow: none;
 }
 
 .prev-button {
-  background: #fff;
-  color: #565d78;
-  border: 2px solid #565d78;
+  background: var(--paper);
+  color: var(--soft);
+  border: 2px solid var(--soft);
   box-shadow: none;
 }
 
 .submit-button {
-  background: #0f6b47;
-  color: white;
+  background: var(--success);
+  color: var(--paper);
   box-shadow: none;
   height: 100%;
   width: auto;
@@ -53,16 +53,16 @@
 }
 
 .next-button:hover {
-  background: #1f3fd1;
+  background: var(--action);
 }
 
 .prev-button:hover {
-  background: #565d78;
-  color: white;
+  background: var(--soft);
+  color: var(--paper);
 }
 
 .submit-button:hover {
-  background: #0f6b47;
+  background: var(--success);
 }
 
 .nav-button:active {
@@ -81,11 +81,11 @@
 
 /* Error Feedback */
 .error-feedback {
-  color: #b3261e;
+  color: var(--error);
   font-size: 0.875rem;
   margin-top: 0.5rem;
   padding: 0.75rem 1rem;
-  background-color: rgba(220, 53, 69, 0.1);
+  background-color: var(--error-bg);
   border-radius: 6px;
   display: flex;
   align-items: center;
@@ -101,7 +101,7 @@
 }
 
 .error-feedback i {
-  color: #b3261e;
+  color: var(--error);
 }
 
 /* Animations */
@@ -133,7 +133,7 @@
 .progress-steps {
   margin-bottom: 2rem;
   padding: 1rem;
-  background: #fff;
+  background: var(--paper);
   border-radius: 8px;
   box-shadow: none;
 }
@@ -146,7 +146,7 @@
 .step-circle {
   width: 35px;
   height: 35px;
-  background: #dfe3ee;
+  background: var(--line);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -156,14 +156,14 @@
 }
 
 .step.active .step-circle {
-  background: #1f3fd1;
-  color: white;
-  box-shadow: 0 0 0 4px rgba(33, 150, 243, 0.2);
+  background: var(--action);
+  color: var(--paper);
+  box-shadow: none;
 }
 
 .step.completed .step-circle {
-  background: #0f6b47;
-  color: white;
+  background: var(--success);
+  color: var(--paper);
 }
 
 .step.completed .step-circle::after {
@@ -174,11 +174,11 @@
 .step-label {
   margin-top: 0.5rem;
   font-size: 0.9rem;
-  color: #565d78;
+  color: var(--soft);
   font-weight: 500;
 }
 
 .step.active .step-label {
-  color: #1f3fd1;
+  color: var(--action);
   font-weight: 600;
 }

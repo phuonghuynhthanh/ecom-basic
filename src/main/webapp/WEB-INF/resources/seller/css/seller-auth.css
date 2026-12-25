@@ -1,7 +1,7 @@
 /* Seller Register Page */
 
 .register-container {
-  background: var(--seller-hover);
+  background: var(--paper);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -10,8 +10,8 @@
 .register-wrapper {
   width: 100%;
   max-width: 1200px;
-  background: #fff;
-  border-radius: 20px;
+  background: var(--paper);
+  border-radius: 8px;
   box-shadow: none;
   display: flex;
   overflow: hidden;
@@ -20,10 +20,10 @@
 
 /* Left Section - Banner */
 .register-banner {
-  flex: 0 0 50%;
-  background: var(--seller-primary);
+  flex: 0 0 40%;
+  background: var(--canopy);
   padding: 3rem;
-  color: #fff;
+  color: var(--ink);
   position: relative;
 }
 
@@ -79,7 +79,7 @@
 .benefit-item i {
   width: 32px;
   height: 32px;
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--tint);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -97,8 +97,8 @@
 
 /* Status Message Card */
 .status-card {
-  background: #fff;
-  border-radius: 12px;
+  background: var(--paper);
+  border-radius: 8px;
   padding: 1.5rem;
   margin-bottom: 2rem;
   box-shadow: none;
@@ -116,7 +116,7 @@
   width: 48px;
   height: 48px;
   background: var(--seller-primary);
-  border-radius: 12px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -124,7 +124,7 @@
 }
 
 .status-icon i {
-  color: #fff;
+  color: var(--paper);
   font-size: 1.5rem;
 }
 
@@ -140,7 +140,7 @@
 }
 
 .status-text {
-  color: #4a5568;
+  color: var(--soft);
   font-size: 1rem;
   margin: 0;
   line-height: 1.5;
@@ -168,14 +168,14 @@
 .step {
   position: relative;
   z-index: 2;
-  background: #fff;
+  background: var(--paper);
 }
 
 .step-circle {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--paper);
   border: 2px solid var(--seller-border);
   display: flex;
   align-items: center;
@@ -189,7 +189,7 @@
 .step.active .step-circle {
   background: var(--seller-primary);
   border-color: var(--seller-primary);
-  color: #fff;
+  color: var(--paper);
 }
 
 .step-label {
@@ -206,7 +206,7 @@
 /* Form Sections */
 .form-section {
   background: var(--seller-bg);
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
 }
@@ -223,7 +223,7 @@
   width: 40px;
   height: 40px;
   background: var(--seller-hover);
-  border-radius: 10px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -266,11 +266,11 @@
 }
 
 .form-control.error {
-  border-color: #b3261e;
+  border-color: var(--error);
 }
 
 .error-message {
-  color: #b3261e;
+  color: var(--error);
   font-size: 0.875rem;
   margin-top: 0.3rem;
   display: flex;
@@ -286,7 +286,7 @@
   width: 100%;
   padding: 1rem;
   background: var(--seller-primary);
-  color: #fff;
+  color: var(--paper);
   border: none;
   border-radius: 8px;
   font-size: 1.1rem;
@@ -324,15 +324,15 @@
 }
 
 .toast-message.success {
-  background: #dcf2e6;
-  color: #0f6b47;
-  border: 1px solid #dcf2e6;
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid var(--success-bg);
 }
 
 .toast-message.error {
-  background: #fbe9e7;
-  color: #b3261e;
-  border: 1px solid #fbe9e7;
+  background: var(--error-bg);
+  color: var(--error);
+  border: 1px solid var(--error-bg);
 }
 
 /* Responsive Design */

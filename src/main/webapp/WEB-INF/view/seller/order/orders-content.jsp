@@ -9,11 +9,10 @@
         <div class="orders-table-card">
             <div class="orders-table-header">
                 <h1 class="orders-table-title">
-                    <i class="fas fa-receipt"></i>
                     Danh sách đơn hàng
                 </h1>
                 <div class="orders-search-box">
-                    <input type="text" class="orders-search-input" placeholder="Tìm kiếm đơn hàng..." id="searchInput">
+                    <input type="text" class="orders-search-input" aria-label="Tìm đơn hàng" placeholder="Tìm đơn hàng" id="searchInput">
                     <i class="fas fa-search orders-search-icon"></i>
                 </div>
             </div>

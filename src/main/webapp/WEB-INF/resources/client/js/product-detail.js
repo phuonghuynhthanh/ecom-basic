@@ -1,4 +1,4 @@
-// Product Detail Page JavaScript - Shopee Style
+// Product Detail Page JavaScript
 console.log("📦 product-detail.js file loaded");
 
 // Sử dụng function này để đảm bảo chạy dù DOMContentLoaded đã fired hay chưa
@@ -459,10 +459,10 @@ function showLoading() {
         position: fixed;
         top: 80px;
         right: -350px;
-        background: white;
+        background: var(--paper);
         padding: 16px 20px;
         border-radius: 8px;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        box-shadow: none;
         display: flex;
         align-items: center;
         gap: 12px;
@@ -485,14 +485,14 @@ function showLoading() {
     .notification-toast span {
         font-size: 15px;
         font-weight: 500;
-        color: #161b33;
+        color: var(--ink);
         flex: 1;
     }
 
     .toast-close {
         background: none;
         border: none;
-        color: #565d78;
+        color: var(--soft);
         cursor: pointer;
         padding: 4px;
         display: flex;
@@ -506,8 +506,8 @@ function showLoading() {
     }
 
     .toast-close:hover {
-        background: rgba(0, 0, 0, 0.05);
-        color: #161b33;
+        background: var(--surface);
+        color: var(--ink);
     }
 
     .toast-close i {
@@ -515,30 +515,30 @@ function showLoading() {
     }
 
     .notification-success {
-        border-left-color: #00c853;
-        background: linear-gradient(135deg, #ffffff 0%, #f1f8f4 100%);
+        border-color: var(--success);
+        background: var(--success-bg);
     }
 
     .notification-success i {
-        color: #00c853;
+        color: var(--success);
     }
 
     .notification-warning {
-        border-left-color: #8a5a00;
-        background: linear-gradient(135deg, #ffffff 0%, #fff8f0 100%);
+        border-color: var(--warning);
+        background: var(--surface);
     }
 
     .notification-warning i {
-        color: #8a5a00;
+        color: var(--warning);
     }
 
     .notification-info {
-        border-left-color: #1f3fd1;
-        background: linear-gradient(135deg, #ffffff 0%, #eaeefc 100%);
+        border-color: var(--action);
+        background: var(--tint);
     }
 
     .notification-info i {
-        color: #1f3fd1;
+        color: var(--action);
     }
 
     @keyframes shake {

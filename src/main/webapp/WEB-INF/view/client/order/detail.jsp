@@ -101,8 +101,8 @@
                                                 <div class="info">
                                                     <div class="name">${it.product != null ? it.product.name : 'Sản
                                                         phẩm'}</div>
-                                                    <div class="shop"><i class="fas fa-store"></i> ${it.shop != null ?
-                                                        it.shop.displayName : 'Shop'}</div>
+                                                    <div class="shop stall-label" data-stall="${it.shop.id mod 6}"><i class="fas fa-store"></i> ${it.shop != null ?
+                                                        it.shop.displayName : 'Gian hàng'}</div>
                                                 </div>
                                             </div>
                                             <div class="item-mid">x${it.quantity}</div>

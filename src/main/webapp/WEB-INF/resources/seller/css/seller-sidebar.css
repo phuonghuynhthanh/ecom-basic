@@ -126,7 +126,7 @@
   width: 36px;
   height: 36px;
   background: var(--seller-primary);
-  color: white;
+  color: var(--paper);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -180,7 +180,7 @@
 }
 
 .seller-btn-home {
-  background: #ffffff;
+  background: var(--paper);
   color: var(--seller-text);
   border: 1px solid var(--seller-border);
   box-shadow: none;
@@ -196,7 +196,7 @@
 
 .seller-btn-logout {
   background: var(--seller-primary);
-  color: white;
+  color: var(--paper);
   border: 1px solid var(--seller-primary);
   box-shadow: none;
 }
@@ -270,7 +270,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--scrim);
   z-index: 999;
 }
 
@@ -312,7 +312,7 @@
   margin: 0;
   max-height: 0;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.05);
+  background: var(--surface);
   transition: max-height 0.3s ease, padding 0.3s ease;
 }
 

@@ -3,101 +3,35 @@
 
         <!-- Dashboard Content -->
         <div class="admin-dashboard">
-            <!-- Title and Export Button -->
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2 class="h5 mb-0">Số liệu toàn sàn</h2>
-                <div class="d-flex gap-2">
-                    <button class="btn btn-success btn-sm" onclick="openExportModal()">
-                        <i class="fas fa-file-excel me-1"></i>Xuất báo cáo Excel
-                    </button>
+            <dl class="market-totals">
+                <div>
+                    <dt>Người dùng</dt>
+                    <dd>${totalUsers}</dd>
                 </div>
-            </div>
-
-            <!-- Overview Statistics -->
-            <div class="row mb-4">
-                <!-- Total Users -->
-                <div class="col-xl-3 col-md-6 mb-4">
-                    <div class="stats-card">
-                        <div class="stats-card-body">
-                            <div class="stats-icon users">
-                                <i class="fas fa-users"></i>
-                            </div>
-                            <div class="stats-info">
-                                <h2 class="h3 stats-number">${totalUsers}</h2>
-                                <p class="stats-label">Tổng người dùng</p>
-                                <span class="stats-change positive">
-                                    <i class="fas fa-users"></i> Hệ thống
-                                </span>
-                            </div>
-                        </div>
-                    </div>
+                <div>
+                    <dt>Đang hoạt động</dt>
+                    <dd>${activeUsers} <small>(${activeUserPercentage}%)</small></dd>
                 </div>
-
-                <!-- Active Users -->
-                <div class="col-xl-3 col-md-6 mb-4">
-                    <div class="stats-card">
-                        <div class="stats-card-body">
-                            <div class="stats-icon active">
-                                <i class="fas fa-user-check"></i>
-                            </div>
-                            <div class="stats-info">
-                                <h2 class="h3 stats-number">${activeUsers}</h2>
-                                <p class="stats-label">Người dùng hoạt động</p>
-                                <span class="stats-change positive">
-                                    <i class="fas fa-arrow-up"></i> ${activeUserPercentage}%
-                                </span>
-                            </div>
-                        </div>
-                    </div>
+                <div>
+                    <dt>Đơn hàng</dt>
+                    <dd>${totalOrders}</dd>
                 </div>
-
-                <!-- Total Orders -->
-                <div class="col-xl-3 col-md-6 mb-4">
-                    <div class="stats-card">
-                        <div class="stats-card-body">
-                            <div class="stats-icon performance">
-                                <i class="fas fa-shopping-cart"></i>
-                            </div>
-                            <div class="stats-info">
-                                <h2 class="h3 stats-number">${totalOrders}</h2>
-                                <p class="stats-label">Tổng đơn hàng</p>
-                                <span class="stats-change positive">
-                                    <i class="fas fa-check-circle"></i> Hệ thống
-                                </span>
-                            </div>
-                        </div>
-                    </div>
+                <div>
+                    <dt>Sản phẩm</dt>
+                    <dd>${totalProducts}</dd>
                 </div>
-
-                <!-- Total Products -->
-                <div class="col-xl-3 col-md-6 mb-4">
-                    <div class="stats-card">
-                        <div class="stats-card-body">
-                            <div class="stats-icon reports">
-                                <i class="fas fa-box"></i>
-                            </div>
-                            <div class="stats-info">
-                                <h2 class="h3 stats-number">${totalProducts}</h2>
-                                <p class="stats-label">Tổng sản phẩm</p>
-                                <span class="stats-change positive">
-                                    <i class="fas fa-check-circle"></i> Hệ thống
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </dl>
 
             <!-- User Activity Chart -->
             <div class="row mb-4">
                 <div class="col-12">
                     <div class="dashboard-card">
                         <div class="card-header d-flex justify-content-between align-items-center">
-                            <h2 class="h5 card-title mb-0">
-                                <i class="fas fa-chart-line me-2"></i>
-                                Biểu đồ đơn hàng theo thời gian
-                            </h2>
-                            <div class="card-tools">
+                            <h2 class="h5 card-title mb-0">Đơn hàng theo thời gian</h2>
+                            <div class="card-tools d-flex flex-wrap gap-2">
+                                <button class="btn btn-outline-primary btn-sm" onclick="openExportModal()">
+                                    <i class="fas fa-file-excel me-1" aria-hidden="true"></i>Xuất báo cáo Excel
+                                </button>
                                 <select class="form-select form-select-sm" id="activityPeriod"
                                     onchange="loadChartData()" aria-label="Khoảng thời gian">
                                     <option value="today">Hôm nay</option>
@@ -110,47 +44,35 @@
                         <div class="card-body">
                             <!-- Summary Statistics -->
                             <div class="row mb-4" id="chartSummary" style="display: none;">
-                                <div class="col-md-3">
+                                <div class="col-6 col-md-3">
                                     <div class="summary-stat">
-                                        <div class="stat-icon" style="background: rgba(75, 192, 192, 0.1);">
-                                            <i class="fas fa-shopping-cart" style="color: rgb(75, 192, 192);"></i>
-                                        </div>
                                         <div class="stat-content">
-                                            <h2 class="h4" id="summaryTotalOrders">0</h2>
+                                            <strong class="h4" id="summaryTotalOrders">0</strong>
                                             <p>Tổng đơn hàng</p>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-6 col-md-3">
                                     <div class="summary-stat">
-                                        <div class="stat-icon" style="background: rgba(255, 205, 86, 0.1);">
-                                            <i class="fas fa-clock" style="color: rgb(255, 205, 86);"></i>
-                                        </div>
                                         <div class="stat-content">
-                                            <h2 class="h4" id="summaryPending">0</h2>
+                                            <strong class="h4" id="summaryPending">0</strong>
                                             <p>Chờ xử lý</p>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-6 col-md-3">
                                     <div class="summary-stat">
-                                        <div class="stat-icon" style="background: rgba(31, 63, 209, 0.1);">
-                                            <i class="fas fa-check-circle" style="color: rgb(54, 162, 235);"></i>
-                                        </div>
                                         <div class="stat-content">
-                                            <h2 class="h4" id="summaryPaid">0</h2>
+                                            <strong class="h4" id="summaryPaid">0</strong>
                                             <p>Đã thanh toán</p>
                                             <small class="text-success" id="successRate"></small>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-6 col-md-3">
                                     <div class="summary-stat">
-                                        <div class="stat-icon" style="background: rgba(255, 99, 132, 0.1);">
-                                            <i class="fas fa-times-circle" style="color: rgb(255, 99, 132);"></i>
-                                        </div>
                                         <div class="stat-content">
-                                            <h2 class="h4" id="summaryCanceled">0</h2>
+                                            <strong class="h4" id="summaryCanceled">0</strong>
                                             <p>Đã hủy</p>
                                             <small class="text-danger" id="cancelRate"></small>
                                         </div>
@@ -176,7 +98,7 @@
                         <h2 class="h5 modal-title">
                             <i class="fas fa-file-excel me-2"></i>Xuất báo cáo Excel
                         </h2>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
                     </div>
                     <div class="modal-body">
                         <form id="exportForm">
@@ -202,7 +124,7 @@
                                         <label class="form-label fw-bold">
                                             <i class="fas fa-calendar-alt me-1"></i>Từ ngày
                                         </label>
-                                        <input type="date" class="form-control" id="startDate" name="startDate">
+                                        <input type="date" class="form-control" aria-label="Từ ngày" id="startDate" name="startDate">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -210,7 +132,7 @@
                                         <label class="form-label fw-bold">
                                             <i class="fas fa-calendar-check me-1"></i>Đến ngày
                                         </label>
-                                        <input type="date" class="form-control" id="endDate" name="endDate">
+                                        <input type="date" class="form-control" aria-label="Đến ngày" id="endDate" name="endDate">
                                     </div>
                                 </div>
                             </div>
@@ -298,8 +220,8 @@
                             {
                                 label: 'Đơn chờ xử lý',
                                 data: data.pendingOrders,
-                                borderColor: 'rgb(255, 205, 86)',
-                                backgroundColor: 'rgba(255, 205, 86, 0.1)',
+                                borderColor: getComputedStyle(document.documentElement).getPropertyValue("--warning").trim(),
+                                backgroundColor: getComputedStyle(document.documentElement).getPropertyValue("--chart-warning").trim(),
                                 borderWidth: 2,
                                 tension: 0.4,
                                 fill: true,
@@ -309,8 +231,8 @@
                             {
                                 label: 'Đơn đã thanh toán',
                                 data: data.paidOrders,
-                                borderColor: 'rgb(54, 162, 235)',
-                                backgroundColor: 'rgba(31, 63, 209, 0.1)',
+                                borderColor: getComputedStyle(document.documentElement).getPropertyValue("--info").trim(),
+                                backgroundColor: getComputedStyle(document.documentElement).getPropertyValue("--chart-info").trim(),
                                 borderWidth: 2,
                                 tension: 0.4,
                                 fill: true,
@@ -320,8 +242,8 @@
                             {
                                 label: 'Đơn đã hủy',
                                 data: data.canceledOrders,
-                                borderColor: 'rgb(255, 99, 132)',
-                                backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                                borderColor: getComputedStyle(document.documentElement).getPropertyValue("--error").trim(),
+                                backgroundColor: getComputedStyle(document.documentElement).getPropertyValue("--chart-error").trim(),
                                 borderWidth: 2,
                                 tension: 0.4,
                                 fill: true,
@@ -350,7 +272,7 @@
                             tooltip: {
                                 mode: 'index',
                                 intersect: false,
-                                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                                backgroundColor: getComputedStyle(document.documentElement).getPropertyValue("--awning-slate").trim(),
                                 padding: 12,
                                 titleFont: {
                                     size: 14
@@ -452,15 +374,15 @@
 
         <style>
             .dashboard-card {
-                background: white;
+                background: var(--paper);
                 border-radius: 8px;
                 box-shadow: none;
                 margin-bottom: 20px;
             }
 
             .dashboard-card .card-header {
-                padding: 15px 20px;
-                border-bottom: 1px solid #dfe3ee;
+                padding: 15px 0;
+                border-bottom: 1px solid var(--line);
                 background: transparent;
             }
 
@@ -468,11 +390,11 @@
                 margin: 0;
                 font-size: 1.1rem;
                 font-weight: 600;
-                color: #161b33;
+                color: var(--ink);
             }
 
             .dashboard-card .card-body {
-                padding: 20px;
+                padding: 0;
             }
 
             .chart-container {
@@ -480,54 +402,40 @@
             }
 
             .card-tools .form-select {
-                min-width: 150px;
+                width: auto;
+                min-width: 126px;
+                padding-right: 36px;
             }
 
             #chartSummary {
                 padding: 15px 0;
-                border-bottom: 1px solid #dfe3ee;
+                border-bottom: 1px solid var(--line);
                 margin-bottom: 20px;
             }
 
-            .summary-stat {
-                display: flex;
-                align-items: center;
-                gap: 15px;
-                padding: 15px;
-                background: #f6f7fb;
-                border-radius: 8px;
-                height: 100%;
-            }
-
-            .summary-stat .stat-icon {
-                width: 50px;
-                height: 50px;
-                border-radius: 10px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 24px;
-            }
-
             .summary-stat .stat-content {
-                flex: 1;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                padding-block: 6px;
             }
 
-            .summary-stat .stat-content h4 {
+            .summary-stat .stat-content .h4 {
                 margin: 0;
-                font-size: 24px;
                 font-weight: 700;
-                color: #161b33;
+                color: var(--ink);
+                font-variant-numeric: tabular-nums;
             }
 
             .summary-stat .stat-content p {
+                order: -1;
                 margin: 0;
                 font-size: 13px;
-                color: #565d78;
+                color: var(--soft);
             }
 
             .summary-stat .stat-content small {
-                font-size: 11px;
+                font-size: 12px;
                 font-weight: 600;
             }
 
@@ -535,24 +443,24 @@
             #reportTypeHelp {
                 margin-top: 8px;
                 padding: 8px 12px;
-                background: #eaeefc;
+                background: var(--tint);
                 border-left: 0;
                 border-radius: 4px;
                 font-size: 13px;
-                color: #055160;
+                color: var(--info);
             }
 
             #reportTypeHelp i {
-                color: #0dcaf0;
+                color: var(--info);
             }
 
             .form-label.fw-bold {
-                color: #161b33;
+                color: var(--ink);
                 margin-bottom: 8px;
             }
 
             .form-label.fw-bold i {
-                color: #1f3fd1;
+                color: var(--action);
             }
 
             .alert-info ul {
@@ -569,7 +477,7 @@
             }
 
             .form-select:focus {
-                border-color: #0dcaf0;
-                box-shadow: 0 0 0 0.2rem rgba(13, 202, 240, 0.15);
+                border-color: var(--info);
+                box-shadow: none;
             }
         </style>

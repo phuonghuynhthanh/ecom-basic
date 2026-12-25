@@ -1,50 +1,50 @@
-/* Product List Styles - Light Blue Theme */
+/* Product List Styles */
 
 :root {
-  --shopee-primary: #1f3fd1;
-  --shopee-primary-dark: #162c94;
-  --shopee-secondary: #1f3fd1;
-  --shopee-accent: #eaeefc;
-  --shopee-success: #00bfa5;
-  --shopee-warning: #ffab00;
-  --shopee-danger: #b3261e;
-  --shopee-info: #1f3fd1;
+  --shopee-primary: var(--action);
+  --shopee-primary-dark: var(--action-hover);
+  --shopee-secondary: var(--action);
+  --shopee-accent: var(--tint);
+  --shopee-success: var(--success);
+  --shopee-warning: var(--warning);
+  --shopee-danger: var(--error);
+  --shopee-info: var(--action);
 
-  --shopee-bg-light: #f6f7fb;
-  --shopee-bg-white: #ffffff;
-  --shopee-bg-card: #ffffff;
+  --shopee-bg-light: var(--surface);
+  --shopee-bg-white: var(--paper);
+  --shopee-bg-card: var(--paper);
 
-  --shopee-text-primary: #161b33;
-  --shopee-text-secondary: #565d78;
-  --shopee-text-light: #565d78;
-  --shopee-text-white: #ffffff;
+  --shopee-text-primary: var(--ink);
+  --shopee-text-secondary: var(--soft);
+  --shopee-text-light: var(--soft);
+  --shopee-text-white: var(--paper);
 
-  --shopee-border: #dfe3ee;
-  --shopee-border-light: #dfe3ee;
+  --shopee-border: var(--line);
+  --shopee-border-light: var(--line);
 
-  --shopee-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shopee-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
-  --shopee-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
-  --shopee-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1);
+  --shopee-shadow-sm: none;
+  --shopee-shadow-md: none;
+  --shopee-shadow-lg: none;
+  --shopee-shadow-xl: none;
 
   --shopee-radius-sm: 4px;
   --shopee-radius-md: 8px;
-  --shopee-radius-lg: 12px;
-  --shopee-radius-xl: 16px;
+  --shopee-radius-lg: 8px;
+  --shopee-radius-xl: 8px;
 }
 
 /* Global Layout */
 .seller-product-list {
   min-height: 100vh;
-  background: var(--shopee-bg-light);
+  background: var(--paper);
   font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
 }
 
 /* Modern Header with Gradient */
 .seller-page-header {
-  background: var(--shopee-primary);
-  color: var(--shopee-text-white);
+  background: var(--paper);
+  color: var(--ink);
   padding: 2rem 0;
   margin-bottom: 1.5rem;
   position: relative;
@@ -58,7 +58,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+  background-image: none;
 }
 
 .seller-page-header .container-fluid {
@@ -123,12 +123,9 @@
 
 /* Enhanced Actions Bar */
 .product-actions-bar {
-  background: var(--shopee-bg-white);
-  border-radius: var(--shopee-radius-lg);
-  padding: 1.5rem;
-  box-shadow: none;
-  margin-bottom: 1.5rem;
-  border: 1px solid var(--shopee-border-light);
+  padding-block: 12px;
+  margin-bottom: 24px;
+  border-block: 1px solid var(--line);
 }
 
 .action-filters {
@@ -156,8 +153,8 @@
 }
 
 .btn-apply {
-  background: var(--shopee-primary);
-  color: var(--shopee-text-white);
+  background: var(--tint);
+  color: var(--ink);
   border: none;
   padding: 0.5rem 1.25rem;
   border-radius: var(--shopee-radius-md);
@@ -170,6 +167,7 @@
 }
 
 .btn-apply:hover {
+  color: var(--paper);
   background: var(--shopee-primary-dark);
   transform: none;
   box-shadow: none;
@@ -208,7 +206,7 @@
 
 .toggle-btn:hover:not(.active) {
   color: var(--shopee-text-primary);
-  background: rgba(31, 63, 209, 0.05);
+  background: var(--tint);
 }
 
 /* Premium Product Grid */
@@ -255,15 +253,16 @@
 .product-image {
   width: 100%;
   height: 200px;
+  padding: 10px;
   position: relative;
   overflow: hidden;
-  background: #f6f7fb;
+  background: var(--surface);
 }
 
 .product-image img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.3s ease;
 }
 
@@ -339,21 +338,21 @@
 }
 
 .status-active {
-  background: var(--shopee-primary);
-  color: white;
+  background: var(--success-bg);
+  color: var(--success);
   border: none;
 }
 
 .status-inactive {
-  background: #fff0cc;
-  color: #1f3fd1;
-  border: 1px solid #ffd54f;
+  background: var(--surface);
+  color: var(--action);
+  border: 1px solid var(--warning);
 }
 
 .status-deleted {
-  background: #fbe9e7;
-  color: #b3261e;
-  border: 1px solid #fbe9e7;
+  background: var(--error-bg);
+  color: var(--error);
+  border: 1px solid var(--error-bg);
 }
 
 /* Enhanced Action Buttons */
@@ -379,56 +378,27 @@
   overflow: hidden;
 }
 
-.btn-action::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: transparent;
-  transition: left 0.3s ease;
+.btn-edit, .btn-toggle {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
 }
 
-.btn-action:hover::before {
-  left: 100%;
-}
-
-.btn-edit {
-  background: var(--shopee-primary);
-  color: var(--shopee-text-white);
-  border: none;
-}
-
-.btn-edit:hover {
-  background: var(--shopee-primary-dark);
-  color: var(--shopee-text-white);
-  transform: none;
-  box-shadow: none;
-}
-
-.btn-toggle {
-  background: #fff0cc;
-  color: #1f3fd1;
-  border: 1px solid #ffd54f;
-}
-
-.btn-toggle:hover {
-  background: #1f3fd1;
-  color: white;
-  transform: none;
-  box-shadow: none;
+.btn-edit:hover, .btn-toggle:hover {
+  background: var(--tint);
+  color: var(--ink);
+  border-color: var(--field);
 }
 
 .btn-delete {
-  background: #fbe9e7;
-  color: #b3261e;
-  border: 1px solid #fbe9e7;
+  background: var(--error-bg);
+  color: var(--error);
+  border: 1px solid var(--error-bg);
 }
 
 .btn-delete:hover {
-  background: #b3261e;
-  color: white;
+  background: var(--error);
+  color: var(--paper);
   transform: none;
   box-shadow: none;
 }
@@ -455,7 +425,7 @@
 .ripple {
   position: absolute;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--paper);
   transform: scale(0);
   animation: ripple-animation 0.6s linear;
   pointer-events: none;
@@ -506,7 +476,7 @@
 }
 
 .notification-error {
-  border-left-color: var(--shopee-danger);
+  border-color: var(--shopee-danger);
 }
 
 .notification-close {
@@ -604,7 +574,7 @@
   padding: 1rem;
   text-align: left;
   font-weight: 600;
-  color: white;
+  color: var(--paper);
   border-bottom: 2px solid var(--shopee-primary-dark);
   font-size: 0.9rem;
 }
@@ -642,37 +612,37 @@
 
 /* Primary Badge - Orange theme for active status */
 .badge.bg-success {
-  background: #dcf2e6 !important;
-  color: #0f6b47 !important;
+  background: var(--success-bg) !important;
+  color: var(--success) !important;
   border: none;
 }
 
 /* Secondary Badge - Light orange for variants */
 .badge.bg-info {
-  background: #eaeefc !important;
+  background: var(--tint) !important;
   color: var(--shopee-primary) !important;
-  border: 1px solid #ffcab0;
+  border: 1px solid var(--line);
 }
 
 /* Neutral Badge - White with orange border */
 .badge.bg-secondary {
-  background: white !important;
+  background: var(--paper) !important;
   color: var(--shopee-text-secondary) !important;
   border: 1px solid var(--shopee-border);
 }
 
 /* Warning Badge - Light orange for paused status */
 .badge.bg-warning {
-  background: #fff0cc !important;
-  color: #1f3fd1 !important;
-  border: 1px solid #ffd54f;
+  background: var(--surface) !important;
+  color: var(--action) !important;
+  border: 1px solid var(--warning);
 }
 
 /* Danger Badge - Red for deleted items only */
 .badge.bg-dark {
-  background: #fbe9e7 !important;
-  color: #b3261e !important;
-  border: 1px solid #fbe9e7;
+  background: var(--error-bg) !important;
+  color: var(--error) !important;
+  border: 1px solid var(--error-bg);
 }
 
 /* Table Button Styles */
@@ -689,26 +659,26 @@
 .btn.btn-outline-primary {
   color: var(--shopee-primary) !important;
   border-color: var(--shopee-primary) !important;
-  background: white;
+  background: var(--paper);
 }
 
 .btn.btn-outline-primary:hover {
   background: var(--shopee-primary) !important;
-  color: white !important;
+  color: var(--paper) !important;
   transform: none;
   box-shadow: none;
 }
 
 /* Toggle Button - Warning orange */
 .btn.btn-outline-warning {
-  color: #1f3fd1 !important;
-  border-color: #1f3fd1 !important;
-  background: white;
+  color: var(--action) !important;
+  border-color: var(--action) !important;
+  background: var(--paper);
 }
 
 .btn.btn-outline-warning:hover {
-  background: #1f3fd1 !important;
-  color: white !important;
+  background: var(--action) !important;
+  color: var(--paper) !important;
   transform: none;
   box-shadow: none;
 }

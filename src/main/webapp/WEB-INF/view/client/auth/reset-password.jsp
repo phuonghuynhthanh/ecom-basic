@@ -22,14 +22,14 @@
                     min-height: 100vh;
                     display: flex;
                     align-items: center;
-                    background: #f6f7fb;
+                    background: var(--surface);
                     padding: 2rem 0;
                 }
 
                 .reset-card {
-                    background: white;
+                    background: var(--paper);
                     padding: 2rem;
-                    border-radius: 1rem;
+                    border-radius: 8px;
                     box-shadow: none;
                 }
 
@@ -39,7 +39,7 @@
                 }
 
                 .reset-title {
-                    color: #2C3345;
+                    color: var(--ink);
                     font-size: 1.75rem;
                     font-weight: 700;
                     margin-bottom: 0.5rem;
@@ -50,37 +50,38 @@
                     padding: 0.75rem;
                     font-weight: 600;
                     border-radius: 0.5rem;
-                    background-color: #F45B69;
-                    border-color: #F45B69;
+                    background-color: var(--error);
+                    border-color: var(--error);
                 }
 
                 .btn-reset:hover {
-                    background-color: #d64c59;
-                    border-color: #d64c59;
+                    background-color: var(--error);
+                    border-color: var(--error);
                 }
 
                 .password-strength {
                     height: 4px;
                     margin-top: 0.5rem;
                     border-radius: 2px;
-                    background-color: #dfe3ee;
+                    background-color: var(--line);
                 }
 
                 .password-strength.weak {
-                    background-color: #b3261e;
+                    background-color: var(--error);
                     width: 33%;
                 }
 
                 .password-strength.medium {
-                    background-color: #8a5a00;
+                    background-color: var(--warning);
                     width: 66%;
                 }
 
                 .password-strength.strong {
-                    background-color: #0f6b47;
+                    background-color: var(--success);
                     width: 100%;
                 }
             </style>
+            <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/shared/shop.css">
         </head>
 
         <body>
@@ -124,7 +125,7 @@
                                             <div class="password-input-wrapper">
                                                 <input type="password" class="form-control" id="password"
                                                     name="password" placeholder="••••" required minlength="8">
-                                                <button type="button" class="password-toggle-btn" id="togglePassword">
+                                                <button type="button" class="password-toggle-btn" aria-label="Hiện hoặc ẩn mật khẩu" id="togglePassword">
                                                     <i class="fas fa-eye"></i>
                                                 </button>
                                             </div>
@@ -140,7 +141,7 @@
                                             <div class="password-input-wrapper">
                                                 <input type="password" class="form-control" id="confirmPassword"
                                                     name="confirmPassword" placeholder="••••" required>
-                                                <button type="button" class="password-toggle-btn"
+                                                <button type="button" class="password-toggle-btn" aria-label="Hiện hoặc ẩn mật khẩu"
                                                     id="toggleConfirmPassword">
                                                     <i class="fas fa-eye"></i>
                                                 </button>

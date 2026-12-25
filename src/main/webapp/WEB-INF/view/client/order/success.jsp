@@ -85,7 +85,7 @@
                 <script>
                     // Simple confetti effect
                     function createConfetti() {
-                        const colors = ['#1f3fd1', '#1f3fd1', '#ffb900', '#00c48c', '#0088ff'];
+                        const colors = ['var(--action)', 'var(--action)', 'var(--warning)', 'var(--success)', 'var(--info)'];
                         const confettiCount = 50;
 
                         for (let i = 0; i < confettiCount; i++) {

@@ -7,8 +7,8 @@
 }
 
 .status-message {
-  background: #ffffff;
-  border-radius: 12px;
+  background: var(--paper);
+  border-radius: 8px;
   padding: 1.5rem;
   margin-bottom: 1rem;
   display: flex;
@@ -16,7 +16,7 @@
   gap: 1.5rem;
   box-shadow: none;
   transition: all 0.3s ease;
-  border: 1px solid rgba(var(--seller-primary-rgb), 0.1);
+  border: 1px solid var(--line);
   animation: slideDown 0.5s ease-out;
 }
 
@@ -30,7 +30,7 @@
   width: 48px;
   height: 48px;
   background: var(--seller-primary);
-  border-radius: 12px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -51,7 +51,7 @@
 
 .status-icon i {
   font-size: 1.5rem;
-  color: #ffffff;
+  color: var(--paper);
 }
 
 .status-content {
@@ -85,15 +85,15 @@
 }
 
 .toast-message.error {
-  background-color: #fbe9e7;
-  border: 1px solid #fbe9e7;
-  color: #b3261e;
+  background-color: var(--error-bg);
+  border: 1px solid var(--error-bg);
+  color: var(--error);
 }
 
 .toast-message.success {
-  background-color: #dcf2e6;
-  border: 1px solid #dcf2e6;
-  color: #0f6b47;
+  background-color: var(--success-bg);
+  border: 1px solid var(--success-bg);
+  color: var(--success);
 }
 
 .toast-message i {

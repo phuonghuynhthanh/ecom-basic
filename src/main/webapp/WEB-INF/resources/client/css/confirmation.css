@@ -1,32 +1,29 @@
 /* ===================================
    CONFIRMATION PAGE STYLES
-   - Light Blue inspired design
    - Order confirmation display
    - Timeline & status tracking
    =================================== */
 
 /* CSS Variables */
 :root {
-  --shopee-primary: #1f3fd1;
-  --shopee-secondary: #1f3fd1;
-  --shopee-orange-light: #f0f7fc;
-  --success: #26aa99;
-  --warning: #8a5a00;
-  --danger: #b3261e;
-  --blue: #1f3fd1;
-  --text-primary: #161b33;
-  --text-secondary: #565d78;
-  --text-disabled: #565d78;
-  --border-color: #dfe3ee;
-  --bg-gray: #f6f7fb;
-  --white: #fff;
+  --shopee-primary: var(--action);
+  --shopee-secondary: var(--action);
+  --shopee-orange-light: var(--tint);
+  --danger: var(--error);
+  --blue: var(--action);
+  --text-primary: var(--ink);
+  --text-secondary: var(--soft);
+  --text-disabled: var(--soft);
+  --border-color: var(--line);
+  --bg-gray: var(--surface);
+  --white: var(--paper);
 }
 
 /* ===================================
    MAIN CONTAINER
    =================================== */
 .confirmation-wrapper {
-  background: var(--bg-gray);
+  background: var(--paper);
   min-height: 100vh;
   padding: 24px 0 48px;
 }
@@ -41,12 +38,12 @@
    SUCCESS BANNER
    =================================== */
 .success-banner {
-  background: var(--shopee-primary);
+  background: var(--canopy);
   padding: 32px 24px;
-  border-radius: 12px;
+  border-radius: 8px;
   margin-bottom: 24px;
   text-align: center;
-  color: var(--white);
+  color: var(--ink);
   box-shadow: none;
   animation: slideDown 0.5s ease-out;
 }
@@ -84,16 +81,16 @@
    =================================== */
 .confirmation-card {
   background: var(--white);
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: none;
   overflow: hidden;
   animation: fadeInUp 0.5s ease-out;
 }
 
 .confirmation-header {
-  background: var(--shopee-primary);
+  background: var(--tint);
   padding: 20px 24px;
-  color: var(--white);
+  color: var(--ink);
 }
 
 .confirmation-title {
@@ -152,40 +149,40 @@
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  border-radius: 20px;
+  border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
 }
 
 .status-badge.pending {
-  background: #fff0cc;
+  background: var(--surface);
   color: var(--warning);
 }
 
 .status-badge.warning {
-  background: #fff0cc;
+  background: var(--surface);
   color: var(--warning);
 }
 
 .status-badge.confirmed,
 .status-badge.success {
-  background: #eaeefc;
+  background: var(--tint);
   color: var(--success);
 }
 
 .status-badge.processing {
-  background: #eaeefc;
+  background: var(--tint);
   color: var(--blue);
 }
 
 .status-badge.shipped {
-  background: #f9f0ff;
-  color: #722ed1;
+  background: var(--tint);
+  color: var(--awning-plum);
 }
 
 .status-badge.cancelled,
 .status-badge.danger {
-  background: #fbe9e7;
+  background: var(--error-bg);
   color: var(--danger);
 }
 
@@ -373,7 +370,7 @@
 
 .summary-card {
   background: var(--white);
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: none;
   overflow: hidden;
   margin-bottom: 16px;
@@ -381,8 +378,8 @@
 }
 
 .summary-header {
-  background: #161b33;
-  color: var(--white);
+  background: var(--tint);
+  color: var(--ink);
   padding: 16px 20px;
   font-weight: 600;
   font-size: 16px;
@@ -447,7 +444,7 @@
    =================================== */
 .qr-code-card {
   background: var(--white);
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: none;
   padding: 24px;
   text-align: center;
@@ -566,7 +563,7 @@
   margin-top: 24px;
   padding: 24px;
   background: var(--white);
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: none;
   animation: fadeInUp 0.9s ease-out;
 }
@@ -642,20 +639,20 @@
 }
 
 .alert-danger {
-  background: #fbe9e7;
-  border: 1px solid #ffccc7;
+  background: var(--error-bg);
+  border: 1px solid var(--line);
   color: var(--danger);
 }
 
 .alert-success {
-  background: #dcf2e6;
-  border: 1px solid #dcf2e6;
+  background: var(--success-bg);
+  border: 1px solid var(--success-bg);
   color: var(--success);
 }
 
 .alert-warning {
-  background: #fff0cc;
-  border: 1px solid #fff0cc;
+  background: var(--surface);
+  border: 1px solid var(--surface);
   color: var(--warning);
 }
 

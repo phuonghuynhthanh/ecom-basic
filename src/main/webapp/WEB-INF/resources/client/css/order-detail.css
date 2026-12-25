@@ -1,13 +1,13 @@
-/* Order Detail - Blue Theme */
+/* Order Detail */
 :root {
-  --primary: #1f3fd1;
-  --primary-hover: #162c94;
-  --primary-light: #e8f4fc;
-  --border: #dfe3ee;
-  --bg: #f6f7fb;
-  --text: #161b33;
-  --muted: #565d78;
-  --white: #fff;
+  --primary: var(--action);
+  --primary-hover: var(--action-hover);
+  --primary-light: var(--tint);
+  --border: var(--line);
+  --bg: var(--surface);
+  --text: var(--ink);
+  --muted: var(--soft);
+  --white: var(--paper);
 }
 
 body {
@@ -46,7 +46,7 @@ body {
   margin-top: 6px;
 }
 .order-detail-header .meta .dot {
-  color: #dfe3ee;
+  color: var(--soft);
 }
 .order-detail-header .right {
   display: flex;
@@ -56,33 +56,33 @@ body {
 .status-badge {
   background: var(--primary-light);
   color: var(--primary);
-  border: 1px solid #c9e3f5;
+  border: 1px solid var(--line);
   padding: 6px 10px;
-  border-radius: 20px;
+  border-radius: 8px;
   font-weight: 600;
 }
 .status-badge i {
   margin-right: 4px;
 }
 .status-badge.status-PENDING_CONFIRM {
-  background: #fff0cc;
-  color: #1f3fd1;
-  border-color: #ffe0b2;
+  background: var(--surface);
+  color: var(--action);
+  border-color: var(--line);
 }
 .status-badge.status-PENDING_PAYMENT {
-  background: #fff0cc;
-  color: #ff6f00;
-  border-color: #ffcc80;
+  background: var(--surface);
+  color: var(--warning);
+  border-color: var(--line);
 }
 .status-badge.status-PAID {
-  background: #dcf2e6;
-  color: #0f6b47;
-  border-color: #a5d6a7;
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: var(--line);
 }
 .status-badge.status-CANCELED {
-  background: #fbe9e7;
-  color: #b3261e;
-  border-color: #fbe9e7;
+  background: var(--error-bg);
+  color: var(--error);
+  border-color: var(--error-bg);
 }
 
 .order-detail-layout {
@@ -145,7 +145,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 6px;
   overflow: hidden;
-  background: #f6f7fb;
+  background: var(--surface);
 }
 .thumb img {
   width: 100%;

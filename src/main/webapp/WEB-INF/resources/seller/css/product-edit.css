@@ -1,6 +1,6 @@
 /* Shopee-inspired Product Edit Page Styles */
 body {
-  background-color: white !important;
+  background-color: var(--paper) !important;
   margin: 0;
   padding: 0;
 }
@@ -9,13 +9,13 @@ body {
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
-  background-color: white;
+  background-color: var(--paper);
   min-height: 100vh;
 }
 
 .page-header {
-  background: #1f3fd1;
-  color: white;
+  background: var(--paper);
+  color: var(--ink);
   padding: 24px 30px;
   border-radius: 8px;
   margin-bottom: 20px;
@@ -44,26 +44,26 @@ body {
 }
 
 .alert-success {
-  background-color: #dcf2e6;
-  border-color: #0f6b47;
-  color: #0f6b47;
+  background-color: var(--success-bg);
+  border-color: var(--success);
+  color: var(--success);
 }
 
 .form-section {
-  background: white;
+  background: var(--paper);
   border-radius: 8px;
   padding: 24px;
   margin-bottom: 16px;
   box-shadow: none;
-  border: 1px solid #dfe3ee;
+  border: 1px solid var(--line);
 }
 
 .section-title {
   font-size: 18px;
-  color: #161b33;
+  color: var(--ink);
   margin: 0 0 20px 0;
   padding-bottom: 12px;
-  border-bottom: 2px solid #1f3fd1;
+  border-bottom: 2px solid var(--action);
   font-weight: 500;
   display: flex;
   align-items: center;
@@ -82,34 +82,34 @@ body {
   display: block;
   margin-bottom: 6px;
   font-weight: 500;
-  color: #161b33;
+  color: var(--ink);
   font-size: 14px;
 }
 
 .form-label.required::after {
   content: " *";
-  color: #b3261e;
+  color: var(--error);
 }
 
 .form-control {
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid #dfe3ee;
+  border: 1px solid var(--line);
   border-radius: 4px;
   font-size: 14px;
   transition: all 0.3s;
   box-sizing: border-box;
-  background-color: white;
+  background-color: var(--paper);
 }
 
 .form-control:focus {
   outline: none;
-  border-color: #1f3fd1;
-  box-shadow: 0 0 0 2px rgba(31, 63, 209, 0.1);
+  border-color: var(--action);
+  box-shadow: none;
 }
 
 .form-control:hover {
-  border-color: #1f3fd1;
+  border-color: var(--action);
 }
 
 .form-control.textarea {
@@ -128,27 +128,27 @@ body {
 .checkbox-item {
   display: flex;
   align-items: center;
-  background: white;
+  background: var(--paper);
   padding: 6px 12px;
   border-radius: 4px;
-  border: 1px solid #1f3fd1;
+  border: 1px solid var(--action);
   transition: all 0.2s;
   cursor: pointer;
   font-size: 14px;
 }
 
 .checkbox-item:hover {
-  background: #eaeefc;
-  border-color: #1f3fd1;
+  background: var(--tint);
+  border-color: var(--action);
 }
 
 .checkbox-item input[type="checkbox"] {
   margin-right: 6px;
-  accent-color: #1f3fd1;
+  accent-color: var(--action);
 }
 
 .checkbox-item input[type="checkbox"]:checked + span {
-  color: #1f3fd1;
+  color: var(--action);
   font-weight: 500;
 }
 
@@ -167,80 +167,80 @@ body {
 }
 
 .btn-primary {
-  background-color: #1f3fd1;
-  color: white;
-  border: 1px solid #1f3fd1;
+  background-color: var(--action);
+  color: var(--paper);
+  border: 1px solid var(--action);
 }
 
 .btn-primary:hover {
-  background-color: #162c94;
-  border-color: #162c94;
+  background-color: var(--action-hover);
+  border-color: var(--action-hover);
   transform: none;
   box-shadow: none;
 }
 
 .btn-success {
-  background-color: #0f6b47;
-  color: white;
-  border: 1px solid #0f6b47;
+  background-color: var(--success);
+  color: var(--paper);
+  border: 1px solid var(--success);
 }
 
 .btn-success:hover {
-  background-color: #47a617;
-  border-color: #47a617;
+  background-color: var(--success);
+  border-color: var(--success);
   transform: none;
   box-shadow: none;
 }
 
 .btn-secondary {
-  background-color: #dfe3ee;
-  color: #565d78;
-  border: 1px solid #dfe3ee;
+  background-color: var(--line);
+  color: var(--soft);
+  border: 1px solid var(--line);
 }
 
 .btn-secondary:hover {
-  background-color: #bfbfbf;
-  border-color: #bfbfbf;
+  background-color: var(--line);
+  border-color: var(--line);
 }
 
 .btn-danger {
-  background-color: #b3261e;
-  color: white;
-  border: 1px solid #b3261e;
+  background-color: var(--error);
+  color: var(--paper);
+  border: 1px solid var(--error);
   padding: 4px 8px;
   font-size: 12px;
   min-width: auto;
 }
 
 .btn-danger:hover {
-  background-color: #ff1f23;
-  border-color: #ff1f23;
+  background-color: var(--error);
+  border-color: var(--error);
 }
 
 .btn-add {
   background-color: transparent;
-  color: #1f3fd1;
-  border: 1px dashed #1f3fd1;
+  color: var(--action);
+  border: 1px dashed var(--action);
 }
 
 .btn-add:hover {
-  background-color: #eaeefc;
-  border-color: #1f3fd1;
+  background-color: var(--tint);
+  border-color: var(--action);
 }
 
 .file-input-group {
-  background: #f6f7fb;
+  background: var(--surface);
   padding: 16px;
   border-radius: 4px;
-  border: 1px dashed #dfe3ee;
+  border: 1px dashed var(--line);
   text-align: center;
   margin: 12px 0;
   transition: all 0.2s;
 }
 
 .file-input-group:hover {
-  border-color: #1f3fd1;
-  background: #eaeefc;
+  border-color: var(--action);
+  background: var(--tint);
 }
 
 .file-input-group input[type="file"] {
@@ -254,26 +254,26 @@ body {
 .gallery-table {
   width: 100%;
   border-collapse: collapse;
-  background: white;
+  background: var(--paper);
   border-radius: 4px;
   overflow: hidden;
-  border: 1px solid #dfe3ee;
+  border: 1px solid var(--line);
 }
 
 .gallery-table th {
-  background: #f6f7fb;
-  color: #161b33;
+  background: var(--surface);
+  color: var(--ink);
   padding: 12px 8px;
   font-weight: 500;
   text-align: center;
-  border-bottom: 1px solid #dfe3ee;
+  border-bottom: 1px solid var(--line);
   font-size: 14px;
 }
 
 .gallery-table td {
   padding: 12px 8px;
   text-align: center;
-  border-bottom: 1px solid #dfe3ee;
+  border-bottom: 1px solid var(--line);
   vertical-align: middle;
 }
 
@@ -282,47 +282,47 @@ body {
 }
 
 .gallery-table tr:hover {
-  background-color: #f6f7fb;
+  background-color: var(--surface);
 }
 
 .gallery-table img {
   border-radius: 4px;
-  border: 1px solid #dfe3ee;
+  border: 1px solid var(--line);
   max-width: 100%;
   height: auto;
 }
 
 .variant-section {
-  background: #f6f7fb;
+  background: var(--surface);
   border-radius: 8px;
   padding: 20px;
   margin-top: 16px;
-  border: 1px solid #dfe3ee;
+  border: 1px solid var(--line);
 }
 
 .variant-table {
   width: 100%;
   border-collapse: collapse;
-  background: white;
+  background: var(--paper);
   border-radius: 4px;
   overflow: hidden;
-  border: 1px solid #dfe3ee;
+  border: 1px solid var(--line);
   margin: 16px 0;
 }
 
 .variant-table th {
-  background: #f6f7fb;
-  color: #161b33;
+  background: var(--surface);
+  color: var(--ink);
   padding: 12px 6px;
   font-weight: 500;
   font-size: 13px;
   text-align: center;
-  border-bottom: 1px solid #dfe3ee;
+  border-bottom: 1px solid var(--line);
 }
 
 .variant-table td {
   padding: 8px 6px;
-  border-bottom: 1px solid #dfe3ee;
+  border-bottom: 1px solid var(--line);
   vertical-align: middle;
   font-size: 13px;
 }
@@ -332,14 +332,14 @@ body {
 }
 
 .variant-table tr:hover {
-  background-color: #f6f7fb;
+  background-color: var(--surface);
 }
 
 .variant-table input,
 .variant-table select {
   width: 100%;
   padding: 4px 6px;
-  border: 1px solid #dfe3ee;
+  border: 1px solid var(--line);
   border-radius: 4px;
   font-size: 12px;
   box-sizing: border-box;
@@ -348,34 +348,34 @@ body {
 .variant-table input:focus,
 .variant-table select:focus {
   outline: none;
-  border-color: #1f3fd1;
+  border-color: var(--action);
 }
 
 .price-range {
-  background: #dcf2e6;
+  background: var(--success-bg);
   padding: 12px 16px;
   border-radius: 4px;
   margin: 12px 0;
   text-align: center;
   font-weight: 500;
-  color: #0f6b47;
-  border: 1px solid #dcf2e6;
+  color: var(--success);
+  border: 1px solid var(--success-bg);
   font-size: 14px;
 }
 
 .help-text {
   font-size: 12px;
-  color: #8c8c8c;
+  color: var(--soft);
   margin-top: 4px;
   line-height: 1.4;
 }
 
 .toggle-section {
-  background: #fff0cc;
+  background: var(--surface);
   padding: 12px 16px;
   border-radius: 4px;
   margin: 12px 0;
-  border: 1px solid #ffd591;
+  border: 1px solid var(--line);
 }
 
 .toggle-section .checkbox-item {
@@ -383,7 +383,7 @@ body {
   border: none;
   padding: 0;
   font-weight: 500;
-  color: #d46b08;
+  color: var(--warning);
 }
 
 .row {
@@ -398,16 +398,16 @@ body {
 }
 
 .current-image-info {
-  background: #dfe3ee;
+  background: var(--line);
   padding: 12px;
   border-radius: 4px;
   margin: 8px 0;
   font-size: 13px;
-  color: #565d78;
+  color: var(--soft);
 }
 
 .current-image-info strong {
-  color: #161b33;
+  color: var(--ink);
 }
 
 .image-preview {
@@ -416,7 +416,7 @@ body {
 
 /* Radio button styling for cover image selection */
 input[type="radio"] {
-  accent-color: #1f3fd1;
+  accent-color: var(--action);
   transform: none;
 }
 
@@ -443,7 +443,7 @@ input[type="radio"] {
   }
 
   .variant-table {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .variant-table th,
@@ -477,21 +477,21 @@ input[type="radio"] {
 
 /* Form validation styles */
 .form-control.error {
-  border-color: #b3261e;
-  box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.1);
+  border-color: var(--error);
+  box-shadow: none;
 }
 
 .error-message {
-  color: #b3261e;
+  color: var(--error);
   font-size: 12px;
   margin-top: 4px;
 }
 
 /* Hover effects for better UX */
 .gallery-table tr:hover td {
-  background-color: #eaeefc;
+  background-color: var(--tint);
 }
 
 .variant-table tr:hover td {
-  background-color: #eaeefc;
+  background-color: var(--tint);
 }

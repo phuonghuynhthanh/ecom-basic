@@ -1,10 +1,6 @@
 // User Activity Chart
 function initUserActivityChart() {
   const ctx = document.getElementById("userActivityChart").getContext("2d");
-  const gradient = ctx.createLinearGradient(0, 0, 0, 400);
-  gradient.addColorStop(0, "rgba(75, 192, 192, 0.5)");
-  gradient.addColorStop(1, "rgba(75, 192, 192, 0.1)");
-
   new Chart(ctx, {
     type: "line",
     data: {
@@ -13,8 +9,8 @@ function initUserActivityChart() {
         {
           label: "Người dùng hoạt động",
           data: [120, 90, 180, 270, 220, 350, 180],
-          borderColor: "rgb(75, 192, 192)",
-          backgroundColor: gradient,
+          borderColor: getComputedStyle(document.documentElement).getPropertyValue("--info").trim(),
+          backgroundColor: getComputedStyle(document.documentElement).getPropertyValue("--chart-info").trim(),
           tension: 0.4,
           fill: true,
         },

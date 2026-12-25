@@ -162,14 +162,14 @@
       right: "24px",
       background:
         type === "success"
-          ? "#0f6b47"
+          ? "var(--success)"
           : type === "error"
-          ? "#b3261e"
-          : "#1f3fd1",
-      color: "white",
+          ? "var(--error)"
+          : "var(--action)",
+      color: "var(--paper)",
       padding: "16px 24px",
       borderRadius: "8px",
-      boxShadow: "0 4px 12px rgba(0, 0, 0, 0.15)",
+      boxShadow: "none",
       display: "flex",
       alignItems: "center",
       gap: "12px",

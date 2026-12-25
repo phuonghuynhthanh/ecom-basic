@@ -17,6 +17,7 @@
             <!-- Global CSS và CSS riêng -->
             <link rel="stylesheet" href="<c:url value='/resources/client/css/global.css' />">
             <link rel="stylesheet" href="<c:url value='/resources/client/css/forgot-password.css' />">
+            <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/shared/shop.css">
         </head>
 
         <body class="forgot-password-page">
@@ -30,7 +31,7 @@
                                     <i class="fas fa-shopping-bag"></i>
                                     <span>ShopSWP</span>
                                 </div>
-                                <h2 class="branding-title">Khôi phục tài khoản</h2>
+                                <p class="branding-title">Khôi phục tài khoản</p>
                                 <p class="branding-subtitle">
                                     Đừng lo lắng! Chúng tôi sẽ giúp bạn lấy lại quyền truy cập vào tài khoản một cách
                                     nhanh chóng và an toàn.
@@ -90,7 +91,7 @@
                                         id="successAlert">
                                         <i class="fas fa-check-circle me-2"></i>
                                         ${successMessage}
-                                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
                                     </div>
                                 </c:if>
 
@@ -100,7 +101,7 @@
                                         id="errorAlert">
                                         <i class="fas fa-exclamation-circle me-2"></i>
                                         ${errorMessage}
-                                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
                                     </div>
                                 </c:if>
 
@@ -147,7 +148,7 @@
                                             <div class="success-icon">
                                                 <i class="fas fa-check-circle"></i>
                                             </div>
-                                            <h3>Email đã được gửi!</h3>
+                                            <h2 class="h3">Đã gửi email</h2>
                                             <p>Chúng tôi đã gửi link khôi phục mật khẩu đến</p>
                                             <p class="email-sent" id="emailSent"></p>
 
@@ -181,7 +182,7 @@
                                 <!-- Additional Help -->
                                 <div class="additional-help">
                                     <div class="help-section">
-                                        <h6>Cần thêm trợ giúp?</h6>
+                                        <h2 class="h6">Cần thêm trợ giúp?</h2>
                                         <div class="help-options">
                                             <a href="#" class="help-link">
                                                 <i class="fas fa-headset"></i>

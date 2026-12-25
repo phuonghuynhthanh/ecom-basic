@@ -7,11 +7,11 @@
             <div class="page-header-card">
                 <div class="page-header-content">
                     <h1 class="page-title">
-                        <i class="fas fa-plus-circle" style="color: rgba(255,255,255,0.9);"></i>
+                        <i class="fas fa-plus-circle" style="color: var(--paper);"></i>
                         Tạo sản phẩm mới
                     </h1>
                     <p class="page-description">
-                        Thêm sản phẩm mới vào cửa hàng của bạn một cách dễ dàng và chuyên nghiệp
+                        Nhập thông tin, thêm ảnh và đặt giá bán.
                     </p>
                 </div>
 
@@ -119,7 +119,7 @@
                     </div>
                     <div class="card-body">
                         <div class="image-upload-section">
-                            <input type="file" name="images" multiple accept="image/*" class="file-input"
+                            <input aria-label="Ảnh sản phẩm" type="file" name="images" multiple accept="image/*" class="file-input"
                                 id="imageInput" style="display: none;" />
                             <div class="upload-area" id="uploadArea">
                                 <div class="upload-content">
@@ -145,7 +145,7 @@
                         </h2>
                         <div class="card-actions">
                             <label class="toggle-switch">
-                                <input type="checkbox" name="hasVariants" value="true" id="hasVariants" <c:if
+                                <input aria-label="Sản phẩm có phân loại" type="checkbox" name="hasVariants" value="true" id="hasVariants" <c:if
                                     test="${form.hasVariants}">checked</c:if> />
                                 <span class="toggle-slider"></span>
                                 <span class="toggle-label">Sản phẩm có biến thể</span>
@@ -161,7 +161,7 @@
                                     Giá sản phẩm
                                 </label>
                                 <div class="input-group">
-                                    <input type="number" step="1000" min="0" name="price" value="<fmt:formatNumber value='${form.price}' pattern='0'/>"
+                                    <input aria-label="Giá bán" type="number" step="1000" min="0" name="price" value="<fmt:formatNumber value='${form.price}' pattern='0'/>"
                                         class="form-input price-input" placeholder="Nhập giá sản phẩm..." />
                                     <span class="input-suffix">VNĐ</span>
                                 </div>

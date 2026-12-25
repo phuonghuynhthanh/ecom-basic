@@ -6,7 +6,7 @@
             <!-- Sidebar Header/Logo -->
             <div class="seller-sidebar-header">
                 <a href="<c:url value='/seller'/>" class="seller-sidebar-brand">
-                    <i class="fas fa-store"></i>
+                    <img src="<c:url value='/resources/shared/logo.svg'/>" width="34" height="34" alt="">
                     <span class="seller-sidebar-logo-text">Người bán</span>
                 </a>
             </div>
@@ -15,7 +15,6 @@
             <nav class="seller-sidebar-nav">
                 <!-- Dashboard -->
                 <div class="nav-section">
-                    <div class="nav-section-title">Tổng quan</div>
                     <ul class="nav-menu">
                         <li class="nav-item">
                             <a href="<c:url value='/seller'/>"
@@ -29,7 +28,6 @@
 
                 <!-- Store Management -->
                 <div class="nav-section">
-                    <div class="nav-section-title">Quản lý cửa hàng</div>
                     <ul class="nav-menu">
                         <li class="nav-item has-submenu">
                             <a href="#" role="button"

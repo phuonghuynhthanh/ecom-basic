@@ -274,7 +274,7 @@
                             </form>
 
                             <!-- Additional Info -->
-                            <p class="sold-by">Bán bởi <a href="<c:url value='/products'><c:param name='q' value='${product.shop.displayName}'/></c:url>"><c:out value="${product.shop.displayName}"/></a>. Phí giao hàng được tính ở bước thanh toán.</p>
+                            <p class="sold-by stall-label" data-stall="${product.shop.id mod 6}">Bán bởi <a href="<c:url value='/products'><c:param name='q' value='${product.shop.displayName}'/></c:url>"><c:out value="${product.shop.displayName}"/></a>. Phí giao hàng được tính ở bước thanh toán.</p>
                         </div>
                     </div>
 
@@ -309,20 +309,20 @@
 
                         <c:if test="${not empty sessionScope.id}">
                             <div
-                                style="background:#eaeefc; border:1px solid #eaeefc; color:#0c4a6e; padding:12px 16px; border-radius:8px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                                style="background:var(--tint); border:1px solid var(--tint); color:var(--info); padding:12px 16px; border-radius:8px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
                                 <div style="display:flex; align-items:center; gap:8px;">
                                     <i class="fas fa-info-circle"></i>
                                     <span>Hãy vào trang <strong>Đánh giá sản phẩm đã mua</strong> để gửi nhận xét của
                                         bạn.</span>
                                 </div>
-                                <!-- <a href="${pageContext.request.contextPath}/orders/reviews" class="btn-review" style="background:#1f3fd1; padding:8px 14px; border-radius:8px; text-decoration:none; color:#fff;">
+                                <!-- <a href="${pageContext.request.contextPath}/orders/reviews" class="btn-review" style="background:var(--action); padding:8px 14px; border-radius:8px; text-decoration:none; color:var(--paper);">
                     <i class="fas fa-star"></i> Đánh giá ngay
                 </a> -->
                             </div>
                         </c:if>
                         <c:if test="${empty sessionScope.id}">
                             <div
-                                style="background:#fff0cc; border:1px solid #fff0cc; color:#8a5a00; padding:12px 16px; border-radius:8px; margin-bottom:16px;">
+                                style="background:var(--surface); border:1px solid var(--surface); color:var(--warning); padding:12px 16px; border-radius:8px; margin-bottom:16px;">
                                 Vui lòng đăng nhập và hoàn tất mua hàng để đánh giá sản phẩm này.
                             </div>
                         </c:if>
@@ -331,25 +331,25 @@
                             <c:choose>
                                 <c:when test="${reviewCount == 0}">
                                     <div
-                                        style="color:#565d78; background:#f6f7fb; border:1px dashed #dfe3ee; padding:16px; border-radius:8px;">
+                                        style="color:var(--soft); background:var(--surface); border:1px dashed var(--line); padding:16px; border-radius:8px;">
                                         Chưa có đánh giá nào. Hãy là người đầu tiên chia sẻ cảm nhận!
                                     </div>
                                 </c:when>
                                 <c:otherwise>
                                     <c:if test="${empty reviews}">
                                         <div
-                                            style="color:#565d78; background:#fff0cc; border:1px solid #fff0cc; padding:16px; border-radius:8px;">
+                                            style="color:var(--soft); background:var(--surface); border:1px solid var(--surface); padding:16px; border-radius:8px;">
                                             Không có đánh giá nào ở trang này. Vui lòng chọn trang khác.
                                         </div>
                                     </c:if>
                                     <c:forEach var="rv" items="${reviews}">
                                         <div
-                                            style="background:#fff; border:1px solid #dfe3ee; border-radius:8px; padding:12px 16px;">
+                                            style="background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:12px 16px;">
                                             <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
                                                 <strong>${rv.user.fullName}</strong>
-                                                <span style="color:#565d78;">• ${rv.createdAt}</span>
+                                                <span style="color:var(--soft);">• ${rv.createdAt}</span>
                                             </div>
-                                            <div style="color:#8a5a00; margin-bottom:6px;"><i class="fas fa-star" aria-hidden="true"></i> ${rv.rating}/5</div>
+                                            <div style="color:var(--warning); margin-bottom:6px;"><i class="fas fa-star" aria-hidden="true"></i> ${rv.rating}/5</div>
                                             <c:if test="${not empty rv.title}">
                                                 <div style="font-weight:600; margin-bottom:4px;"><c:out value="${rv.title}"/></div>
                                             </c:if>
@@ -368,7 +368,7 @@
                                                     </c:if>
                                                 </c:url>
                                                 <a href="${prevReviewUrl}#reviews"
-                                                    style="padding:8px 12px; border:1px solid #dfe3ee; border-radius:6px; text-decoration:none; color:#161b33; background:#fff;">«</a>
+                                                    style="padding:8px 12px; border:1px solid var(--line); border-radius:6px; text-decoration:none; color:var(--ink); background:var(--paper);">«</a>
                                             </c:if>
                                             <c:forEach var="i" begin="1" end="${reviewTotalPages}">
                                                 <c:url var="reviewPageUrl" value='/product/${product.id}'>
@@ -381,11 +381,11 @@
                                                 <c:choose>
                                                     <c:when test="${i == reviewCurrentPage}">
                                                         <span
-                                                            style="padding:8px 12px; border-radius:6px; background:#1f3fd1; color:#fff; font-weight:600;">${i}</span>
+                                                            style="padding:8px 12px; border-radius:6px; background:var(--action); color:var(--paper); font-weight:600;">${i}</span>
                                                     </c:when>
                                                     <c:otherwise>
                                                         <a href="${reviewPageUrl}#reviews"
-                                                            style="padding:8px 12px; border:1px solid #dfe3ee; border-radius:6px; text-decoration:none; color:#161b33;">${i}</a>
+                                                            style="padding:8px 12px; border:1px solid var(--line); border-radius:6px; text-decoration:none; color:var(--ink);">${i}</a>
                                                     </c:otherwise>
                                                 </c:choose>
                                             </c:forEach>
@@ -398,7 +398,7 @@
                                                     </c:if>
                                                 </c:url>
                                                 <a href="${nextReviewUrl}#reviews"
-                                                    style="padding:8px 12px; border:1px solid #dfe3ee; border-radius:6px; text-decoration:none; color:#161b33; background:#fff;">»</a>
+                                                    style="padding:8px 12px; border:1px solid var(--line); border-radius:6px; text-decoration:none; color:var(--ink); background:var(--paper);">»</a>
                                             </c:if>
                                         </div>
                                     </c:if>

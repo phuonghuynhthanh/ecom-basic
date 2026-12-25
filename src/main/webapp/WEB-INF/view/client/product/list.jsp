@@ -37,7 +37,7 @@
             <label><input type="radio" name="rating" value="3" ${rating == 3 ? 'checked' : ''}> Từ 3 sao</label>
         </fieldset>
         <button class="btn btn-primary">Áp dụng</button>
-        <a href="<c:url value='/products'/>">Xóa lọc</a>
+        <a href="<c:url value='/products'/>"><i class="fas fa-filter-circle-xmark" aria-hidden="true"></i> Xóa lọc</a>
         </details>
     </form>
     <script>if (innerWidth < 992) document.querySelector('.sieve details').open = false</script>
@@ -78,7 +78,7 @@
                 <div class="nothing">
                     <h2>Không tìm thấy sản phẩm</h2>
                     <p>Hãy bỏ bớt điều kiện hoặc thử từ khóa khác.</p>
-                    <a class="btn btn-primary" href="<c:url value='/products'/>">Xóa lọc</a>
+                    <a class="btn btn-outline-danger" href="<c:url value='/products'/>"><i class="fas fa-filter-circle-xmark" aria-hidden="true"></i> Xóa lọc</a>
                 </div>
             </c:otherwise>
         </c:choose>

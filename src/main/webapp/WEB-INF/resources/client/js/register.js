@@ -126,7 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <div class="alert alert-success alert-dismissible fade show" role="alert">
         <i class="fas fa-check-circle me-2"></i>
         ${message}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
       </div>
     `;
     form.insertAdjacentHTML("afterbegin", alertHtml);
@@ -141,7 +141,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <div class="alert alert-danger alert-dismissible fade show" role="alert">
         <i class="fas fa-exclamation-circle me-2"></i>
         ${message}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
       </div>
     `;
     form.insertAdjacentHTML("afterbegin", alertHtml);

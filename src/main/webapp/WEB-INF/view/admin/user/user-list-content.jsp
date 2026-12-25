@@ -4,10 +4,10 @@
 <!-- Filter + Search (aligned with Shop list) -->
 <div class="card border-0 shadow-sm mb-3">
     <div class="card-body">
-        <form class="row g-2 align-items-end" method="get" action="${pageContext.request.contextPath}/admin/user">
+        <form class="row g-2 align-items-end table-filters" method="get" action="${pageContext.request.contextPath}/admin/user">
             <div class="col-12 col-md-4">
                 <label class="form-label">Tìm kiếm</label>
-                <input type="text" class="form-control" name="q" value="${q}" placeholder="Tên, email hoặc SĐT">
+                <input type="text" class="form-control" aria-label="Tìm kiếm" name="q" value="${q}" placeholder="Tên, email hoặc SĐT">
             </div>
             <div class="col-6 col-md-3">
                 <label class="form-label">Trạng thái</label>
@@ -27,7 +27,7 @@
                 </select>
             </div>
             <div class="col-6 col-md-2">
-                <label class="form-label">Kích thước trang</label>
+                <label class="form-label">Số dòng mỗi trang</label>
                 <select class="form-select" name="size" aria-label="Số dòng mỗi trang">
                     <c:set var="ps" value="${pageSize != null ? pageSize : 10}"/>
                     <option value="10" ${ps == 10 ? 'selected' : ''}>10</option>
@@ -40,14 +40,14 @@
                 <button type="submit" class="btn btn-primary">
                     <i class="fas fa-filter me-1"></i> Lọc
                 </button>
-                <a class="btn btn-outline-secondary" href="${pageContext.request.contextPath}/admin/user">Xóa lọc</a>
+                <a class="btn btn-outline-secondary" href="${pageContext.request.contextPath}/admin/user"><i class="fas fa-filter-circle-xmark" aria-hidden="true"></i> Xóa lọc</a>
             </div>
         </form>
     </div>
     </div>
 
 <div class="card border-0 shadow-sm">
-    <div class="card-header bg-white py-3">
+    <div class="visually-hidden">
         <div class="row align-items-center">
             <div class="col">
                 <h2 class="h5 mb-0">Danh sách người dùng</h2>
@@ -77,7 +77,7 @@
         </div>
     </div>
     <div class="card-body">
-        <div class="table-responsive">
+        <div class="table-responsive" tabindex="0">
             <table class="table align-middle">
                 <thead>
                 <tr>
@@ -146,7 +146,7 @@
                                     <div class="modal-content">
                                         <div class="modal-header">
                                             <h2 class="h5 modal-title">Khóa tài khoản #${u.id}</h2>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
                                         </div>
                                         <form method="post" action="${pageContext.request.contextPath}/admin/user/${u.id}/deactivate">
                                             <div class="modal-body">
@@ -160,7 +160,7 @@
                                                 <c:if test="${_csrf != null}">
                                                     <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
                                                 </c:if>
-                                                <button type="submit" class="btn btn-danger">Xác nhận khóa</button>
+                                                <button type="submit" class="btn btn-danger"><i class="fas fa-lock" aria-hidden="true"></i> Xác nhận khóa</button>
                                             </div>
                                         </form>
                                     </div>
@@ -192,7 +192,7 @@
                 <small class="text-muted">Trang ${currentPage}/${totalPages} • Tổng ${totalElements} người dùng</small>
             </div>
             <div class="col-auto">
-                <nav aria-label="Page navigation">
+                <nav aria-label="Phân trang">
                     <ul class="pagination pagination-sm mb-0">
                         <c:set var="prevPage" value="${currentPage - 1}" />
                         <c:set var="nextPage" value="${currentPage + 1}" />

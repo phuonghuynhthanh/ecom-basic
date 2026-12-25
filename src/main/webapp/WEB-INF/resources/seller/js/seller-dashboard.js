@@ -95,8 +95,8 @@ function renderSalesChart(data) {
         {
           label: "Doanh thu (₫)",
           data: data.revenueData,
-          borderColor: "rgb(13, 110, 253)",
-          backgroundColor: "rgba(31, 63, 209, 0.1)",
+          borderColor: getComputedStyle(document.documentElement).getPropertyValue("--info").trim(),
+          backgroundColor: getComputedStyle(document.documentElement).getPropertyValue("--chart-info").trim(),
           yAxisID: "y",
           tension: 0.4,
           fill: true,
@@ -104,8 +104,8 @@ function renderSalesChart(data) {
         {
           label: "Đơn hàng",
           data: data.orderData,
-          borderColor: "rgb(25, 135, 84)",
-          backgroundColor: "rgba(25, 135, 84, 0.1)",
+          borderColor: getComputedStyle(document.documentElement).getPropertyValue("--success").trim(),
+          backgroundColor: getComputedStyle(document.documentElement).getPropertyValue("--chart-success").trim(),
           yAxisID: "y1",
           tension: 0.4,
           fill: true,

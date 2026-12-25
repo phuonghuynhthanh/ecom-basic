@@ -2,7 +2,7 @@
 
 /* Status Message Styling */
 .status-message {
-  background: var(--seller-primary-rgb);
+  background: var(--tint);
   border-left: 0;
   border-radius: 8px;
   padding: 1rem 1.5rem;
@@ -31,12 +31,12 @@
 .status-message i {
   margin-right: 1rem;
   font-size: 1.4rem;
-  color: black;
+  color: var(--ink);
   animation: pulseIcon 2s infinite;
 }
 
 .status-message strong {
-  color: black;
+  color: var(--ink);
   margin-left: 0.5rem;
   font-weight: 600;
 }

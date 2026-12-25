@@ -6,7 +6,7 @@
             <!-- Sidebar Header/Logo -->
             <div class="sidebar-header">
                 <a href="<c:url value='/admin'/>" class="sidebar-logo">
-                    <i class="fas fa-shopping-bag"></i>
+                    <img src="<c:url value='/resources/shared/logo.svg'/>" width="34" height="34" alt="">
                     <span class="sidebar-logo-text">Quản trị</span>
                 </a>
             </div>
@@ -15,7 +15,6 @@
             <nav class="sidebar-nav">
                 <!-- Dashboard Section -->
                 <div class="nav-section">
-                    <div class="nav-section-title">Tổng quan</div>
                     <ul class="nav-menu">
                         <li class="nav-item">
                             <a href="<c:url value='/admin'/>"
@@ -29,7 +28,6 @@
 
                 <!-- User Management Section -->
                 <div class="nav-section">
-                    <div class="nav-section-title">Quản lý người dùng</div>
                     <ul class="nav-menu">
                         <li class="nav-item">
                             <a href="<c:url value='/admin/user'/>"
@@ -43,7 +41,6 @@
 
                 <!-- Seller Management Section -->
                 <div class="nav-section">
-                    <div class="nav-section-title">Quản lý người bán</div>
                     <ul class="nav-menu">
                         <li class="nav-item">
                             <a href="<c:url value='/admin/seller/requests'/>"
@@ -67,7 +64,6 @@
 
                 <!-- Review Management Section -->
                 <div class="nav-section">
-                    <div class="nav-section-title">Quản lý đánh giá</div>
                     <ul class="nav-menu">
                         <li class="nav-item">
                             <a href="<c:url value='/admin/reviews/products'/>"

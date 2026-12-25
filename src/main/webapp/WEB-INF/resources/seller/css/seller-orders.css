@@ -1,5 +1,5 @@
 /**
- * SELLER ORDERS PAGE - SHOPEE STYLE
+ * SELLER ORDERS PAGE
  * Modern, clean design with Shopee color scheme
  */
 
@@ -7,25 +7,25 @@
    ORDERS TABLE CARD
    ============================================ */
 .orders-table-card {
-  background: white;
-  border-radius: 12px;
+  background: var(--paper);
+  border-radius: 8px;
   box-shadow: none;
   overflow: hidden;
 }
 
 .orders-table-header {
-  padding: 20px 24px;
-  background: #f6f7fb;
-  border-bottom: 2px solid #dfe3ee;
+  padding: 6px 0 22px;
+  background: var(--paper);
+  gap: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
 .orders-table-title {
-  font-size: 20px;
+  font-size: 28px;
   font-weight: 700;
-  color: #161b33;
+  color: var(--ink);
   margin: 0;
   display: flex;
   align-items: center;
@@ -40,7 +40,7 @@
 .orders-search-input {
   width: 100%;
   padding: 10px 40px 10px 16px;
-  border: 2px solid #dfe3ee;
+  border: 2px solid var(--line);
   border-radius: 8px;
   font-size: 14px;
   transition: all 0.3s ease;
@@ -48,8 +48,8 @@
 
 .orders-search-input:focus {
   outline: none;
-  border-color: #1f3fd1;
-  box-shadow: 0 0 0 4px rgba(31, 63, 209, 0.1);
+  border-color: var(--action);
+  box-shadow: none;
 }
 
 .orders-search-icon {
@@ -57,7 +57,7 @@
   right: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: #565d78;
+  color: var(--soft);
   pointer-events: none;
 }
 
@@ -70,7 +70,7 @@
 }
 
 .orders-table thead {
-  background: #f6f7fb;
+  background: var(--surface);
 }
 
 .orders-table th {
@@ -78,43 +78,36 @@
   text-align: left;
   font-size: 13px;
   font-weight: 700;
-  color: #565d78;
-  border-bottom: 2px solid #dfe3ee;
+  color: var(--soft);
+  border-bottom: 2px solid var(--line);
 }
 
 .orders-table tbody tr {
   transition: all 0.2s ease;
-  border-bottom: 1px solid #dfe3ee;
+  border-bottom: 1px solid var(--line);
 }
 
 .orders-table tbody tr:hover {
-  background: #eaeefc;
+  background: var(--tint);
 }
 
 .orders-table td {
   padding: 20px;
   vertical-align: middle;
   font-size: 14px;
-  color: #161b33;
+  color: var(--ink);
 }
 
 /* Order Number */
 .order-number {
   font-weight: 700;
-  color: #1f3fd1;
+  color: var(--action);
   font-size: 15px;
 }
 
 .order-index {
-  display: inline-block;
-  width: 32px;
-  height: 32px;
-  line-height: 32px;
-  text-align: center;
-  background: #1f3fd1;
-  color: white;
-  border-radius: 8px;
-  font-weight: 700;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
   font-size: 14px;
 }
 
@@ -129,8 +122,8 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #1f3fd1;
-  color: white;
+  background: var(--tint);
+  color: var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -141,18 +134,18 @@
 
 .customer-name {
   font-weight: 600;
-  color: #161b33;
+  color: var(--ink);
   font-size: 14px;
 }
 
 /* Date */
 .order-date {
-  color: #565d78;
+  color: var(--soft);
   font-size: 13px;
 }
 
 .order-date i {
-  color: #565d78;
+  color: var(--soft);
   margin-right: 6px;
 }
 
@@ -162,7 +155,7 @@
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  border-radius: 20px;
+  border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -173,33 +166,28 @@
 }
 
 .order-status-badge.status-pending {
-  background: #fff0cc;
-  color: #8a5a00;
-  border: 2px solid #fff0cc;
+  background: var(--surface);
+  color: var(--warning);
 }
 
 .order-status-badge.status-processing {
-  background: #d1ecf1;
-  color: #1f3fd1;
-  border: 2px solid #1f3fd1;
+  background: var(--tint);
+  color: var(--info);
 }
 
 .order-status-badge.status-shipped {
-  background: #e8daff;
-  color: #1f3fd1;
-  border: 2px solid #1f3fd1;
+  background: var(--tint);
+  color: var(--info);
 }
 
 .order-status-badge.status-completed {
-  background: #dcf2e6;
-  color: #0f6b47;
-  border: 2px solid #0f6b47;
+  background: var(--success-bg);
+  color: var(--success);
 }
 
 .order-status-badge.status-cancelled {
-  background: #fbe9e7;
-  color: #b3261e;
-  border: 2px solid #ff7675;
+  background: var(--error-bg);
+  color: var(--error);
 }
 
 /* Action Buttons */
@@ -210,26 +198,19 @@
 }
 
 .btn-view-order {
-  padding: 8px 16px;
-  background: #1f3fd1;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  padding: 8px 0;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--action);
 }
 
 .btn-view-order:hover {
-  background: #162c94;
-  transform: none;
-  box-shadow: none;
-  color: white;
+  color: var(--action-hover);
+  text-decoration: underline;
 }
 
 .btn-view-order i {
@@ -248,7 +229,7 @@
   width: 120px;
   height: 120px;
   margin: 0 auto 24px;
-  background: #eaeefc;
+  background: var(--tint);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -257,19 +238,19 @@
 
 .empty-state-icon i {
   font-size: 60px;
-  color: #1f3fd1;
+  color: var(--action);
 }
 
 .empty-state-title {
   font-size: 22px;
   font-weight: 700;
-  color: #161b33;
+  color: var(--ink);
   margin-bottom: 8px;
 }
 
 .empty-state-text {
   font-size: 15px;
-  color: #565d78;
+  color: var(--soft);
   margin-bottom: 0;
 }
 
@@ -278,8 +259,8 @@
    ============================================ */
 .orders-pagination-wrapper {
   padding: 24px;
-  background: #f6f7fb;
-  border-top: 1px solid #dfe3ee;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
 }
 
 .orders-pagination {
@@ -304,9 +285,9 @@
   height: 40px;
   padding: 0 12px;
   border-radius: 8px;
-  background: white;
-  border: 2px solid #dfe3ee;
-  color: #565d78;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  color: var(--soft);
   font-weight: 600;
   font-size: 14px;
   text-decoration: none;
@@ -314,22 +295,22 @@
 }
 
 .pagination-link:hover {
-  background: #eaeefc;
-  border-color: #1f3fd1;
-  color: #1f3fd1;
+  background: var(--tint);
+  border-color: var(--action);
+  color: var(--action);
 }
 
 .pagination-item.active .pagination-link {
-  background: #1f3fd1;
-  border-color: #1f3fd1;
-  color: white;
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--paper);
   box-shadow: none;
 }
 
 .pagination-item.disabled .pagination-link {
-  background: #f6f7fb;
-  border-color: #dfe3ee;
-  color: #dfe3ee;
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--soft);
   cursor: not-allowed;
   pointer-events: none;
 }

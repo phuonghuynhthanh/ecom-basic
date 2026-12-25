@@ -18,8 +18,8 @@
                     }
 
                     .orders-card {
-                        background: #fff;
-                        border-radius: 12px;
+                        background: var(--paper);
+                        border-radius: 8px;
                         padding: 20px;
                         box-shadow: none;
                     }
@@ -30,7 +30,7 @@
                         gap: 12px;
                         align-items: center;
                         padding: 12px 0;
-                        border-bottom: 1px solid #efefef;
+                        border-bottom: 1px solid var(--line);
                     }
 
                     .order-row:last-child {
@@ -39,29 +39,29 @@
 
                     .status-badge {
                         padding: 6px 10px;
-                        border-radius: 999px;
+                        border-radius: 8px;
                         font-size: 12px;
                         font-weight: 600;
                     }
 
                     .status-PENDING_CONFIRM {
-                        background: #fff0cc;
-                        color: #8a5a00;
+                        background: var(--surface);
+                        color: var(--warning);
                     }
 
                     .status-PENDING_PAYMENT {
-                        background: #cfe2ff;
-                        color: #084298;
+                        background: var(--tint);
+                        color: var(--info);
                     }
 
                     .status-PAID {
-                        background: #d1e7dd;
-                        color: #0f5132;
+                        background: var(--success-bg);
+                        color: var(--success);
                     }
 
                     .status-CANCELED {
-                        background: #fbe9e7;
-                        color: #842029;
+                        background: var(--error-bg);
+                        color: var(--error);
                     }
                 </style>
                 <fmt:setLocale value="vi_VN" />
@@ -75,7 +75,7 @@
                         <div class="d-flex justify-content-between align-items-center mb-3"
                             style="flex-wrap:wrap; gap:12px;">
                             <h1 class="mb-0"><i class="fas fa-box me-2"></i>Đơn hàng của tôi</h1>
-                            <div style="display:flex; gap:10px;">
+                            <div style="display:flex; flex-wrap:wrap; gap:10px;">
                                 <a href="${pageContext.request.contextPath}/orders/reviews"
                                     class="btn btn-sm btn-primary"
                                     style="display:inline-flex; align-items:center; gap:6px;">
@@ -89,7 +89,7 @@
                         <c:choose>
                             <c:when test="${empty orders}">
                                 <div class="text-center py-5 text-muted">
-                                    <i class="fas fa-box-open" style="font-size:48px; color:#dfe3ee"></i>
+                                    <i class="fas fa-box-open" style="font-size:48px; color: var(--soft)"></i>
                                     <p class="mt-3">Bạn chưa có đơn hàng nào.</p>
                                 </div>
                             </c:when>
@@ -141,7 +141,7 @@
                                 </c:forEach>
 
                                 <!-- Pagination -->
-                                <nav aria-label="Orders pagination" class="mt-3">
+                                <nav aria-label="Trang đơn hàng" class="mt-3">
                                     <ul class="pagination justify-content-center">
                                         <li class="page-item ${currentPage == 0 ? 'disabled' : ''}">
                                             <a class="page-link"

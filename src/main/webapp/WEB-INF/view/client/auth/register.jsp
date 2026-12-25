@@ -8,17 +8,13 @@
             <head>
                 <meta charset="UTF-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>Đăng Ký - ShopSWP</title>
+                <title>Đăng ký - ShopSWP</title>
                 <!-- Bootstrap CSS -->
                 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
                 <!-- Font Awesome -->
                 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-                <!-- Google Fonts - Inter -->
-                
                 <!-- Global CSS với biến chung -->
                 <link rel="stylesheet" href="<c:url value='/resources/client/css/global.css' />">
-                <!-- Header CSS -->
-                <link rel="stylesheet" href="<c:url value='/resources/client/css/header.css' />">
                 <!-- CSS riêng cho trang đăng ký -->
                 <link rel="stylesheet" href="<c:url value='/resources/client/css/register.css' />">
             </head>
@@ -36,11 +32,10 @@
                                     <!-- Header Card -->
                                     <div class="register-header">
                                         <h1 class="register-title">
-                                            <i class="fas fa-user-plus me-2"></i>
-                                            Đăng Ký Tài Khoản
+                                            Tạo tài khoản
                                         </h1>
                                         <p class="register-subtitle">
-                                            Tạo tài khoản mới để bắt đầu mua sắm
+                                            Đăng ký để mua hàng và theo dõi đơn.
                                         </p>
                                     </div>
 
@@ -103,7 +98,7 @@
                                                 <form:input path="password" type="password"
                                                     class="form-control ${not empty errors.password ? 'is-invalid' : ''}"
                                                     id="password" placeholder="Nhập mật khẩu" required="true" />
-                                                <button type="button" class="password-toggle-btn" id="togglePassword">
+                                                <button type="button" class="password-toggle-btn" aria-label="Hiện hoặc ẩn mật khẩu" id="togglePassword">
                                                     <i class="fas fa-eye"></i>
                                                 </button>
                                             </div>
@@ -122,7 +117,7 @@
                                                     class="form-control ${not empty errors.confirmPassword ? 'is-invalid' : ''}"
                                                     id="confirmPassword" placeholder="Nhập lại mật khẩu"
                                                     required="true" />
-                                                <button type="button" class="password-toggle-btn"
+                                                <button type="button" class="password-toggle-btn" aria-label="Hiện hoặc ẩn mật khẩu"
                                                     id="toggleConfirmPassword">
                                                     <i class="fas fa-eye"></i>
                                                 </button>
@@ -147,7 +142,7 @@
                                         <div class="d-grid mb-3">
                                             <button type="submit" class="btn btn-register" id="submitBtn">
                                                 <i class="fas fa-user-plus me-2"></i>
-                                                Đăng Ký
+                                                Đăng ký
                                             </button>
                                         </div>
 

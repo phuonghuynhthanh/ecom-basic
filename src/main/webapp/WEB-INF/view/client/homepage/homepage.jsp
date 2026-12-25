@@ -10,44 +10,63 @@
 </head>
 <body>
 <jsp:include page="../layout/header.jsp"/>
+<fmt:setLocale value="vi_VN"/>
 <main>
     <section class="home-open">
         <div class="wide">
             <div>
-                <h1>Nhiều gian hàng, một giỏ hàng.</h1>
-                <p>Chọn hàng từ nhiều người bán, đặt một lần và theo dõi từng đơn ở cùng một chỗ.</p>
+                <h1>Nhiều gian hàng,<br>một giỏ hàng.</h1>
+                <p>Chọn từ nhiều gian hàng, thanh toán một lần và theo dõi từng đơn.</p>
                 <div class="home-act">
-                    <a class="cta" href="<c:url value='/products'/>">Xem sản phẩm</a>
+                    <a class="cta" href="<c:url value='/products'/>">Xem sản phẩm <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                     <a href="<c:url value='/seller/register'/>">Mở gian hàng</a>
                 </div>
             </div>
-            <ul class="home-pile" aria-label="Sản phẩm mới">
-                <c:forEach items="${heroProducts}" var="h">
-                    <li><a href="<c:url value='/product/${h.id}'/>"><img src="<c:url value='/images/${h.imageUrl}'/>" alt="<c:out value='${h.name}'/>" width="260" height="260"></a></li>
-                </c:forEach>
-            </ul>
+            <%@ include file="market.jsp" %>
         </div>
     </section>
 
     <section class="wide home-block">
-        <h2>Gian hàng</h2>
+        <h2>Dạo quanh các gian hàng</h2>
         <div class="stalls">
             <c:forEach items="${topShops}" var="shop">
-                <article class="stall">
+                <article class="stall" data-stall="${shop.id mod 6}">
                     <div>
                         <h3><c:out value="${shop.displayName}"/></h3>
                         <p><c:out value="${shop.description}"/></p>
-                        <a href="<c:url value='/products'><c:param name='q' value='${shop.displayName}'/></c:url>">Xem ${shop.products.size()} sản phẩm</a>
+                        <c:choose>
+                            <c:when test="${empty shop.products}">
+                                <span class="stall-empty">Chưa có sản phẩm</span>
+                            </c:when>
+                            <c:otherwise>
+                                <a href="<c:url value='/products'><c:param name='q' value='${shop.displayName}'/></c:url>">Xem ${shop.products.size()} sản phẩm <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                            </c:otherwise>
+                        </c:choose>
                     </div>
-                    <ul>
-                        <c:forEach items="${shop.products}" var="sp" end="2">
-                            <li><img src="<c:url value='/images/${sp.imageUrl}'/>" alt="" width="110" height="110" loading="lazy"></li>
-                        </c:forEach>
-                    </ul>
+                    <c:if test="${not empty shop.products}">
+                        <ul>
+                            <c:forEach items="${shop.products}" var="sp" end="2">
+                                <li><img src="<c:url value='/images/${sp.imageUrl}'/>" alt="" width="110" height="110" loading="lazy"></li>
+                            </c:forEach>
+                        </ul>
+                    </c:if>
                 </article>
             </c:forEach>
         </div>
     </section>
+
+    <c:if test="${not empty heroProducts}">
+        <section class="wide home-block">
+            <h2>Sản phẩm từ các gian hàng</h2>
+            <ul class="home-pile">
+                <c:forEach items="${heroProducts}" var="h">
+                    <li><a href="<c:url value='/product/${h.id}'/>"><img src="<c:url value='/images/${h.imageUrl}'/>" alt="<c:out value='${h.name}'/>" width="260" height="260">
+                        <strong><fmt:formatNumber value="${not empty h.priceMin ? h.priceMin : h.price}" maxFractionDigits="0"/> đ</strong>
+                    </a></li>
+                </c:forEach>
+            </ul>
+        </section>
+    </c:if>
 
     <section class="wide home-block" id="products">
         <div class="home-title">

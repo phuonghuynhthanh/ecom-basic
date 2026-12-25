@@ -1,13 +1,13 @@
-/* Product Detail Page - Shopee Style */
+/* Product Detail Page */
 :root {
-  --shopee-primary: #1f3fd1;
-  --shopee-secondary: #1f3fd1;
-  --shopee-text: #161b33;
-  --shopee-text-light: #565d78;
-  --shopee-text-muted: #565d78;
-  --shopee-border: #dfe3ee;
-  --shopee-bg: #f6f7fb;
-  --shopee-white: #ffffff;
+  --shopee-primary: var(--action);
+  --shopee-secondary: var(--action);
+  --shopee-text: var(--ink);
+  --shopee-text-light: var(--soft);
+  --shopee-text-muted: var(--soft);
+  --shopee-border: var(--line);
+  --shopee-bg: var(--paper);
+  --shopee-white: var(--paper);
 }
 
 body {
@@ -108,7 +108,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f6f7fb;
+  background: var(--surface);
 }
 
 .carousel-slide img {
@@ -127,8 +127,8 @@ body {
   height: 40px;
   border: none;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.5);
-  color: white;
+  background: var(--scrim);
+  color: var(--paper);
   cursor: pointer;
   font-size: 18px;
   display: flex;
@@ -139,7 +139,7 @@ body {
 }
 
 .carousel-nav:hover {
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--scrim);
   transform: translateY(-50%) scale(1.1);
 }
 
@@ -163,19 +163,19 @@ body {
   right: 12px;
   width: 36px;
   height: 36px;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--scrim);
   border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: var(--paper);
   font-size: 16px;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .zoom-icon:hover {
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--scrim);
 }
 
 /* Thumbnails */
@@ -192,17 +192,17 @@ body {
 }
 
 .thumbnails-wrapper::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--surface);
   border-radius: 3px;
 }
 
 .thumbnails-wrapper::-webkit-scrollbar-thumb {
-  background: #dfe3ee;
+  background: var(--line);
   border-radius: 3px;
 }
 
 .thumbnails-wrapper::-webkit-scrollbar-thumb:hover {
-  background: #565d78;
+  background: var(--soft);
 }
 
 .thumbnail {
@@ -211,7 +211,7 @@ body {
   overflow: hidden;
   cursor: pointer;
   transition: all 0.2s;
-  background: #f6f7fb;
+  background: var(--surface);
   padding: 0;
   flex-shrink: 0;
   width: 80px;
@@ -289,10 +289,10 @@ body {
 
 /* Price Section */
 .price-section {
-  background: #eaeefc;
+  background: var(--tint);
   padding: 20px;
   border-radius: 8px;
-  border: 1px solid #eaeefc;
+  border: 1px solid var(--tint);
 }
 
 .price-wrapper {
@@ -315,7 +315,7 @@ body {
 
 .discount-badge {
   background: var(--shopee-primary);
-  color: white;
+  color: var(--paper);
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 12px;
@@ -361,7 +361,7 @@ body {
   padding: 10px 16px;
   border: 1px solid var(--shopee-border);
   border-radius: 6px;
-  background: white;
+  background: var(--paper);
   cursor: pointer;
   transition: all 0.2s;
   font-size: 14px;
@@ -372,8 +372,8 @@ body {
 .variant-option input:checked + label {
   border-color: var(--shopee-primary);
   color: var(--shopee-primary);
-  background: rgba(31, 63, 209, 0.05);
-  box-shadow: 0 0 0 2px rgba(31, 63, 209, 0.1);
+  background: var(--tint);
+  box-shadow: none;
 }
 
 .variant-option label:hover {
@@ -408,14 +408,14 @@ body {
   border: 1px solid var(--shopee-border);
   border-radius: 6px;
   overflow: hidden;
-  background: white;
+  background: var(--paper);
 }
 
 .quantity-btn {
   width: 40px;
   height: 40px;
   border: none;
-  background: #f6f7fb;
+  background: var(--surface);
   cursor: pointer;
   font-size: 18px;
   color: var(--shopee-text-light);
@@ -432,7 +432,7 @@ body {
 
 .quantity-btn:hover:not(:disabled) {
   background: var(--shopee-primary);
-  color: white;
+  color: var(--paper);
 }
 
 .quantity-btn:disabled {
@@ -467,7 +467,7 @@ body {
   flex: 1;
   padding: 14px 24px;
   border: 1px solid var(--shopee-primary);
-  background: rgba(31, 63, 209, 0.1);
+  background: var(--tint);
   color: var(--shopee-primary);
   border-radius: 6px;
   font-size: 16px;
@@ -481,7 +481,7 @@ body {
 }
 
 .btn-add-cart:hover {
-  background: rgba(31, 63, 209, 0.2);
+  background: var(--tint);
   transform: none;
   box-shadow: none;
 }
@@ -491,7 +491,7 @@ body {
   padding: 14px 24px;
   border: none;
   background: var(--shopee-primary);
-  color: white;
+  color: var(--paper);
   border-radius: 6px;
   font-size: 16px;
   font-weight: 600;
@@ -512,7 +512,7 @@ body {
 .description-section {
   margin-top: 24px;
   padding: 24px;
-  background: white;
+  background: var(--paper);
   border-radius: 8px;
   box-shadow: none;
 }
@@ -537,7 +537,7 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: var(--scrim);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -547,8 +547,8 @@ body {
 .spinner {
   width: 50px;
   height: 50px;
-  border: 4px solid rgba(255, 255, 255, 0.3);
-  border-top-color: white;
+  border: 4px solid var(--tint);
+  border-top-color: var(--paper);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -601,7 +601,7 @@ body {
 /* ========== DESCRIPTION SECTION ========== */
 .description-section,
 .specifications-section {
-  background: white;
+  background: var(--paper);
   border-radius: 8px;
   padding: 24px;
   margin-top: 16px;
@@ -709,7 +709,7 @@ body {
   padding: 16px;
   font-weight: 500;
   color: var(--shopee-text-light);
-  background: #f6f7fb;
+  background: var(--surface);
   vertical-align: top;
 }
 
@@ -723,8 +723,8 @@ body {
   align-items: center;
   gap: 6px;
   padding: 4px 12px;
-  background: #dcf2e6;
-  color: #0f6b47;
+  background: var(--success-bg);
+  color: var(--success);
   border-radius: 4px;
   font-size: 14px;
   font-weight: 500;

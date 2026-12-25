@@ -33,7 +33,7 @@
                             <a href="${pageContext.request.contextPath}/">
                                 <i class="fas fa-home"></i> Trang chủ
                             </a>
-                            <i class="fas fa-chevron-right" style="font-size: 10px; margin: 0 8px;"></i>
+                            <i class="fas fa-chevron-right" style="font-size: 12px; margin: 0 8px;"></i>
                             <span>Giỏ hàng</span>
                         </div>
                     </div>
@@ -58,7 +58,7 @@
                                     <!-- Shop Header -->
                                     <div class="shop-header">
                                         <input type="checkbox" class="shop-checkbox" aria-label="Chọn cả gian hàng" checked>
-                                        <div class="shop-name">
+                                        <div class="shop-name stall-label" data-stall="${group.shop.id mod 6}">
                                             <i class="fas fa-store"></i>
                                             ${group.shop.displayName}
                                         </div>

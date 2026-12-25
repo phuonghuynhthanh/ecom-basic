@@ -96,7 +96,7 @@ function validatePriceInput(input, errorElement) {
 function showError(element, message) {
   element.textContent = message;
   element.style.display = "block";
-  element.style.color = "#b3261e";
+  element.style.color = "var(--error)";
 }
 
 function setupImageUpload() {
@@ -202,7 +202,7 @@ function addVariantRow() {
     '<input type="file" name="variantImage" accept="image/*"/>',
     "</td>",
     "<td>",
-    '<button type="button" onclick="removeVariantRow(this)" class="btn-remove-variant">Xóa</button>',
+    '<button type="button" onclick="removeVariantRow(this)" class="btn-remove-variant"><i class="fas fa-trash" aria-hidden="true"></i> Xóa</button>',
     "</td>",
   ].join("");
 
